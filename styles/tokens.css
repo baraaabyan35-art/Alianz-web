@@ -1,0 +1,122 @@
+:root {
+  /* Dark surfaces */
+  --bg-darkest: #140A2B;
+  --bg-dark-hero: #1B0E3B;
+  --bg-dark-card: #24144D;
+  --border-dark-subtle: #2D1B5E;
+
+  /* Light surfaces */
+  --bg-main: #FAF9FC;
+  --bg-surface: #F2EEF9;
+  --bg-surface-hover: #EAE3F6;
+  --bg-card: #FFFFFF;
+
+  /* Brand & actions */
+  --purple-primary: #5B21B6;
+  --purple-primary-hover: #4C1D95;
+  --purple-primary-active: #3B0764;
+  --purple-featured: #4C1D95;
+  --purple-cta-dark: #6D28D9;
+  --purple-cta-dark-hover: #7C3AED;
+  --purple-tint: #EDE9FE;
+  --purple-200: #DDD6FE;
+  --gold-cta: #FFC858;
+  --gold-cta-hover: #FFD478;
+  --gold-cta-active: #F5B83D;
+
+  /* Text, borders & focus */
+  --ink-light: #18122B;
+  --muted-light: #524966;
+  --ink-dark: #F9F8FC;
+  --muted-dark: #D1CAE0;
+  --focus-light: #5B21B6;
+  --focus-dark: #C4B5FD;
+  --border-control: #786D96;
+  --border-control-dark: #8B7AB8;
+  --border-subtle: #E2DCF0;
+
+  /* Semantic feedback (WCAG AA >= 4.5:1 verified) */
+  --error-light: #B91C1C;
+  --error-bg-light: #FEF2F2;
+  --error-dark: #FCA5A5;
+  --success-light: #166534;
+  --success-bg-light: #DCFCE7;
+  --success-dark: #86EFAC;
+
+  /* Typography */
+  --font-display: 'Geist', 'Segoe UI Variable', system-ui, -apple-system, sans-serif;
+  --font-body: 'Geist', 'Segoe UI Variable', system-ui, -apple-system, sans-serif;
+  --t-h1: clamp(2.25rem, 3.2vw + 1.2rem, 3.75rem);
+  --t-h2: clamp(1.75rem, 1.8vw + 1.1rem, 2.75rem);
+  --t-h3: clamp(1.25rem, 0.8vw + 1rem, 1.625rem);
+  --t-lead: clamp(1.0625rem, 0.4vw + 0.95rem, 1.25rem);
+  --t-card-title: clamp(1.125rem, 0.25vw + 1rem, 1.25rem);
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-label: 0.8125rem; /* 13px strict minimum */
+
+  /* Layout & spacing */
+  --container: 1240px;
+  --gut: 20px;
+  --gutter: 16px;
+  --card-gap: 16px;
+  --nav-h: 64px;
+  --section-pad: 48px;
+  --measure: 62ch;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  /* Radii & shadows */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-pill: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(20, 10, 43, 0.06);
+  --shadow-md: 0 8px 24px -4px rgba(20, 10, 43, 0.10), 0 2px 6px rgba(20, 10, 43, 0.05);
+  --shadow-lg: 0 16px 40px -8px rgba(20, 10, 43, 0.16);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-overlap: 5;
+  --z-drawer: 40;
+  --z-header: 50;
+  --z-skip: 60;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 90ms;
+  --dur-ui: 180ms;
+  --dur-enter: 520ms;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gut: 32px;
+    --gutter: 24px;
+    --card-gap: 24px;
+    --section-pad: 64px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav-h: 72px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gut: 64px;
+    --section-pad: 88px;
+  }
+}

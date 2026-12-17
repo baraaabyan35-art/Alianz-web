@@ -1,0 +1,42 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jks
+id_rsa*
+id_ed25519*
+*secret*
+*credential*
+.npmrc
+.netrc
+
+# Databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Build outputs & dependencies
+dist/
+node_modules/
+
+# Agent & orchestration metadata
+.agents/
+.teamwork/
+.taste-skill/
+
+# Logs, temp & OS/editor artifacts
+*.log
+npm-debug.log*
+tmp/
+temp/
+.tmp/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

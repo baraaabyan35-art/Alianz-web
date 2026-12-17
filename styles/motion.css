@@ -1,0 +1,174 @@
+:root {
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-card: 180ms;
+  --m-panel: 200ms;
+  --m-enter: 520ms;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 1;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .hero [data-enter] {
+    animation: heroEnter var(--m-enter, 520ms) var(--m-ease-enter, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+
+  html:not([data-motion="off"]) .hero [data-enter="1"] {
+    animation-delay: 0ms;
+  }
+
+  html:not([data-motion="off"]) .hero [data-enter="2"] {
+    animation-delay: 60ms;
+  }
+
+  html:not([data-motion="off"]) .hero [data-enter="3"] {
+    animation-delay: 120ms;
+  }
+
+  html:not([data-motion="off"]) .hero [data-enter="4"] {
+    animation-delay: 180ms;
+  }
+
+  html:not([data-motion="off"]) [data-nav-drawer] {
+    opacity: 0;
+    transition: opacity var(--m-panel, 200ms) var(--m-ease);
+  }
+
+  html:not([data-motion="off"]) [data-nav-drawer] .nav-drawer__panel {
+    transform: translateY(-8px);
+    transition: transform var(--m-panel, 200ms) var(--m-ease);
+  }
+
+  html:not([data-motion="off"]) [data-nav-drawer].is-open {
+    opacity: 1;
+  }
+
+  html:not([data-motion="off"]) [data-nav-drawer].is-open .nav-drawer__panel {
+    transform: none;
+  }
+}
+
+.btn {
+  transition:
+    background-color var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease),
+    color var(--m-out) var(--m-ease),
+    transform var(--m-press) var(--m-ease);
+}
+
+.icon-arrow {
+  transition: transform var(--m-out) var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-motion="off"]) .site-nav__link:not([aria-current="page"])::before,
+  html:not([data-motion="off"]) .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0.625rem;
+    right: 0.625rem;
+    bottom: 6px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--m-in, 150ms) var(--m-ease);
+  }
+
+  html:not([data-motion="off"]) .link-underline::after {
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+  }
+
+  @media (min-width: 1024px) {
+    html:not([data-motion="off"]) .site-nav__link:not([aria-current="page"])::before {
+      left: 0.875rem;
+      right: 0.875rem;
+    }
+  }
+
+  html:not([data-motion="off"]) .site-nav__link:not([aria-current="page"]):hover::before,
+  html:not([data-motion="off"]) .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  html:not([data-motion="off"]) .btn:hover {
+    transform: translateY(-1px);
+    transition-duration: var(--m-in), var(--m-in), var(--m-in), var(--m-in);
+  }
+
+  html:not([data-motion="off"]) .btn:active {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: var(--m-press);
+  }
+
+  html:not([data-motion="off"]) :is(.bento-card:has(a), .showcase-card:has(a), .card--linked) {
+    transition:
+      transform var(--m-card) var(--m-ease),
+      border-color var(--m-card) var(--m-ease),
+      box-shadow var(--m-card) var(--m-ease);
+  }
+
+  html:not([data-motion="off"]) :is(.bento-card:has(a), .showcase-card:has(a), .card--linked):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -16px rgba(20, 10, 43, 0.18);
+  }
+
+  html:not([data-motion="off"]) :is(.bento-card:not(.bento-card--featured):has(a), .showcase-card:has(a)):hover {
+    border-color: var(--border-control, #786D96);
+  }
+
+  html:not([data-motion="off"]) :is(a, button, .bento-card:has(a), .showcase-card:has(a)):hover .icon-arrow {
+    transform: translateX(3px);
+    transition-duration: var(--m-in);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero [data-enter] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .btn:is(:hover, :active),
+  :is(.bento-card, .showcase-card, .card--linked):hover,
+  :is(a, button, .bento-card, .showcase-card):hover .icon-arrow,
+  .site-nav__link::before,
+  .link-underline::after,
+  [data-nav-drawer] .nav-drawer__panel {
+    transform: none !important;
+  }
+
+  .btn,
+  .site-nav__link::before,
+  .link-underline::after,
+  [data-nav-drawer],
+  .icon-arrow,
+  :is(.bento-card, .showcase-card, .card--linked) {
+    transition-property: color, background-color, border-color, opacity !important;
+    transition-duration: 0.01ms !important;
+  }
+}
