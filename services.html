@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Services — PT. Alianz Teknologi Mandiri</title>
+  <title>Services: PT. Alianz Teknologi Mandiri</title>
   <meta name="description" content="Explore five core IT services from PT. Alianz Teknologi Mandiri: micro banking solutions, cloud hosting and SaaS, hardware and software solutions, custom development, and 24/7 LAN support.">
-  <meta name="theme-color" content="#140A2B">
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#0F081C">
+  <link rel="icon" href="assets/img/logoa.png" type="image/png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/components.css">
@@ -18,7 +20,7 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand-link" href="index.html">
-        <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="204" height="40">
+        <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="365" height="70">
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -30,7 +32,7 @@
         </ul>
       </nav>
 
-      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html">Contact team</a>
+      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html" data-magnetic>Contact team</a>
 
       <button
         type="button"
@@ -63,16 +65,28 @@
   </div>
 
   <main id="main-content">
-    <section class="hero hero--fluted hero--compact">
-      <div class="wrap">
+    <section class="hero hero--inner">
+      <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+      <div class="wrap hero__inner-grid" style="position:relative;z-index:1">
         <div class="hero__content">
-          <span class="hero__eyebrow" data-enter="1">IT Services &amp; Capabilities</span>
-          <h1 data-enter="2">Five Core IT Services Built for Compliance and Continuity</h1>
-          <p class="hero__lead" data-enter="3">From central-bank-compliant micro banking and commercial cloud SaaS to tailored hardware procurement, custom software engineering, and 24/7 LAN support across Indonesia.</p>
-          <div class="hero__actions" data-enter="4">
-            <a class="btn btn--primary" href="contact.html">Discuss requirements</a>
-            <a class="btn btn--secondary" href="#engagement">View engagement models</a>
+          <h1>
+            <span class="line-reveal"><span class="line-reveal__inner">Five Core Services</span></span>
+            <span class="line-reveal"><span class="line-reveal__inner">Built for <span class="hero__accent">Continuity.</span></span></span>
+          </h1>
+          <p class="hero__lead" data-enter="2">Central-bank-compliant banking software, commercial cloud SaaS, hardware procurement, custom engineering, and 24/7 LAN support.</p>
+          <div class="hero__actions" data-enter="3">
+            <a class="btn btn--primary" href="contact.html" data-magnetic>Discuss requirements</a>
           </div>
+        </div>
+        <div class="hero__inner-art" aria-hidden="true" data-enter="4">
+          <svg width="210" height="170" viewBox="0 0 210 170" fill="none">
+            <rect x="12" y="18" width="186" height="32" rx="6" fill="rgba(247,244,238,0.06)" stroke="rgba(232,176,75,0.45)" stroke-width="1.2"></rect>
+            <rect x="28" y="66" width="170" height="32" rx="6" fill="rgba(75,28,138,0.35)" stroke="rgba(219,208,236,0.35)" stroke-width="1.2"></rect>
+            <rect x="44" y="114" width="154" height="32" rx="6" fill="rgba(247,244,238,0.06)" stroke="rgba(219,208,236,0.22)" stroke-width="1.2"></rect>
+            <circle cx="30" cy="34" r="5" fill="#E8B04B"></circle>
+            <circle cx="46" cy="82" r="5" fill="#DBD0EC"></circle>
+            <circle cx="62" cy="130" r="5" fill="#8F80AD"></circle>
+          </svg>
         </div>
       </div>
     </section>
@@ -80,159 +94,177 @@
     <section class="section" aria-labelledby="capabilities-heading">
       <div class="wrap">
         <div class="section-head">
-          <span class="section-head__eyebrow">Capabilities Matrix</span>
           <h2 id="capabilities-heading">Core Services &amp; Technical Foundations</h2>
           <p class="t-lead muted measure">Five core service practices paired with three engineering capabilities tailored to Indonesian SMEs and corporate enterprises.</p>
         </div>
 
         <div class="bento-grid">
-          <article id="banking" class="bento-card bento-card--featured">
-            <div class="icon-tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 21h18"></path>
-                <path d="M3 10h18"></path>
-                <path d="M5 6l7-3 7 3"></path>
-                <path d="M4 10v11"></path>
-                <path d="M20 10v11"></path>
-                <path d="M8 14v3"></path>
-                <path d="M12 14v3"></path>
-                <path d="M16 14v3"></path>
-              </svg>
+          <article id="banking" class="bento-card bento-card--featured is-open">
+            <button type="button" class="svc-acc-trigger" data-svc-acc aria-expanded="true">
+              <span class="bento-card__head">
+                <span class="icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M3 10h18"></path><path d="M5 6l7-3 7 3"></path><path d="M4 10v11"></path><path d="M20 10v11"></path><path d="M8 14v3"></path><path d="M12 14v3"></path><path d="M16 14v3"></path></svg>
+                </span>
+                <h3 class="bento-card__title">Transaction &amp; Micro Banking Solutions</h3>
+              </span>
+              <svg class="svc-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="svc-acc-panel">
+              <div class="svc-acc-panel__inner">
+                <p class="bento-card__desc">Conventional and Syariah transaction and micro banking systems engineered to meet Indonesian central-bank compliance requirements.</p>
+                <a class="bento-card__link" href="contact.html">
+                  Request banking brief
+                  <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
             </div>
-            <h3 class="bento-card__title">Transaction &amp; Micro Banking Solutions</h3>
-            <p class="bento-card__desc">Conventional and Syariah transaction and micro banking systems engineered to meet Indonesian central-bank compliance requirements.</p>
-            <a class="bento-card__link" href="contact.html">
-              Request banking brief
-              <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
           </article>
 
           <article id="cloud" class="bento-card">
-            <div class="icon-tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
-              </svg>
+            <button type="button" class="svc-acc-trigger" data-svc-acc aria-expanded="false">
+              <span class="bento-card__head">
+                <span class="icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+                </span>
+                <h3 class="bento-card__title">Cloud &amp; Internet Productive Services</h3>
+              </span>
+              <svg class="svc-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="svc-acc-panel">
+              <div class="svc-acc-panel__inner">
+                <p class="bento-card__desc">Commercial web hosting and SaaS offerings delivered across on-demand, self-managed, and hosted application models.</p>
+                <a class="bento-card__link" href="contact.html">
+                  Inquire cloud hosting
+                  <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
             </div>
-            <h3 class="bento-card__title">Cloud &amp; Internet Productive Services</h3>
-            <p class="bento-card__desc">Commercial web hosting and SaaS offerings delivered across on-demand, self-managed, and hosted application models.</p>
-            <a class="bento-card__link" href="contact.html">
-              Inquire cloud hosting
-              <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
           </article>
 
           <article id="solutions" class="bento-card">
-            <div class="icon-tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                <rect x="9" y="9" width="6" height="6"></rect>
-                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
-              </svg>
+            <button type="button" class="svc-acc-trigger" data-svc-acc aria-expanded="false">
+              <span class="bento-card__head">
+                <span class="icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
+                </span>
+                <h3 class="bento-card__title">IT Business Solutions</h3>
+              </span>
+              <svg class="svc-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="svc-acc-panel">
+              <div class="svc-acc-panel__inner">
+                <p class="bento-card__desc">Tailored hardware and software procurement matched to operational workloads and corporate infrastructure standards.</p>
+                <a class="bento-card__link" href="contact.html">
+                  Plan procurement scope
+                  <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
             </div>
-            <h3 class="bento-card__title">IT Business Solutions</h3>
-            <p class="bento-card__desc">Tailored hardware and software procurement matched to operational workloads and corporate infrastructure standards.</p>
-            <a class="bento-card__link" href="contact.html">
-              Plan procurement scope
-              <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
           </article>
 
           <article id="consulting" class="bento-card">
-            <div class="icon-tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
+            <button type="button" class="svc-acc-trigger" data-svc-acc aria-expanded="false">
+              <span class="bento-card__head">
+                <span class="icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                </span>
+                <h3 class="bento-card__title">IT Development &amp; Consulting</h3>
+              </span>
+              <svg class="svc-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="svc-acc-panel">
+              <div class="svc-acc-panel__inner">
+                <p class="bento-card__desc">Strategic IT alignment with business goals paired with custom software and web application development.</p>
+                <a class="bento-card__link" href="contact.html">
+                  Consult our engineers
+                  <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
             </div>
-            <h3 class="bento-card__title">IT Development &amp; Consulting</h3>
-            <p class="bento-card__desc">Strategic IT alignment with business goals paired with custom software and web application development.</p>
-            <a class="bento-card__link" href="contact.html">
-              Consult our engineers
-              <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
           </article>
 
           <article id="support" class="bento-card">
-            <div class="icon-tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-              </svg>
+            <button type="button" class="svc-acc-trigger" data-svc-acc aria-expanded="false">
+              <span class="bento-card__head">
+                <span class="icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+                </span>
+                <h3 class="bento-card__title">24/7 Technical Support &amp; LAN</h3>
+              </span>
+              <svg class="svc-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="svc-acc-panel">
+              <div class="svc-acc-panel__inner">
+                <p class="bento-card__desc">Office LAN setup, hardware and software configuration, and continuous 24/7 phone, live chat, and ticketing support.</p>
+                <a class="bento-card__link" href="contact.html">
+                  Arrange support desk
+                  <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
             </div>
-            <h3 class="bento-card__title">24/7 Technical Support &amp; LAN</h3>
-            <p class="bento-card__desc">Office LAN setup, hardware and software configuration, and continuous 24/7 phone, live chat, and ticketing support.</p>
-            <a class="bento-card__link" href="contact.html">
-              Arrange support desk
-              <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
           </article>
 
           <article class="bento-card">
-            <div class="icon-tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <path d="m9 12 2 2 4-4"></path>
-              </svg>
+            <button type="button" class="svc-acc-trigger" data-svc-acc aria-expanded="false">
+              <span class="bento-card__head">
+                <span class="icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                </span>
+                <h3 class="bento-card__title">Regulatory &amp; Syariah Alignment</h3>
+              </span>
+              <svg class="svc-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="svc-acc-panel">
+              <div class="svc-acc-panel__inner">
+                <p class="bento-card__desc">Structured accounting and transaction rules supporting both Conventional and Syariah financial operations.</p>
+                <a class="bento-card__link" href="#engagement">
+                  View engagement models
+                  <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
             </div>
-            <h3 class="bento-card__title">Regulatory &amp; Syariah Alignment</h3>
-            <p class="bento-card__desc">Structured accounting and transaction rules supporting both Conventional and Syariah financial operations.</p>
-            <a class="bento-card__link" href="#engagement">
-              View engagement models
-              <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
           </article>
 
           <article class="bento-card">
-            <div class="icon-tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                <path d="M8 21h8M12 17v4"></path>
-              </svg>
+            <button type="button" class="svc-acc-trigger" data-svc-acc aria-expanded="false">
+              <span class="bento-card__head">
+                <span class="icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+                </span>
+                <h3 class="bento-card__title">Hardware &amp; Software Configuration</h3>
+              </span>
+              <svg class="svc-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="svc-acc-panel">
+              <div class="svc-acc-panel__inner">
+                <p class="bento-card__desc">Coordinated deployment of servers, workstations, and business software stacks configured for daily teams.</p>
+                <a class="bento-card__link" href="#engagement">
+                  View engagement models
+                  <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
             </div>
-            <h3 class="bento-card__title">Hardware &amp; Software Configuration</h3>
-            <p class="bento-card__desc">Coordinated deployment of servers, workstations, and business software stacks configured for daily teams.</p>
-            <a class="bento-card__link" href="#engagement">
-              View engagement models
-              <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
           </article>
 
           <article class="bento-card">
-            <div class="icon-tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-              </svg>
+            <button type="button" class="svc-acc-trigger" data-svc-acc aria-expanded="false">
+              <span class="bento-card__head">
+                <span class="icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </span>
+                <h3 class="bento-card__title">Multi-Channel Escalation</h3>
+              </span>
+              <svg class="svc-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="svc-acc-panel">
+              <div class="svc-acc-panel__inner">
+                <p class="bento-card__desc">Unified support pathways combining phone, live chat, and ticketing for responsive issue resolution.</p>
+                <a class="bento-card__link" href="#faq">
+                  Read service FAQ
+                  <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
             </div>
-            <h3 class="bento-card__title">Multi-Channel Escalation</h3>
-            <p class="bento-card__desc">Unified support pathways combining phone, live chat, and ticketing for responsive issue resolution.</p>
-            <a class="bento-card__link" href="#faq">
-              Read service FAQ
-              <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
           </article>
         </div>
       </div>
@@ -241,9 +273,8 @@
     <section id="engagement" class="tier-band" aria-labelledby="engagement-heading">
       <div class="wrap">
         <div class="section-head">
-          <span class="section-head__eyebrow">Engagement Models</span>
           <h2 id="engagement-heading">Delivery Models Matched to Your Operational Scope</h2>
-          <p>Select an engagement format aligned with your internal IT team and operational priorities—scoped transparently to your project requirements.</p>
+          <p>Select an engagement format aligned with your internal IT team and operational priorities, scoped transparently to your project requirements.</p>
         </div>
 
         <div class="tier-grid">
@@ -343,10 +374,75 @@
       </div>
     </section>
 
+    <section id="workflow" class="section" aria-labelledby="process-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="process-heading">How We Plan, Deploy, and Support Your Systems</h2>
+        </div>
+
+        <ol class="process-bento" data-reveal>
+          <li class="pb-card" tabindex="0">
+            <div class="pb-card__head"><span class="pb-num">01</span></div>
+            <div class="pb-widget" aria-hidden="true">
+              <svg class="pb-widget__svg" viewBox="0 0 180 54" fill="none">
+                <rect x="4" y="8" width="172" height="12" rx="4" fill="#FFFFFF"></rect>
+                <circle cx="14" cy="14" r="3.5" fill="#4B1C8A"></circle>
+                <rect x="26" y="12" width="90" height="4" rx="2" fill="#4B1C8A" fill-opacity="0.35"></rect>
+                <rect x="4" y="28" width="172" height="12" rx="4" fill="#FFFFFF"></rect>
+                <circle cx="14" cy="34" r="3.5" fill="#E8B04B"></circle>
+                <rect x="26" y="32" width="114" height="4" rx="2" fill="#4B1C8A" fill-opacity="0.2"></rect>
+              </svg>
+            </div>
+            <h3 class="pb-title">Business &amp; IT Assessment</h3>
+            <p class="pb-desc">Evaluate operational workflows, regulatory compliance needs, and existing network constraints.</p>
+          </li>
+          <li class="pb-card" tabindex="0">
+            <div class="pb-card__head"><span class="pb-num">02</span></div>
+            <div class="pb-widget" aria-hidden="true">
+              <svg class="pb-widget__svg" viewBox="0 0 180 54" fill="none">
+                <rect x="12" y="8" width="66" height="38" rx="6" fill="#4B1C8A"></rect>
+                <path d="M78 27H102" stroke="#E8B04B" stroke-width="2"></path>
+                <rect x="102" y="8" width="66" height="16" rx="4" fill="#FFFFFF" stroke="#DCD5E4"></rect>
+                <rect x="102" y="30" width="66" height="16" rx="4" fill="#FFFFFF" stroke="#DCD5E4"></rect>
+              </svg>
+            </div>
+            <h3 class="pb-title">Architecture &amp; Procurement</h3>
+            <p class="pb-desc">Design compliant software structures and match hardware, cloud hosting, and LAN specifications.</p>
+          </li>
+          <li class="pb-card" tabindex="0">
+            <div class="pb-card__head"><span class="pb-num">03</span></div>
+            <div class="pb-widget" aria-hidden="true">
+              <svg class="pb-widget__svg" viewBox="0 0 180 54" fill="none">
+                <rect x="8" y="6" width="164" height="42" rx="6" fill="#170C2A"></rect>
+                <rect x="20" y="16" width="54" height="5" rx="2.5" fill="#E8B04B"></rect>
+                <rect x="20" y="27" width="96" height="5" rx="2.5" fill="#DBD0EC"></rect>
+                <rect x="20" y="38" width="70" height="5" rx="2.5" fill="#8F80AD"></rect>
+              </svg>
+            </div>
+            <h3 class="pb-title">Build &amp; Configuration</h3>
+            <p class="pb-desc">Develop custom web or banking systems and configure servers, workstations, and office networks.</p>
+          </li>
+          <li class="pb-card" tabindex="0">
+            <div class="pb-card__head"><span class="pb-num">04</span></div>
+            <div class="pb-widget" aria-hidden="true">
+              <svg class="pb-widget__svg" viewBox="0 0 180 54" fill="none">
+                <circle cx="90" cy="27" r="14" fill="#E8B04B"></circle>
+                <path d="M84 27l4 4 8-8" stroke="#0F081C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M26 27H76M104 27H154" stroke="#4B1C8A" stroke-width="1.8" stroke-dasharray="3 3"></path>
+                <circle cx="26" cy="27" r="5" fill="#4B1C8A"></circle>
+                <circle cx="154" cy="27" r="5" fill="#4B1C8A"></circle>
+              </svg>
+            </div>
+            <h3 class="pb-title">24/7 Operational Support</h3>
+            <p class="pb-desc">Maintain daily system reliability through round-the-clock phone, live chat, and ticketing channels.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section id="faq" class="section section--surface" aria-labelledby="faq-heading">
       <div class="wrap">
         <div class="section-head">
-          <span class="section-head__eyebrow">Common Questions</span>
           <h2 id="faq-heading">Frequently Asked Questions</h2>
         </div>
 
@@ -388,13 +484,13 @@
       <div class="site-footer__grid">
         <div class="stack">
           <a class="brand-link" href="index.html">
-            <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="204" height="40">
+            <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="365" height="70">
           </a>
-          <p class="t-small muted">Indonesian information technology partner established in 2015, backed by 10+ years of combined IT experience for SMEs and corporate enterprises.</p>
+          <p class="t-small muted site-footer__desc">Indonesian information technology partner established in 2015, backed by 10+ years of combined IT experience for SMEs and corporate enterprises.</p>
           <p class="t-small muted">Griya Madani, Jl. Karbela Selatan, Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta</p>
         </div>
 
-        <div>
+        <div class="site-footer__nav-mobile">
           <h3 class="site-footer__heading">Navigation</h3>
           <ul class="site-footer__list">
             <li><a class="site-footer__link" href="index.html">Home</a></li>
@@ -404,7 +500,7 @@
           </ul>
         </div>
 
-        <div>
+        <div class="site-footer__col--secondary">
           <h3 class="site-footer__heading">Core Services</h3>
           <ul class="site-footer__list">
             <li><a class="site-footer__link" href="services.html#banking">Transaction &amp; Micro Banking</a></li>
@@ -412,6 +508,15 @@
             <li><a class="site-footer__link" href="services.html#solutions">IT Business Solutions</a></li>
             <li><a class="site-footer__link" href="services.html#consulting">Development &amp; Consulting</a></li>
             <li><a class="site-footer__link" href="services.html#support">24/7 Support &amp; LAN</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col--secondary">
+          <h3 class="site-footer__heading">Support Desk</h3>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="contact.html">24/7 Phone Support</a></li>
+            <li><a class="site-footer__link" href="contact.html">24/7 Live Chat</a></li>
+            <li><a class="site-footer__link" href="contact.html">Ticketing System</a></li>
           </ul>
         </div>
       </div>
@@ -423,6 +528,18 @@
     </div>
   </footer>
 
+  <button type="button" class="scroll-top" data-scroll-top aria-label="Back to top">
+    <svg class="scroll-top__ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="scroll-top__track" cx="24" cy="24" r="20"></circle>
+      <circle class="scroll-top__progress" cx="24" cy="24" r="20"></circle>
+    </svg>
+    <svg class="scroll-top__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"></path>
+      <path d="m5 12 7-7 7 7"></path>
+    </svg>
+  </button>
+
   <script type="module" src="scripts/nav.js"></script>
+  <script type="module" src="scripts/ui.js"></script>
 </body>
 </html>

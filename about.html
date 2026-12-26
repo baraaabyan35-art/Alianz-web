@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>About — PT. Alianz Teknologi Mandiri</title>
+  <title>About: PT. Alianz Teknologi Mandiri</title>
   <meta name="description" content="Learn about PT. Alianz Teknologi Mandiri, an independent Indonesian IT firm established in 2015 in Jakarta Selatan with over 10 years of combined IT experience.">
-  <meta name="theme-color" content="#140A2B">
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#0F081C">
+  <link rel="icon" href="assets/img/logoa.png" type="image/png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/components.css">
@@ -18,7 +20,7 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand-link" href="index.html">
-        <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="204" height="40">
+        <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="365" height="70">
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -30,7 +32,7 @@
         </ul>
       </nav>
 
-      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html">Contact team</a>
+      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html" data-magnetic>Contact team</a>
 
       <button
         type="button"
@@ -63,32 +65,87 @@
   </div>
 
   <main id="main-content">
-    <section class="hero hero--fluted hero--compact">
-      <div class="wrap">
+    <section class="hero hero--inner">
+      <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+      <div class="wrap hero__inner-grid" style="position:relative;z-index:1">
         <div class="hero__content">
-          <span class="hero__eyebrow" data-enter="1">About PT. Alianz Teknologi Mandiri</span>
-          <h1 data-enter="2">Independent Indonesian IT Partner Since 2015</h1>
-          <p class="hero__lead" data-enter="3">Headquartered in Jakarta Selatan with 10+ years of combined IT experience, our team delivers dependable banking, cloud, software, and infrastructure systems for Indonesian businesses.</p>
+          <h1>
+            <span class="line-reveal"><span class="line-reveal__inner">Independent IT</span></span>
+            <span class="line-reveal"><span class="line-reveal__inner">Partner Since <span class="hero__accent">2015.</span></span></span>
+          </h1>
+          <p class="hero__lead" data-enter="2">Operating from Setiabudi, Jakarta Selatan with 10+ years of combined IT experience across banking, cloud, custom software, and network operations.</p>
+        </div>
+        <div class="hero__inner-art" aria-hidden="true" data-enter="3">
+          <span class="hero__year-mark">2015</span>
         </div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="overview-heading">
       <div class="wrap">
-        <div class="section-head">
-          <span class="section-head__eyebrow">Company Overview</span>
-          <h2 id="overview-heading">Built Around Practical Delivery for SMEs and Enterprises</h2>
+        <div class="section-head section-head--split" data-reveal>
+          <h2 id="overview-heading">Practical Engineering for SMEs and Enterprises</h2>
+          <p class="t-lead muted">An independent Indonesian IT firm based at Griya Madani, Jl. Karbela Selatan, Setiabudi, Jakarta Selatan.</p>
         </div>
 
-        <div class="split-grid">
-          <article class="split-card">
-            <h3>Who We Are</h3>
-            <p class="t-body muted">Established in 2015, PT. Alianz Teknologi Mandiri is an Indonesian information technology company operating from Griya Madani, Jl. Karbela Selatan, Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta. Our team brings 10+ years of combined IT experience across enterprise software, banking platforms, cloud hosting, and network operations.</p>
+        <div class="overview-bento" data-reveal>
+          <article class="ob-card ob-card--lead">
+            <div class="stack">
+              <h3>Independent Identity &amp; Focus</h3>
+              <p>PT. Alianz Teknologi Mandiri is an independent Indonesian information technology company and is not affiliated with Allianz insurance. We focus strictly on software delivery, cloud hosting, procurement, and 24/7 infrastructure support.</p>
+            </div>
+            <div class="ob-pills">
+              <span class="ob-pill">Setiabudi, Jakarta Selatan</span>
+              <span class="ob-pill">Not affiliated with Allianz insurance</span>
+            </div>
           </article>
 
-          <article class="split-card">
-            <h3>Independent Identity &amp; Focus</h3>
-            <p class="t-body muted">PT. Alianz Teknologi Mandiri is an independent Indonesian IT firm and is not affiliated with Allianz insurance. We focus strictly on technology delivery for SMEs/SMBs and corporate enterprises, pairing business-aligned consulting with continuous post-deployment support.</p>
+          <article class="ob-card ob-card--plum">
+            <div class="stack--sm">
+              <span class="ob-stat">2015</span>
+              <span class="ob-label">Established in Jakarta Selatan.</span>
+            </div>
+            <svg class="ob-mini-art" viewBox="0 0 180 28" fill="none" aria-hidden="true">
+              <line x1="8" y1="14" x2="172" y2="14" stroke="rgba(219,208,236,0.35)" stroke-width="1.5" stroke-dasharray="3 4"></line>
+              <circle cx="16" cy="14" r="5" fill="#E8B04B"></circle>
+              <circle cx="90" cy="14" r="3.5" fill="#DBD0EC"></circle>
+              <circle cx="164" cy="14" r="5" fill="#F7F4EE" stroke="#E8B04B" stroke-width="2"></circle>
+            </svg>
+          </article>
+
+          <article class="ob-card ob-card--gold">
+            <div class="stack--sm">
+              <span class="ob-stat">10+ yrs</span>
+              <span class="ob-label">Combined IT team experience.</span>
+            </div>
+            <svg class="ob-mini-art" viewBox="0 0 180 28" fill="none" aria-hidden="true">
+              <rect x="4" y="16" width="32" height="8" rx="4" fill="#4B1C8A" fill-opacity="0.35"></rect>
+              <rect x="44" y="10" width="44" height="14" rx="4" fill="#4B1C8A" fill-opacity="0.6"></rect>
+              <rect x="96" y="4" width="80" height="20" rx="4" fill="#4B1C8A"></rect>
+            </svg>
+          </article>
+
+          <article class="ob-card">
+            <div class="stack--sm">
+              <span class="ob-stat">5</span>
+              <span class="ob-label">Core IT service practices delivered end-to-end.</span>
+            </div>
+            <div class="ob-bars" aria-hidden="true">
+              <div class="ob-bar"><span>Banking &amp; Cloud</span><span class="ob-bar__track"><span class="ob-bar__fill" style="width:100%"></span></span></div>
+              <div class="ob-bar"><span>Solutions, Dev &amp; LAN</span><span class="ob-bar__track"><span class="ob-bar__fill" style="width:86%"></span></span></div>
+            </div>
+          </article>
+
+          <article class="ob-card ob-card--plum">
+            <div class="stack--sm">
+              <span class="ob-stat">24/7</span>
+              <span class="ob-label">Phone, live chat, and ticketing desk coverage.</span>
+            </div>
+            <div class="ob-pills">
+              <span class="ob-pill">Phone</span>
+              <span class="ob-pill">Chat</span>
+              <span class="ob-pill">Ticket</span>
+            </div>
           </article>
         </div>
       </div>
@@ -96,20 +153,21 @@
 
     <section class="section section--surface" aria-labelledby="vision-mission-heading">
       <div class="wrap">
-        <div class="section-head">
-          <span class="section-head__eyebrow">Direction</span>
+        <div class="section-head" data-reveal>
           <h2 id="vision-mission-heading">Vision &amp; Mission</h2>
         </div>
 
-        <div class="split-grid">
-          <article class="split-card">
-            <h3>Our Vision</h3>
-            <p class="t-body muted">To be a leader in technology mastery and IT solutions that drives national technological independence through reliable innovation.</p>
+        <div class="vm-split" data-reveal>
+          <article class="vm-card vm-card--dark">
+            <span class="vm-card__tag">Vision</span>
+            <h3>National Technological Independence</h3>
+            <p class="t-lead">To be a leader in technology mastery and IT solutions that drives national technological independence through reliable innovation.</p>
           </article>
 
-          <article class="split-card">
-            <h3>Our Mission</h3>
-            <p class="t-body muted">To build competitive, impactful IT solutions for Indonesian SMEs and corporate enterprises, backed by integrated deployment and 24/7 customer-focused support.</p>
+          <article class="vm-card vm-card--light">
+            <span class="vm-card__tag">Mission</span>
+            <h3>Competitive, Integrated Enterprise Delivery</h3>
+            <p class="t-lead muted">To build competitive, impactful IT solutions for Indonesian SMEs and corporate enterprises, backed by integrated deployment and 24/7 customer-focused support.</p>
           </article>
         </div>
       </div>
@@ -117,36 +175,35 @@
 
     <section class="section" aria-labelledby="standards-heading">
       <div class="wrap">
-        <div class="section-head">
-          <span class="section-head__eyebrow">Engineering Standards</span>
+        <div class="section-head" data-reveal>
           <h2 id="standards-heading">Four Pillars Behind Every Engagement</h2>
         </div>
 
-        <ol class="process-steps">
-          <li class="process-step">
-            <span class="process-step__num" aria-hidden="true">01</span>
-            <h3 class="process-step__title">Regulatory Alignment</h3>
-            <p class="process-step__desc">Transaction and micro banking modules structured around Indonesian central-bank compliance across Conventional and Syariah models.</p>
+        <ol class="pillar-rows" data-reveal>
+          <li class="pillar-row">
+            <span class="pillar-row__num">01</span>
+            <h3 class="pillar-row__title">Regulatory Alignment</h3>
+            <p class="pillar-row__desc">Transaction and micro banking modules structured around Indonesian central-bank compliance across Conventional and Syariah models.</p>
           </li>
-          <li class="process-step">
-            <span class="process-step__num" aria-hidden="true">02</span>
-            <h3 class="process-step__title">Business-First Consulting</h3>
-            <p class="process-step__desc">IT consulting and custom software development matched directly to operational workflows and organizational goals.</p>
+          <li class="pillar-row">
+            <span class="pillar-row__num">02</span>
+            <h3 class="pillar-row__title">Business-First Consulting</h3>
+            <p class="pillar-row__desc">IT consulting and custom software development matched directly to operational workflows and organizational goals.</p>
           </li>
-          <li class="process-step">
-            <span class="process-step__num" aria-hidden="true">03</span>
-            <h3 class="process-step__title">Coordinated Infrastructure</h3>
-            <p class="process-step__desc">Hardware procurement, software licensing, commercial cloud hosting, and office LAN networks configured to operate together.</p>
+          <li class="pillar-row">
+            <span class="pillar-row__num">03</span>
+            <h3 class="pillar-row__title">Coordinated Infrastructure</h3>
+            <p class="pillar-row__desc">Hardware procurement, software licensing, commercial cloud hosting, and office LAN networks configured to operate together.</p>
           </li>
-          <li class="process-step">
-            <span class="process-step__num" aria-hidden="true">04</span>
-            <h3 class="process-step__title">24/7 Support Accountability</h3>
-            <p class="process-step__desc">Continuous technical support through phone, live chat, and structured ticketing for ongoing operational continuity.</p>
+          <li class="pillar-row">
+            <span class="pillar-row__num">04</span>
+            <h3 class="pillar-row__title">24/7 Support Accountability</h3>
+            <p class="pillar-row__desc">Continuous technical support through phone, live chat, and structured ticketing for ongoing operational continuity.</p>
           </li>
         </ol>
 
         <div class="section-footer-actions">
-          <a class="btn btn--primary" href="services.html">Explore services</a>
+          <a class="btn btn--primary" href="services.html" data-magnetic>Explore services</a>
           <a class="btn btn--secondary" href="contact.html">Contact team</a>
         </div>
       </div>
@@ -166,13 +223,13 @@
       <div class="site-footer__grid">
         <div class="stack">
           <a class="brand-link" href="index.html">
-            <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="204" height="40">
+            <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="365" height="70">
           </a>
-          <p class="t-small muted">Indonesian information technology partner established in 2015, backed by 10+ years of combined IT experience for SMEs and corporate enterprises.</p>
+          <p class="t-small muted site-footer__desc">Indonesian information technology partner established in 2015, backed by 10+ years of combined IT experience for SMEs and corporate enterprises.</p>
           <p class="t-small muted">Griya Madani, Jl. Karbela Selatan, Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta</p>
         </div>
 
-        <div>
+        <div class="site-footer__nav-mobile">
           <h3 class="site-footer__heading">Navigation</h3>
           <ul class="site-footer__list">
             <li><a class="site-footer__link" href="index.html">Home</a></li>
@@ -182,7 +239,7 @@
           </ul>
         </div>
 
-        <div>
+        <div class="site-footer__col--secondary">
           <h3 class="site-footer__heading">Core Services</h3>
           <ul class="site-footer__list">
             <li><a class="site-footer__link" href="services.html#banking">Transaction &amp; Micro Banking</a></li>
@@ -190,6 +247,15 @@
             <li><a class="site-footer__link" href="services.html#solutions">IT Business Solutions</a></li>
             <li><a class="site-footer__link" href="services.html#consulting">Development &amp; Consulting</a></li>
             <li><a class="site-footer__link" href="services.html#support">24/7 Support &amp; LAN</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col--secondary">
+          <h3 class="site-footer__heading">Support Desk</h3>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="contact.html">24/7 Phone Support</a></li>
+            <li><a class="site-footer__link" href="contact.html">24/7 Live Chat</a></li>
+            <li><a class="site-footer__link" href="contact.html">Ticketing System</a></li>
           </ul>
         </div>
       </div>
@@ -201,6 +267,18 @@
     </div>
   </footer>
 
+  <button type="button" class="scroll-top" data-scroll-top aria-label="Back to top">
+    <svg class="scroll-top__ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="scroll-top__track" cx="24" cy="24" r="20"></circle>
+      <circle class="scroll-top__progress" cx="24" cy="24" r="20"></circle>
+    </svg>
+    <svg class="scroll-top__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"></path>
+      <path d="m5 12 7-7 7 7"></path>
+    </svg>
+  </button>
+
   <script type="module" src="scripts/nav.js"></script>
+  <script type="module" src="scripts/ui.js"></script>
 </body>
 </html>

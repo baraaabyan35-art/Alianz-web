@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>PT. Alianz Teknologi Mandiri — Enterprise IT &amp; Banking Solutions</title>
+  <title>PT. Alianz Teknologi Mandiri: Enterprise IT &amp; Banking Systems</title>
   <meta name="description" content="PT. Alianz Teknologi Mandiri delivers central-bank-compliant micro banking software, commercial cloud hosting, tailored IT solutions, custom development, and 24/7 LAN support from Jakarta Selatan.">
-  <meta name="theme-color" content="#140A2B">
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#0F081C">
+  <link rel="icon" href="assets/img/logoa.png" type="image/png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/components.css">
@@ -18,7 +20,7 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand-link" href="index.html">
-        <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="204" height="40">
+        <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="365" height="70">
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -30,7 +32,7 @@
         </ul>
       </nav>
 
-      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html">Contact team</a>
+      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html" data-magnetic>Contact team</a>
 
       <button
         type="button"
@@ -63,305 +65,550 @@
   </div>
 
   <main id="main-content">
-    <section class="hero hero--fluted hero--with-bridge">
-      <div class="wrap hero__layout">
+    <!-- 1. Preserved Desktop Hero + Compact Integrated Mobile Composition -->
+    <section class="hero hero--focused">
+      <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+
+      <div class="wrap hero__grid--focused">
         <div class="hero__content">
-          <span class="hero__eyebrow" data-enter="1">Established 2015 &middot; Jakarta Selatan</span>
-          <h1 data-enter="2">Enterprise IT &amp; Banking Systems for Indonesian Businesses</h1>
-          <p class="hero__lead" data-enter="3">PT. Alianz Teknologi Mandiri brings 10+ years of combined IT experience to SMEs and corporate enterprises—delivering central-bank-compliant banking software, commercial cloud hosting, custom applications, and 24/7 LAN support.</p>
-          <div class="hero__actions" data-enter="4">
-            <a class="btn btn--primary" href="services.html">Explore services</a>
-            <a class="btn btn--secondary" href="contact.html">Contact team</a>
+          <h1 class="hero__title">
+            <span class="line-reveal"><span class="line-reveal__inner">Banking &amp; IT</span></span>
+            <span class="line-reveal"><span class="line-reveal__inner">Built to <span class="hero__accent">Endure.</span></span></span>
+          </h1>
+          <p class="hero__lead" data-enter="2">Compliant micro banking software, commercial cloud hosting, and 24/7 LAN support engineered from Jakarta Selatan since 2015.</p>
+          <div class="hero__actions" data-enter="3">
+            <a class="btn btn--primary" href="services.html" data-magnetic>
+              Explore services
+              <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
           </div>
         </div>
 
-        <aside class="hero__showcase" aria-label="Core architecture overview" data-enter="4">
-          <div class="hero__showcase-panels">
-            <div class="showcase-panel showcase-panel--primary stack--sm">
-              <p class="t-label muted">Core Banking</p>
-              <p class="t-body"><strong>Transaction &amp; Micro Banking</strong></p>
-              <p class="t-small muted">Conventional and Syariah financial platforms engineered for Indonesian central-bank compliance.</p>
-            </div>
-            <div class="showcase-panel stack--sm">
-              <p class="t-label muted">Cloud &amp; SaaS</p>
-              <p class="t-body"><strong>Productive Cloud Services</strong></p>
-              <p class="t-small muted">Commercial web hosting across on-demand, self-managed, and hosted application models.</p>
-            </div>
-            <div class="showcase-panel stack--sm">
-              <p class="t-label muted">Operations</p>
-              <p class="t-body"><strong>24/7 Support &amp; LAN</strong></p>
-              <p class="t-small muted">Phone, live chat, and ticketing support backed by office LAN setup and configuration.</p>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="bridge-section" aria-labelledby="pillars-heading">
-      <h2 class="sr-only" id="pillars-heading">Core Capabilities</h2>
-      <div class="wrap">
-        <div class="bridge-strip">
-          <div class="bridge-item">
-            <div class="icon-tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <path d="m9 12 2 2 4-4"></path>
-              </svg>
-            </div>
-            <div>
-              <h3 class="bridge-item__title">Central-Bank Compliant</h3>
-              <p class="bridge-item__desc">Conventional and Syariah banking platforms aligned with Indonesian regulatory standards.</p>
-            </div>
-          </div>
-
-          <div class="bridge-item">
-            <div class="icon-tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
-              </svg>
-            </div>
-            <div>
-              <h3 class="bridge-item__title">Cloud &amp; SaaS Hosting</h3>
-              <p class="bridge-item__desc">On-demand, self-managed, and hosted commercial web applications for business teams.</p>
-            </div>
-          </div>
-
-          <div class="bridge-item">
-            <div class="icon-tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
-                <path d="M8 20h8"></path>
-                <path d="M12 18v2"></path>
-              </svg>
-            </div>
-            <div>
-              <h3 class="bridge-item__title">Custom IT Delivery</h3>
-              <p class="bridge-item__desc">Strategic consulting, tailored hardware and software procurement, and web development.</p>
-            </div>
-          </div>
-
-          <div class="bridge-item">
-            <div class="icon-tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-              </svg>
-            </div>
-            <div>
-              <h3 class="bridge-item__title">24/7 Support &amp; LAN</h3>
-              <p class="bridge-item__desc">Continuous technical assistance via phone, live chat, and structured ticketing.</p>
-            </div>
-          </div>
+        <div class="hero__emblem-wrap" data-enter="4">
+          <svg class="hero-emblem" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+            <circle cx="210" cy="210" r="186" stroke="rgba(219,208,236,0.14)" stroke-width="1"></circle>
+            <circle cx="210" cy="210" r="140" stroke="rgba(232,176,75,0.28)" stroke-width="1.2" stroke-dasharray="4 8"></circle>
+            <circle cx="210" cy="210" r="96" fill="#1E1038" stroke="rgba(219,208,236,0.26)" stroke-width="1.2"></circle>
+            <circle cx="210" cy="24" r="6" fill="#E8B04B"></circle>
+            <circle cx="350" cy="210" r="5" fill="#DBD0EC"></circle>
+            <circle cx="70" cy="210" r="4" fill="#8F80AD"></circle>
+            <circle cx="210" cy="396" r="5" fill="#E8B04B" fill-opacity="0.7"></circle>
+          </svg>
+          <img
+            class="hero-emblem__logo"
+            src="assets/img/logoa.png"
+            alt="Alianz Teknologi monogram"
+            width="1404"
+            height="932"
+            decoding="async"
+          >
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="services-heading">
+    <!-- 2. Seamless Single-Row Capability Marquee -->
+    <div class="cap-marquee" role="region" aria-label="Core capability areas">
+      <div class="cap-marquee__track">
+        <div class="cap-marquee__group">
+          <span class="cap-marquee__item">Conventional Banking <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+          <span class="cap-marquee__item">Syariah Banking <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+          <span class="cap-marquee__item">Central-Bank Compliance <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+          <span class="cap-marquee__item">Commercial Cloud <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+          <span class="cap-marquee__item">Custom Development <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+          <span class="cap-marquee__item">LAN Infrastructure <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+          <span class="cap-marquee__item">24/7 Support Desk <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+        </div>
+        <div class="cap-marquee__group" aria-hidden="true">
+          <span class="cap-marquee__item">Conventional Banking <span class="cap-marquee__dot"></span></span>
+          <span class="cap-marquee__item">Syariah Banking <span class="cap-marquee__dot"></span></span>
+          <span class="cap-marquee__item">Central-Bank Compliance <span class="cap-marquee__dot"></span></span>
+          <span class="cap-marquee__item">Commercial Cloud <span class="cap-marquee__dot"></span></span>
+          <span class="cap-marquee__item">Custom Development <span class="cap-marquee__dot"></span></span>
+          <span class="cap-marquee__item">LAN Infrastructure <span class="cap-marquee__dot"></span></span>
+          <span class="cap-marquee__item">24/7 Support Desk <span class="cap-marquee__dot"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Asymmetric Company Overview Bento -->
+    <section class="section" aria-labelledby="overview-heading">
       <div class="wrap">
-        <div class="section-head">
-          <span class="section-head__eyebrow">Core Services</span>
-          <h2 id="services-heading">Integrated IT Solutions Built for Daily Operations</h2>
-          <p class="t-lead muted measure">Purpose-built software, cloud infrastructure, hardware provisioning, and continuous technical support for Indonesian SMEs and corporate enterprises.</p>
+        <div class="section-head section-head--split" data-reveal>
+          <h2 id="overview-heading">Precision IT Built for Daily Operations</h2>
+          <p class="t-lead muted">An independent Indonesian technology firm uniting banking compliance, cloud infrastructure, and round-the-clock support.</p>
         </div>
 
-        <div class="showcase-grid">
-          <article class="showcase-card">
-            <div class="showcase-card__media">
-              <svg viewBox="0 0 320 200" fill="none" role="img" aria-label="Dual-rail Conventional and Syariah banking ledger architecture schematic">
-                <rect width="320" height="200" fill="#1B0E3B"></rect>
-                <path d="M40 60H136M40 140H136" stroke="#8B7AB8" stroke-width="2" stroke-dasharray="4 4"></path>
-                <rect x="24" y="42" width="60" height="36" rx="8" fill="#24144D" stroke="#DDD6FE" stroke-width="1.5"></rect>
-                <rect x="24" y="122" width="60" height="36" rx="8" fill="#24144D" stroke="#DDD6FE" stroke-width="1.5"></rect>
-                <rect x="128" y="64" width="68" height="72" rx="12" fill="#4C1D95" stroke="#FFC858" stroke-width="2"></rect>
-                <circle cx="162" cy="100" r="14" fill="#FFC858"></circle>
-                <path d="M196 100H240" stroke="#DDD6FE" stroke-width="2"></path>
-                <rect x="240" y="54" width="56" height="92" rx="10" fill="#24144D" stroke="#8B7AB8" stroke-width="1.5"></rect>
-                <rect x="252" y="70" width="32" height="8" rx="4" fill="#DDD6FE"></rect>
-                <rect x="252" y="92" width="32" height="8" rx="4" fill="#8B7AB8"></rect>
-                <rect x="252" y="114" width="24" height="8" rx="4" fill="#8B7AB8"></rect>
-              </svg>
+        <div class="overview-bento" data-reveal>
+          <article class="ob-card ob-card--lead">
+            <div class="stack">
+              <h3>Independent Engineering Partner</h3>
+              <p>Based at Griya Madani, Setiabudi, Jakarta Selatan, PT. Alianz Teknologi Mandiri delivers practical software, hosting, hardware, and LAN systems tailored for SMEs and corporate enterprises.</p>
             </div>
-            <div class="showcase-card__body">
-              <h3 class="showcase-card__title">Transaction &amp; Micro Banking</h3>
-              <p class="showcase-card__desc">Conventional and Syariah transaction and micro banking software engineered for Indonesian central-bank compliance.</p>
-            </div>
-            <div class="showcase-card__footer">
-              <a class="card-arrow-btn" href="services.html#banking" aria-label="View Transaction and Micro Banking Solutions">
-                <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </a>
+            <div class="ob-pills">
+              <span class="ob-pill"><span class="ob-status-dot" aria-hidden="true"></span>Jakarta Selatan</span>
+              <span class="ob-pill">SMEs &amp; Enterprises</span>
+              <span class="ob-pill">Independent IT Firm</span>
             </div>
           </article>
 
-          <article class="showcase-card">
-            <div class="showcase-card__media">
-              <svg viewBox="0 0 320 200" fill="none" role="img" aria-label="Three-model commercial cloud and SaaS deployment topology">
-                <rect width="320" height="200" fill="#1B0E3B"></rect>
-                <rect x="108" y="26" width="104" height="44" rx="12" fill="#4C1D95" stroke="#FFC858" stroke-width="2"></rect>
-                <circle cx="160" cy="48" r="10" fill="#EDE9FE"></circle>
-                <path d="M160 70V100M160 100H68V122M160 100V122M160 100H252V122" stroke="#DDD6FE" stroke-width="2"></path>
-                <rect x="34" y="122" width="68" height="46" rx="10" fill="#24144D" stroke="#8B7AB8" stroke-width="1.5"></rect>
-                <rect x="126" y="122" width="68" height="46" rx="10" fill="#24144D" stroke="#DDD6FE" stroke-width="1.5"></rect>
-                <rect x="218" y="122" width="68" height="46" rx="10" fill="#24144D" stroke="#8B7AB8" stroke-width="1.5"></rect>
-                <rect x="48" y="140" width="40" height="8" rx="4" fill="#DDD6FE"></rect>
-                <rect x="140" y="140" width="40" height="8" rx="4" fill="#FFC858"></rect>
-                <rect x="232" y="140" width="40" height="8" rx="4" fill="#DDD6FE"></rect>
-              </svg>
+          <article class="ob-card ob-card--plum">
+            <div class="stack--sm">
+              <span class="ob-stat">2015</span>
+              <span class="ob-label">Established in Indonesia with continuous focus on dependable delivery.</span>
             </div>
-            <div class="showcase-card__body">
-              <h3 class="showcase-card__title">Cloud &amp; Productive Services</h3>
-              <p class="showcase-card__desc">Commercial web hosting and SaaS offerings across on-demand, self-managed, and hosted application models.</p>
-            </div>
-            <div class="showcase-card__footer">
-              <a class="card-arrow-btn" href="services.html#cloud" aria-label="View Cloud and Internet Productive Services">
-                <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="showcase-card">
-            <div class="showcase-card__media">
-              <svg viewBox="0 0 320 200" fill="none" role="img" aria-label="Enterprise IT business solutions and custom software integration diagram">
-                <rect width="320" height="200" fill="#1B0E3B"></rect>
-                <rect x="30" y="34" width="114" height="58" rx="10" fill="#24144D" stroke="#8B7AB8" stroke-width="1.5"></rect>
-                <rect x="30" y="108" width="114" height="58" rx="10" fill="#24144D" stroke="#8B7AB8" stroke-width="1.5"></rect>
-                <rect x="176" y="34" width="114" height="132" rx="12" fill="#4C1D95" stroke="#DDD6FE" stroke-width="1.5"></rect>
-                <path d="M144 63H176M144 137H176" stroke="#FFC858" stroke-width="2"></path>
-                <rect x="46" y="54" width="60" height="8" rx="4" fill="#DDD6FE"></rect>
-                <rect x="46" y="70" width="40" height="6" rx="3" fill="#8B7AB8"></rect>
-                <rect x="46" y="128" width="64" height="8" rx="4" fill="#DDD6FE"></rect>
-                <rect x="46" y="144" width="44" height="6" rx="3" fill="#8B7AB8"></rect>
-                <rect x="196" y="58" width="74" height="12" rx="6" fill="#FFC858"></rect>
-                <rect x="196" y="84" width="74" height="10" rx="5" fill="#EDE9FE"></rect>
-                <rect x="196" y="106" width="58" height="10" rx="5" fill="#DDD6FE"></rect>
-                <rect x="196" y="128" width="66" height="10" rx="5" fill="#8B7AB8"></rect>
-              </svg>
-            </div>
-            <div class="showcase-card__body">
-              <h3 class="showcase-card__title">IT Solutions &amp; Consulting</h3>
-              <p class="showcase-card__desc">Tailored hardware and software procurement paired with strategic IT consulting and custom web development.</p>
-            </div>
-            <div class="showcase-card__footer">
-              <a class="card-arrow-btn" href="services.html#consulting" aria-label="View IT Business Solutions and Development Consulting">
-                <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="showcase-card">
-            <div class="showcase-card__media">
-              <svg viewBox="0 0 320 200" fill="none" role="img" aria-label="Office LAN network topology and 24/7 support routing diagram">
-                <rect width="320" height="200" fill="#1B0E3B"></rect>
-                <circle cx="160" cy="100" r="28" fill="#4C1D95" stroke="#FFC858" stroke-width="2"></circle>
-                <circle cx="160" cy="100" r="8" fill="#FFC858"></circle>
-                <path d="M136 86L72 52M136 114L72 148M184 86L248 52M184 114L248 148" stroke="#DDD6FE" stroke-width="2"></path>
-                <rect x="30" y="34" width="48" height="32" rx="8" fill="#24144D" stroke="#8B7AB8" stroke-width="1.5"></rect>
-                <rect x="30" y="134" width="48" height="32" rx="8" fill="#24144D" stroke="#8B7AB8" stroke-width="1.5"></rect>
-                <rect x="242" y="34" width="48" height="32" rx="8" fill="#24144D" stroke="#DDD6FE" stroke-width="1.5"></rect>
-                <rect x="242" y="134" width="48" height="32" rx="8" fill="#24144D" stroke="#DDD6FE" stroke-width="1.5"></rect>
-              </svg>
-            </div>
-            <div class="showcase-card__body">
-              <h3 class="showcase-card__title">24/7 Support &amp; LAN Setup</h3>
-              <p class="showcase-card__desc">Structured LAN infrastructure, hardware and software configuration, and continuous phone, chat, and ticketing care.</p>
-            </div>
-            <div class="showcase-card__footer">
-              <a class="card-arrow-btn" href="services.html#support" aria-label="View 24/7 Technical Support and LAN Infrastructure">
-                <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="section-footer-actions">
-          <a class="link-underline" href="services.html">
-            Explore all 5 core services and engagement models
-            <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14"></path>
-              <path d="m12 5 7 7-7 7"></path>
+            <svg class="ob-mini-art" viewBox="0 0 180 28" fill="none" aria-hidden="true">
+              <line x1="8" y1="14" x2="172" y2="14" stroke="rgba(219,208,236,0.35)" stroke-width="1.5" stroke-dasharray="3 4"></line>
+              <circle cx="16" cy="14" r="5" fill="#E8B04B"></circle>
+              <circle cx="90" cy="14" r="3.5" fill="#DBD0EC"></circle>
+              <circle cx="164" cy="14" r="5" fill="#F7F4EE" stroke="#E8B04B" stroke-width="2"></circle>
             </svg>
+          </article>
+
+          <article class="ob-card ob-card--gold">
+            <div class="stack--sm">
+              <span class="ob-stat">10+ yrs</span>
+              <span class="ob-label">Combined IT experience across banking, cloud, and networks.</span>
+            </div>
+            <svg class="ob-mini-art" viewBox="0 0 180 28" fill="none" aria-hidden="true">
+              <rect x="4" y="16" width="32" height="8" rx="4" fill="#4B1C8A" fill-opacity="0.35"></rect>
+              <rect x="44" y="10" width="44" height="14" rx="4" fill="#4B1C8A" fill-opacity="0.6"></rect>
+              <rect x="96" y="4" width="80" height="20" rx="4" fill="#4B1C8A"></rect>
+            </svg>
+          </article>
+
+          <article class="ob-card">
+            <div class="stack--sm">
+              <span class="ob-stat">5</span>
+              <span class="ob-label">Core IT practices under one accountable team.</span>
+            </div>
+            <div class="ob-bars" aria-hidden="true">
+              <div class="ob-bar"><span>Banking &amp; Cloud</span><span class="ob-bar__track"><span class="ob-bar__fill" style="width:100%"></span></span></div>
+              <div class="ob-bar"><span>Solutions, Dev &amp; LAN</span><span class="ob-bar__track"><span class="ob-bar__fill" style="width:86%"></span></span></div>
+            </div>
+          </article>
+
+          <article class="ob-card ob-card--plum">
+            <div class="stack--sm">
+              <span class="ob-stat">24/7</span>
+              <span class="ob-label">Technical support desk coverage.</span>
+            </div>
+            <div class="ob-pills">
+              <span class="ob-pill">Phone</span>
+              <span class="ob-pill">Chat</span>
+              <span class="ob-pill">Ticket</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Creative Service Bento Showcase (Distinct Illustrated Visuals) -->
+    <section class="section section--surface" aria-labelledby="services-heading">
+      <div class="wrap">
+        <div class="section-head section-head--split" data-reveal>
+          <h2 id="services-heading">Five Core Disciplines Under One Roof</h2>
+          <p class="t-lead muted">Each practice combines clear architecture with ongoing operational care. Tap any card for full specifications.</p>
+        </div>
+
+        <div class="svc-bento" data-reveal>
+          <!-- 01 Flagship Banking (wide dark) -->
+          <a class="sb-card sb-card--dark sb-card--wide" href="services.html#banking">
+            <div class="sb-card__art">
+              <svg viewBox="0 0 460 190" fill="none" role="img" aria-label="Illustrative dual-rail Conventional and Syariah banking ledger schematic">
+                <rect width="460" height="190" fill="#170C2A"></rect>
+                <path d="M126 60H178C190 60 190 95 202 95" stroke="#DBD0EC" stroke-width="1.8" stroke-dasharray="4 4"></path>
+                <path d="M126 130H178C190 130 190 95 202 95" stroke="#DBD0EC" stroke-width="1.8" stroke-dasharray="4 4"></path>
+                <path d="M276 95H328" stroke="#E8B04B" stroke-width="2.2"></path>
+                <rect x="28" y="38" width="98" height="44" rx="8" fill="#21123B" stroke="#8F80AD" stroke-width="1.4"></rect>
+                <rect x="42" y="56" width="54" height="7" rx="3.5" fill="#F7F4EE"></rect>
+                <rect x="28" y="108" width="98" height="44" rx="8" fill="#21123B" stroke="#8F80AD" stroke-width="1.4"></rect>
+                <rect x="42" y="126" width="46" height="7" rx="3.5" fill="#F7F4EE"></rect>
+                <rect x="202" y="56" width="74" height="78" rx="12" fill="#3F1678" stroke="#E8B04B" stroke-width="2"></rect>
+                <circle cx="239" cy="88" r="14" fill="#E8B04B"></circle>
+                <path d="M233 88l4 4 9-9" stroke="#0F081C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <rect x="218" y="114" width="42" height="6" rx="3" fill="#F7F4EE"></rect>
+                <rect x="328" y="38" width="104" height="114" rx="10" fill="#21123B" stroke="#DBD0EC" stroke-width="1.4"></rect>
+                <rect x="344" y="58" width="72" height="8" rx="4" fill="#E8B04B"></rect>
+                <rect x="344" y="78" width="72" height="6" rx="3" fill="#DBD0EC"></rect>
+                <rect x="344" y="96" width="54" height="6" rx="3" fill="#8F80AD"></rect>
+                <rect x="344" y="114" width="62" height="6" rx="3" fill="#8F80AD"></rect>
+                <rect x="344" y="132" width="40" height="6" rx="3" fill="#8F80AD"></rect>
+              </svg>
+            </div>
+            <div class="sb-card__body">
+              <h3 class="sb-card__title">Transaction &amp; Micro Banking</h3>
+              <p class="sb-card__desc">Conventional and Syariah financial platforms engineered for Indonesian central-bank compliance.</p>
+            </div>
+            <span class="sb-card__foot">Explore banking specs <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+          </a>
+
+          <!-- 05 24/7 Support & LAN (wide plum-dark) -->
+          <a class="sb-card sb-card--dark sb-card--wide" href="services.html#support">
+            <div class="sb-card__art">
+              <svg viewBox="0 0 460 190" fill="none" role="img" aria-label="Illustrative star LAN topology and support hub diagram">
+                <rect width="460" height="190" fill="#170C2A"></rect>
+                <circle cx="230" cy="95" r="32" fill="#3F1678" stroke="#E8B04B" stroke-width="2.2"></circle>
+                <circle cx="230" cy="95" r="9" fill="#E8B04B"></circle>
+                <path d="M202 76L112 46M202 114L112 144M258 76L348 46M258 114L348 144" stroke="#DBD0EC" stroke-width="1.8"></path>
+                <rect x="44" y="28" width="68" height="36" rx="8" fill="#21123B" stroke="#8F80AD" stroke-width="1.4"></rect>
+                <rect x="44" y="126" width="68" height="36" rx="8" fill="#21123B" stroke="#8F80AD" stroke-width="1.4"></rect>
+                <rect x="348" y="28" width="68" height="36" rx="8" fill="#21123B" stroke="#E8B04B" stroke-width="1.4"></rect>
+                <rect x="348" y="126" width="68" height="36" rx="8" fill="#21123B" stroke="#E8B04B" stroke-width="1.4"></rect>
+              </svg>
+            </div>
+            <div class="sb-card__body">
+              <h3 class="sb-card__title">24/7 Technical Support &amp; LAN</h3>
+              <p class="sb-card__desc">Structured office LAN installation backed by round-the-clock phone, live chat, and ticketing support.</p>
+            </div>
+            <span class="sb-card__foot">Explore support desk <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+          </a>
+
+          <!-- 02 Cloud -->
+          <a class="sb-card" href="services.html#cloud">
+            <div class="sb-card__art">
+              <svg viewBox="0 0 320 150" fill="none" role="img" aria-label="Illustrative three-tier commercial cloud deployment widget">
+                <rect width="320" height="150" fill="#F7F5FA"></rect>
+                <rect x="104" y="18" width="112" height="36" rx="8" fill="#4B1C8A"></rect>
+                <rect x="124" y="33" width="72" height="6" rx="3" fill="#F7F4EE"></rect>
+                <path d="M160 54V76M160 76H60V92M160 76V92M160 76H260V92" stroke="#4B1C8A" stroke-width="1.8"></path>
+                <rect x="24" y="92" width="72" height="40" rx="8" fill="#FFFFFF" stroke="#DCD5E4" stroke-width="1.5"></rect>
+                <rect x="124" y="92" width="72" height="40" rx="8" fill="#FFFFFF" stroke="#E8B04B" stroke-width="1.8"></rect>
+                <rect x="224" y="92" width="72" height="40" rx="8" fill="#FFFFFF" stroke="#DCD5E4" stroke-width="1.5"></rect>
+                <rect x="38" y="109" width="44" height="6" rx="3" fill="#4B1C8A" fill-opacity="0.4"></rect>
+                <rect x="138" y="109" width="44" height="6" rx="3" fill="#E8B04B"></rect>
+                <rect x="238" y="109" width="44" height="6" rx="3" fill="#4B1C8A" fill-opacity="0.4"></rect>
+              </svg>
+            </div>
+            <div class="sb-card__body">
+              <h3 class="sb-card__title">Cloud &amp; Productive Services</h3>
+              <p class="sb-card__desc">On-demand hosting, self-managed setup, and commercial SaaS models.</p>
+            </div>
+            <span class="sb-card__foot">View cloud models <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+          </a>
+
+          <!-- 03 IT Business Solutions -->
+          <a class="sb-card sb-card--tint" href="services.html#solutions">
+            <div class="sb-card__art">
+              <svg viewBox="0 0 320 150" fill="none" role="img" aria-label="Illustrative hardware and software procurement stack diagram">
+                <rect width="320" height="150" fill="#ECE7F3"></rect>
+                <rect x="34" y="28" width="110" height="40" rx="8" fill="#FFFFFF" stroke="#DCD5E4" stroke-width="1.5"></rect>
+                <rect x="34" y="82" width="110" height="40" rx="8" fill="#FFFFFF" stroke="#DCD5E4" stroke-width="1.5"></rect>
+                <path d="M144 48H184M144 102H184" stroke="#4B1C8A" stroke-width="2"></path>
+                <rect x="184" y="28" width="102" height="94" rx="10" fill="#3F1678"></rect>
+                <rect x="200" y="48" width="70" height="8" rx="4" fill="#E8B04B"></rect>
+                <rect x="200" y="68" width="70" height="6" rx="3" fill="#DBD0EC"></rect>
+                <rect x="200" y="86" width="52" height="6" rx="3" fill="#8F80AD"></rect>
+              </svg>
+            </div>
+            <div class="sb-card__body">
+              <h3 class="sb-card__title">IT Business Solutions</h3>
+              <p class="sb-card__desc">Tailored hardware procurement, licensed software, and rollout.</p>
+            </div>
+            <span class="sb-card__foot">View IT solutions <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+          </a>
+
+          <!-- 04 Development & Consulting -->
+          <a class="sb-card" href="services.html#consulting">
+            <div class="sb-card__art">
+              <svg viewBox="0 0 320 150" fill="none" role="img" aria-label="Illustrative custom web development interface preview">
+                <rect width="320" height="150" fill="#F7F5FA"></rect>
+                <rect x="28" y="18" width="264" height="114" rx="10" fill="#170C2A"></rect>
+                <circle cx="48" cy="34" r="3.5" fill="#E8B04B"></circle>
+                <circle cx="60" cy="34" r="3.5" fill="#DBD0EC"></circle>
+                <circle cx="72" cy="34" r="3.5" fill="#8F80AD"></circle>
+                <rect x="46" y="54" width="104" height="58" rx="6" fill="#21123B" stroke="#332056" stroke-width="1.2"></rect>
+                <rect x="58" y="68" width="58" height="6" rx="3" fill="#E8B04B"></rect>
+                <rect x="58" y="82" width="76" height="5" rx="2.5" fill="#DBD0EC"></rect>
+                <rect x="58" y="95" width="48" height="5" rx="2.5" fill="#8F80AD"></rect>
+                <rect x="164" y="54" width="110" height="25" rx="6" fill="#3F1678"></rect>
+                <rect x="164" y="87" width="110" height="25" rx="6" fill="#21123B" stroke="#332056" stroke-width="1.2"></rect>
+              </svg>
+            </div>
+            <div class="sb-card__body">
+              <h3 class="sb-card__title">Development &amp; Consulting</h3>
+              <p class="sb-card__desc">Custom web apps and advisory aligned with business goals.</p>
+            </div>
+            <span class="sb-card__foot">View consulting <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="section section--surface" aria-labelledby="process-heading">
+    <!-- 5. Visual Process & Workflow Widgets -->
+    <section class="section" aria-labelledby="workflow-heading">
       <div class="wrap">
-        <div class="section-head">
-          <span class="section-head__eyebrow">Delivery Workflow</span>
-          <h2 id="process-heading">How We Plan, Deploy, and Support Your Systems</h2>
+        <div class="section-head section-head--split" data-reveal>
+          <h2 id="workflow-heading">From Assessment to 24/7 Continuity</h2>
+          <p class="t-lead muted">Four structured stages linking initial evaluation to continuous operational care.</p>
         </div>
 
-        <ol class="process-steps">
-          <li class="process-step">
-            <span class="process-step__num" aria-hidden="true">01</span>
-            <h3 class="process-step__title">Business &amp; IT Assessment</h3>
-            <p class="process-step__desc">Evaluate operational workflows, regulatory compliance needs, and existing network constraints.</p>
+        <ol class="process-bento" data-reveal>
+          <li class="pb-card" tabindex="0">
+            <div class="pb-card__head">
+              <span class="pb-num">01</span>
+            </div>
+            <div class="pb-widget" aria-hidden="true">
+              <svg class="pb-widget__svg" viewBox="0 0 180 54" fill="none">
+                <rect x="4" y="8" width="172" height="12" rx="4" fill="#FFFFFF"></rect>
+                <circle cx="14" cy="14" r="3.5" fill="#4B1C8A"></circle>
+                <rect x="26" y="12" width="90" height="4" rx="2" fill="#4B1C8A" fill-opacity="0.35"></rect>
+                <rect x="4" y="28" width="172" height="12" rx="4" fill="#FFFFFF"></rect>
+                <circle cx="14" cy="34" r="3.5" fill="#E8B04B"></circle>
+                <rect x="26" y="32" width="114" height="4" rx="2" fill="#4B1C8A" fill-opacity="0.2"></rect>
+              </svg>
+            </div>
+            <h3 class="pb-title">Assess</h3>
+            <p class="pb-desc">Evaluate workflows, compliance needs, and network limits.</p>
           </li>
-          <li class="process-step">
-            <span class="process-step__num" aria-hidden="true">02</span>
-            <h3 class="process-step__title">Architecture &amp; Procurement</h3>
-            <p class="process-step__desc">Design compliant software structures and match hardware, cloud hosting, and LAN specifications.</p>
+
+          <li class="pb-card" tabindex="0">
+            <div class="pb-card__head">
+              <span class="pb-num">02</span>
+            </div>
+            <div class="pb-widget" aria-hidden="true">
+              <svg class="pb-widget__svg" viewBox="0 0 180 54" fill="none">
+                <rect x="12" y="8" width="66" height="38" rx="6" fill="#4B1C8A"></rect>
+                <path d="M78 27H102" stroke="#E8B04B" stroke-width="2"></path>
+                <rect x="102" y="8" width="66" height="16" rx="4" fill="#FFFFFF" stroke="#DCD5E4"></rect>
+                <rect x="102" y="30" width="66" height="16" rx="4" fill="#FFFFFF" stroke="#DCD5E4"></rect>
+              </svg>
+            </div>
+            <h3 class="pb-title">Architect</h3>
+            <p class="pb-desc">Plan software structure, hosting tiers, and hardware specs.</p>
           </li>
-          <li class="process-step">
-            <span class="process-step__num" aria-hidden="true">03</span>
-            <h3 class="process-step__title">Build &amp; Configuration</h3>
-            <p class="process-step__desc">Develop custom web or banking systems and configure servers, workstations, and office networks.</p>
+
+          <li class="pb-card" tabindex="0">
+            <div class="pb-card__head">
+              <span class="pb-num">03</span>
+            </div>
+            <div class="pb-widget" aria-hidden="true">
+              <svg class="pb-widget__svg" viewBox="0 0 180 54" fill="none">
+                <rect x="8" y="6" width="164" height="42" rx="6" fill="#170C2A"></rect>
+                <rect x="20" y="16" width="54" height="5" rx="2.5" fill="#E8B04B"></rect>
+                <rect x="20" y="27" width="96" height="5" rx="2.5" fill="#DBD0EC"></rect>
+                <rect x="20" y="38" width="70" height="5" rx="2.5" fill="#8F80AD"></rect>
+              </svg>
+            </div>
+            <h3 class="pb-title">Build &amp; Deploy</h3>
+            <p class="pb-desc">Ship applications and configure servers and office LANs.</p>
           </li>
-          <li class="process-step">
-            <span class="process-step__num" aria-hidden="true">04</span>
-            <h3 class="process-step__title">24/7 Operational Support</h3>
-            <p class="process-step__desc">Maintain daily system reliability through round-the-clock phone, live chat, and ticketing channels.</p>
+
+          <li class="pb-card" tabindex="0">
+            <div class="pb-card__head">
+              <span class="pb-num">04</span>
+            </div>
+            <div class="pb-widget" aria-hidden="true">
+              <svg class="pb-widget__svg" viewBox="0 0 180 54" fill="none">
+                <circle cx="90" cy="27" r="14" fill="#E8B04B"></circle>
+                <path d="M84 27l4 4 8-8" stroke="#0F081C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M26 27H76M104 27H154" stroke="#4B1C8A" stroke-width="1.8" stroke-dasharray="3 3"></path>
+                <circle cx="26" cy="27" r="5" fill="#4B1C8A"></circle>
+                <circle cx="154" cy="27" r="5" fill="#4B1C8A"></circle>
+              </svg>
+            </div>
+            <h3 class="pb-title">Support 24/7</h3>
+            <p class="pb-desc">Maintain uptime via phone, live chat, and ticketing desk.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <section id="client-say" class="section" aria-labelledby="client-say-heading">
+    <!-- 6. 8-Entry Seamless Continuous Testimonial Carousel (#client-say) -->
+    <section id="client-say" class="section section--surface" aria-labelledby="client-say-heading">
       <div class="wrap">
-        <div class="section-head">
-          <span class="section-head__eyebrow">Client Feedback</span>
+        <div class="section-head section-head--split" data-reveal>
           <h2 id="client-say-heading">Our Client Say</h2>
+          <p class="t-small muted">8 demonstration quotes shown below for layout preview. Replace with verified client testimonials before launch.</p>
         </div>
 
-        <div class="testimonial-grid">
-          <article class="testimonial-slot" aria-label="Client feedback slot">
-            <div class="testimonial-slot__comment">
-              <span class="testimonial-slot__label">Comment</span>
-            </div>
-            <div class="testimonial-slot__author">
-              <span class="testimonial-slot__label">Client name</span>
-            </div>
-          </article>
+        <!-- 8 demo testimonials explicitly labeled as demo content -->
+        <div class="t-carousel" data-carousel data-reveal role="region" aria-roledescription="carousel" aria-label="Client testimonials">
+          <div class="t-carousel__viewport">
+            <div class="t-carousel__track" data-carousel-track>
+              <div class="t-slide">
+                <article class="t-card t-card--accent">
+                  <div class="t-card__top">
+                    <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
+                    <span class="t-card__tag">Micro Banking · Demo</span>
+                  </div>
+                  <blockquote class="t-card__quote">
+                    The micro banking rollout kept our daily branch reconciliation orderly and matched our regulatory reporting format from the first month.
+                  </blockquote>
+                  <footer class="voice-author">
+                    <span class="voice-author__mono" aria-hidden="true">BS</span>
+                    <span>
+                      <span class="voice-author__name">Budi Santoso</span>
+                      <span class="voice-author__role">Operations Head, BPR Nusantara Mandiri (Demo)</span>
+                    </span>
+                  </footer>
+                </article>
+              </div>
 
-          <article class="testimonial-slot" aria-label="Client feedback slot">
-            <div class="testimonial-slot__comment">
-              <span class="testimonial-slot__label">Comment</span>
-            </div>
-            <div class="testimonial-slot__author">
-              <span class="testimonial-slot__label">Client name</span>
-            </div>
-          </article>
+              <div class="t-slide">
+                <article class="t-card">
+                  <div class="t-card__top">
+                    <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
+                    <span class="t-card__tag">Cloud Hosting · Demo</span>
+                  </div>
+                  <blockquote class="t-card__quote">
+                    Moving our internal web applications to their managed hosting cut down maintenance work for our lean IT staff, and ticket responses stay prompt.
+                  </blockquote>
+                  <footer class="voice-author">
+                    <span class="voice-author__mono" aria-hidden="true">RW</span>
+                    <span>
+                      <span class="voice-author__name">Rina Wijaya</span>
+                      <span class="voice-author__role">IT Coordinator, PT Sinar Logistik Pratama (Demo)</span>
+                    </span>
+                  </footer>
+                </article>
+              </div>
 
-          <article class="testimonial-slot" aria-label="Client feedback slot">
-            <div class="testimonial-slot__comment">
-              <span class="testimonial-slot__label">Comment</span>
+              <div class="t-slide">
+                <article class="t-card">
+                  <div class="t-card__top">
+                    <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
+                    <span class="t-card__tag">LAN Setup · Demo</span>
+                  </div>
+                  <blockquote class="t-card__quote">
+                    Their team mapped our office LAN properly before configuring new workstations. Everything runs quietly and support picks up whenever we call.
+                  </blockquote>
+                  <footer class="voice-author">
+                    <span class="voice-author__mono" aria-hidden="true">HG</span>
+                    <span>
+                      <span class="voice-author__name">Hendra Gunawan</span>
+                      <span class="voice-author__role">General Manager, CV Karya Mandiri Bersama (Demo)</span>
+                    </span>
+                  </footer>
+                </article>
+              </div>
+
+              <div class="t-slide">
+                <article class="t-card t-card--accent">
+                  <div class="t-card__top">
+                    <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
+                    <span class="t-card__tag">Syariah Banking · Demo</span>
+                  </div>
+                  <blockquote class="t-card__quote">
+                    Having both Conventional and Syariah transaction structures documented cleanly made internal audits far simpler for our compliance desk.
+                  </blockquote>
+                  <footer class="voice-author">
+                    <span class="voice-author__mono" aria-hidden="true">AF</span>
+                    <span>
+                      <span class="voice-author__name">Ahmad Fauzi</span>
+                      <span class="voice-author__role">Compliance Lead, BPRS Amanah Sejahtera (Demo)</span>
+                    </span>
+                  </footer>
+                </article>
+              </div>
+
+              <div class="t-slide">
+                <article class="t-card">
+                  <div class="t-card__top">
+                    <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
+                    <span class="t-card__tag">Custom Web · Demo</span>
+                  </div>
+                  <blockquote class="t-card__quote">
+                    They listened to how our purchasing team actually works before writing code, so staff adopted the custom web portal with minimal training.
+                  </blockquote>
+                  <footer class="voice-author">
+                    <span class="voice-author__mono" aria-hidden="true">DL</span>
+                    <span>
+                      <span class="voice-author__name">Dewi Lestari</span>
+                      <span class="voice-author__role">Finance Manager, PT Mitra Distribusi Utama (Demo)</span>
+                    </span>
+                  </footer>
+                </article>
+              </div>
+
+              <div class="t-slide">
+                <article class="t-card">
+                  <div class="t-card__top">
+                    <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
+                    <span class="t-card__tag">IT Procurement · Demo</span>
+                  </div>
+                  <blockquote class="t-card__quote">
+                    Hardware sourcing, software licensing, and workstation configuration arrived coordinated in one schedule instead of scattered across vendors.
+                  </blockquote>
+                  <footer class="voice-author">
+                    <span class="voice-author__mono" aria-hidden="true">RP</span>
+                    <span>
+                      <span class="voice-author__name">Reza Pratama</span>
+                      <span class="voice-author__role">Operations Director, PT Cakra Sentosa (Demo)</span>
+                    </span>
+                  </footer>
+                </article>
+              </div>
+
+              <div class="t-slide">
+                <article class="t-card t-card--accent">
+                  <div class="t-card__top">
+                    <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
+                    <span class="t-card__tag">24/7 Support · Demo</span>
+                  </div>
+                  <blockquote class="t-card__quote">
+                    When an overnight branch sync stalled before opening hours, live chat and phone escalation resolved the network issue before customers arrived.
+                  </blockquote>
+                  <footer class="voice-author">
+                    <span class="voice-author__mono" aria-hidden="true">NS</span>
+                    <span>
+                      <span class="voice-author__name">Nadia Kusuma</span>
+                      <span class="voice-author__role">Branch Systems Supervisor, Koperasi Dana Mulia (Demo)</span>
+                    </span>
+                  </footer>
+                </article>
+              </div>
+
+              <div class="t-slide">
+                <article class="t-card">
+                  <div class="t-card__top">
+                    <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
+                    <span class="t-card__tag">IT Consulting · Demo</span>
+                  </div>
+                  <blockquote class="t-card__quote">
+                    Clear technical recommendations without unnecessary buzzwords. We modernized our hosting and office network within budget and schedule.
+                  </blockquote>
+                  <footer class="voice-author">
+                    <span class="voice-author__mono" aria-hidden="true">YW</span>
+                    <span>
+                      <span class="voice-author__name">Yusuf Wibowo</span>
+                      <span class="voice-author__role">Managing Partner, Firma Akuntansi Pratama (Demo)</span>
+                    </span>
+                  </footer>
+                </article>
+              </div>
             </div>
-            <div class="testimonial-slot__author">
-              <span class="testimonial-slot__label">Client name</span>
+          </div>
+
+          <div class="t-carousel__controls">
+            <div class="t-carousel__status">
+              <button type="button" class="t-pause-btn" data-carousel-toggle aria-pressed="false">Pause motion</button>
+              <span data-carousel-status>Auto-scrolling · hover to pause</span>
             </div>
-          </article>
+            <div class="t-carousel__btns">
+              <button type="button" class="t-nav-btn" data-carousel-prev aria-label="Previous testimonial">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+              </button>
+              <button type="button" class="t-nav-btn" data-carousel-next aria-label="Next testimonial">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Closing CTA Band -->
+    <section class="section" aria-labelledby="cta-heading">
+      <div class="wrap">
+        <div class="cta-band" data-reveal>
+          <div class="stack--sm">
+            <h2 id="cta-heading">Let&rsquo;s build your next system.</h2>
+            <p class="t-lead">Connect with our Jakarta Selatan engineering and support team to scope banking software, cloud hosting, or custom IT infrastructure.</p>
+          </div>
+          <a class="btn btn--primary" href="contact.html" data-magnetic>
+            Discuss requirements
+            <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -369,24 +616,16 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="site-footer__cta">
-        <div class="stack--sm">
-          <h2>Discuss your enterprise IT requirements</h2>
-          <p class="muted measure">Connect with PT. Alianz Teknologi Mandiri in Jakarta Selatan for banking software, cloud hosting, custom development, or 24/7 support.</p>
-        </div>
-        <a class="btn btn--primary" href="contact.html">Contact team</a>
-      </div>
-
       <div class="site-footer__grid">
         <div class="stack">
           <a class="brand-link" href="index.html">
-            <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="204" height="40">
+            <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="365" height="70">
           </a>
-          <p class="t-small muted">Indonesian information technology partner established in 2015, backed by 10+ years of combined IT experience for SMEs and corporate enterprises.</p>
+          <p class="t-small muted site-footer__desc">Indonesian information technology partner established in 2015, backed by 10+ years of combined IT experience for SMEs and corporate enterprises.</p>
           <p class="t-small muted">Griya Madani, Jl. Karbela Selatan, Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta</p>
         </div>
 
-        <div>
+        <div class="site-footer__nav-mobile">
           <h3 class="site-footer__heading">Navigation</h3>
           <ul class="site-footer__list">
             <li><a class="site-footer__link" href="index.html">Home</a></li>
@@ -396,7 +635,7 @@
           </ul>
         </div>
 
-        <div>
+        <div class="site-footer__col--secondary">
           <h3 class="site-footer__heading">Core Services</h3>
           <ul class="site-footer__list">
             <li><a class="site-footer__link" href="services.html#banking">Transaction &amp; Micro Banking</a></li>
@@ -404,6 +643,15 @@
             <li><a class="site-footer__link" href="services.html#solutions">IT Business Solutions</a></li>
             <li><a class="site-footer__link" href="services.html#consulting">Development &amp; Consulting</a></li>
             <li><a class="site-footer__link" href="services.html#support">24/7 Support &amp; LAN</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col--secondary">
+          <h3 class="site-footer__heading">Support Desk</h3>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="contact.html">24/7 Phone Support</a></li>
+            <li><a class="site-footer__link" href="contact.html">24/7 Live Chat</a></li>
+            <li><a class="site-footer__link" href="contact.html">Ticketing System</a></li>
           </ul>
         </div>
       </div>
@@ -415,6 +663,18 @@
     </div>
   </footer>
 
+  <button type="button" class="scroll-top" data-scroll-top aria-label="Back to top">
+    <svg class="scroll-top__ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="scroll-top__track" cx="24" cy="24" r="20"></circle>
+      <circle class="scroll-top__progress" cx="24" cy="24" r="20"></circle>
+    </svg>
+    <svg class="scroll-top__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"></path>
+      <path d="m5 12 7-7 7 7"></path>
+    </svg>
+  </button>
+
   <script type="module" src="scripts/nav.js"></script>
+  <script type="module" src="scripts/ui.js"></script>
 </body>
 </html>

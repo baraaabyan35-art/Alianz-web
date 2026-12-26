@@ -230,18 +230,22 @@ function validateAssets() {
     }
   }
 
-  const fontRel = 'assets/fonts/geist-sans.woff2';
-  const fontAbs = join(rootDir, fontRel);
-  if (!existsSync(fontAbs)) {
-    fail(`Missing required font asset: ${fontRel}`);
-  } else {
-    const fontBuf = readFileSync(fontAbs);
-    const woff2Magic = Buffer.from('wOF2', 'ascii');
-    if (fontBuf.length < 4 || !fontBuf.subarray(0, 4).equals(woff2Magic)) {
-      fail(`Invalid WOFF2 header in ${fontRel}`);
-    }
-    if (fontBuf.length === 0 || fontBuf.length > 160 * 1024) {
-      fail(`Font asset ${fontRel} size (${fontBuf.length} bytes) must be > 0 and <= 163840 bytes`);
+  for (const fontRel of [
+    'assets/fonts/bricolage-grotesque-latin.woff2',
+    'assets/fonts/hanken-grotesk-latin.woff2',
+  ]) {
+    const fontAbs = join(rootDir, fontRel);
+    if (!existsSync(fontAbs)) {
+      fail(`Missing required font asset: ${fontRel}`);
+    } else {
+      const fontBuf = readFileSync(fontAbs);
+      const woff2Magic = Buffer.from('wOF2', 'ascii');
+      if (fontBuf.length < 4 || !fontBuf.subarray(0, 4).equals(woff2Magic)) {
+        fail(`Invalid WOFF2 header in ${fontRel}`);
+      }
+      if (fontBuf.length === 0 || fontBuf.length > 160 * 1024) {
+        fail(`Font asset ${fontRel} size (${fontBuf.length} bytes) must be > 0 and <= 163840 bytes`);
+      }
     }
   }
 }

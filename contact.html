@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Contact — PT. Alianz Teknologi Mandiri</title>
+  <title>Contact: PT. Alianz Teknologi Mandiri</title>
   <meta name="description" content="Contact PT. Alianz Teknologi Mandiri in Jakarta Selatan for banking solutions, cloud hosting, IT procurement, custom development, and 24/7 technical support.">
-  <meta name="theme-color" content="#140A2B">
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#0F081C">
+  <link rel="icon" href="assets/img/logoa.png" type="image/png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/components.css">
@@ -18,7 +20,7 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand-link" href="index.html">
-        <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="204" height="40">
+        <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="365" height="70">
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -30,7 +32,7 @@
         </ul>
       </nav>
 
-      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html">Contact team</a>
+      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html" data-magnetic>Contact team</a>
 
       <button
         type="button"
@@ -63,12 +65,22 @@
   </div>
 
   <main id="main-content">
-    <section class="hero hero--fluted hero--compact">
-      <div class="wrap">
+    <section class="hero hero--inner">
+      <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+      <div class="wrap hero__inner-grid" style="position:relative;z-index:1">
         <div class="hero__content">
-          <span class="hero__eyebrow" data-enter="1">Contact &amp; Support</span>
-          <h1 data-enter="2">Connect With PT. Alianz Teknologi Mandiri</h1>
-          <p class="hero__lead" data-enter="3">Reach our Jakarta Selatan team to discuss transaction banking systems, commercial cloud hosting, tailored IT solutions, custom software development, or 24/7 LAN support.</p>
+          <h1>
+            <span class="line-reveal"><span class="line-reveal__inner">Start a Conversation</span></span>
+            <span class="line-reveal"><span class="line-reveal__inner">With Our <span class="hero__accent">Team.</span></span></span>
+          </h1>
+          <p class="hero__lead" data-enter="2">Jakarta Selatan engineering and 24/7 technical support for banking software, cloud hosting, and office LAN infrastructure.</p>
+        </div>
+        <div class="hero__inner-art" aria-hidden="true" data-enter="3">
+          <svg width="170" height="170" viewBox="0 0 170 170" fill="none">
+            <circle cx="85" cy="85" r="72" stroke="rgba(219,208,236,0.2)" stroke-width="1"></circle>
+            <circle cx="85" cy="85" r="46" stroke="rgba(232,176,75,0.45)" stroke-width="1.4" stroke-dasharray="4 6"></circle>
+            <circle cx="85" cy="85" r="14" fill="#E8B04B"></circle>
+          </svg>
         </div>
       </div>
     </section>
@@ -77,55 +89,59 @@
       <div class="wrap">
         <h2 class="sr-only" id="contact-heading">Office Location, 24/7 Support Channels, and Inquiry Form</h2>
 
-        <div class="contact-grid">
-          <aside class="contact-panel stack" aria-labelledby="channels-heading">
-            <h3 id="channels-heading">Office Location &amp; 24/7 Support</h3>
+        <div class="contact-studio">
+          <aside class="stack" aria-labelledby="channels-heading">
+            <div class="channel-grid">
+              <div class="channel-tile channel-tile--dark" style="padding:1.5rem">
+                <h3 id="channels-heading" class="channel-tile__title" style="font-size:1.15rem">Jakarta Selatan Office</h3>
+                <p class="channel-tile__desc" style="font-size:0.9rem">PT. Alianz Teknologi Mandiri, Griya Madani, Jl. Karbela Selatan, Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta</p>
+                <div style="margin-top:0.65rem">
+                  <button type="button" class="copy-btn" style="color:#E8B04B;border-color:rgba(232,176,75,0.45)" data-copy-address="PT. Alianz Teknologi Mandiri, Griya Madani, Jl. Karbela Selatan, Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta">Copy office address</button>
+                </div>
+                <p class="copy-status" style="color:#86EFAC" data-copy-status role="status" aria-live="polite"></p>
+              </div>
 
-            <div class="stack--sm">
-              <p class="t-label">Jakarta Selatan Office</p>
-              <p class="t-body muted">
-                PT. Alianz Teknologi Mandiri<br>
-                Griya Madani, Jl. Karbela Selatan<br>
-                Karet, Kecamatan Setiabudi<br>
-                Jakarta Selatan, DKI Jakarta
-              </p>
+              <div class="channel-tile">
+                <span class="channel-tile__title">24/7 Phone Desk</span>
+                <p class="channel-tile__desc">Technical assistance line for active enterprise clients.</p>
+              </div>
+
+              <div class="channel-tile">
+                <span class="channel-tile__title">24/7 Live Chat</span>
+                <p class="channel-tile__desc">Real-time guidance for cloud, app, and workstation issues.</p>
+              </div>
+
+              <div class="channel-tile" style="grid-column:1 / -1">
+                <span class="channel-tile__title">Ticketing System</span>
+                <p class="channel-tile__desc">24/7 structured tracking for hardware, software, and office LAN requests.</p>
+              </div>
             </div>
 
-            <div class="stack--sm">
-              <p class="t-label">24/7 Technical Support Channels</p>
-              <p class="t-small muted"><strong>Phone Support:</strong> 24/7 technical assistance line for active enterprise and infrastructure clients.</p>
-              <p class="t-small muted"><strong>Live Chat:</strong> 24/7 real-time guidance for application, cloud, and workstation troubleshooting.</p>
-              <p class="t-small muted"><strong>Ticketing System:</strong> 24/7 structured issue tracking for hardware, software, and LAN configuration requests.</p>
-            </div>
-
-            <p class="t-small muted">PT. Alianz Teknologi Mandiri is an independent Indonesian IT firm established in 2015 and is not affiliated with Allianz insurance.</p>
+            <p class="t-small muted">Independent Indonesian IT firm established in 2015 (not affiliated with Allianz insurance).</p>
           </aside>
 
-          <div id="inquiry-form" class="contact-panel stack" aria-labelledby="form-heading">
-            <h3 id="form-heading">Send an Inquiry</h3>
+          <div id="inquiry-form" class="contact-card" aria-labelledby="form-heading">
+            <div class="stack--sm">
+              <h3 id="form-heading">Scope Your Inquiry</h3>
+              <p class="contact-note">Frontend-only validation preview: this form validates fields locally without transmitting email. Connect a live form endpoint before production launch.</p>
+            </div>
 
             <form class="contact-form" data-contact-form>
               <div class="form-field">
-                <label for="contact-name">Full name</label>
-                <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
-                <div class="field-error" id="contact-name-error" hidden></div>
+                <span class="field__label">Quick select service <span class="field-badge">Required</span></span>
+                <div class="service-chips" role="group" aria-label="Quick service selector">
+                  <button type="button" class="service-chip" data-service-chip="banking" aria-pressed="false">Micro Banking</button>
+                  <button type="button" class="service-chip" data-service-chip="cloud" aria-pressed="false">Cloud &amp; SaaS</button>
+                  <button type="button" class="service-chip" data-service-chip="solutions" aria-pressed="false">IT Solutions</button>
+                  <button type="button" class="service-chip" data-service-chip="consulting" aria-pressed="false">Dev &amp; Consulting</button>
+                  <button type="button" class="service-chip" data-service-chip="support" aria-pressed="false">24/7 Support &amp; LAN</button>
+                </div>
               </div>
 
               <div class="form-field">
-                <label for="contact-email">Work email</label>
-                <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error">
-                <div class="field-error" id="contact-email-error" hidden></div>
-              </div>
-
-              <div class="form-field">
-                <label for="contact-company">Company or organization (optional)</label>
-                <input id="contact-company" name="company" type="text" autocomplete="organization">
-              </div>
-
-              <div class="form-field">
-                <label for="contact-service">Service inquiry</label>
+                <label for="contact-service">Selected service <span class="field-badge">Required</span></label>
                 <select id="contact-service" name="service" required aria-describedby="contact-service-error">
-                  <option value="">Select a service</option>
+                  <option value="">Choose a service</option>
                   <option value="banking">Transaction &amp; Micro Banking Solutions</option>
                   <option value="cloud">Cloud &amp; Internet Productive Services</option>
                   <option value="solutions">IT Business Solutions</option>
@@ -135,14 +151,33 @@
                 <div class="field-error" id="contact-service-error" hidden></div>
               </div>
 
-              <div class="form-field form-field--full">
-                <label for="contact-message">Project or support details</label>
-                <textarea id="contact-message" name="message" rows="5" required aria-describedby="contact-message-error"></textarea>
+              <div class="field-grid-2">
+                <div class="form-field">
+                  <label for="contact-name">Full name <span class="field-badge">Required</span></label>
+                  <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
+                  <div class="field-error" id="contact-name-error" hidden></div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-email">Work email <span class="field-badge">Required</span></label>
+                  <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error">
+                  <div class="field-error" id="contact-email-error" hidden></div>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-company">Company or organization <span class="field-badge">Optional</span></label>
+                <input id="contact-company" name="company" type="text" autocomplete="organization">
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message">Project or support details <span class="field-badge">Required</span></label>
+                <textarea id="contact-message" name="message" rows="4" required aria-describedby="contact-message-error"></textarea>
                 <div class="field-error" id="contact-message-error" hidden></div>
               </div>
 
               <div class="form-actions">
-                <button type="submit" class="btn btn--primary">Send inquiry</button>
+                <button type="submit" class="btn btn--primary" data-magnetic>Validate inquiry</button>
               </div>
 
               <div class="form-status" data-form-status role="status" aria-live="polite"></div>
@@ -166,13 +201,13 @@
       <div class="site-footer__grid">
         <div class="stack">
           <a class="brand-link" href="index.html">
-            <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="204" height="40">
+            <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="365" height="70">
           </a>
-          <p class="t-small muted">Indonesian information technology partner established in 2015, backed by 10+ years of combined IT experience for SMEs and corporate enterprises.</p>
+          <p class="t-small muted site-footer__desc">Indonesian information technology partner established in 2015, backed by 10+ years of combined IT experience for SMEs and corporate enterprises.</p>
           <p class="t-small muted">Griya Madani, Jl. Karbela Selatan, Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta</p>
         </div>
 
-        <div>
+        <div class="site-footer__nav-mobile">
           <h3 class="site-footer__heading">Navigation</h3>
           <ul class="site-footer__list">
             <li><a class="site-footer__link" href="index.html">Home</a></li>
@@ -182,7 +217,7 @@
           </ul>
         </div>
 
-        <div>
+        <div class="site-footer__col--secondary">
           <h3 class="site-footer__heading">Core Services</h3>
           <ul class="site-footer__list">
             <li><a class="site-footer__link" href="services.html#banking">Transaction &amp; Micro Banking</a></li>
@@ -190,6 +225,15 @@
             <li><a class="site-footer__link" href="services.html#solutions">IT Business Solutions</a></li>
             <li><a class="site-footer__link" href="services.html#consulting">Development &amp; Consulting</a></li>
             <li><a class="site-footer__link" href="services.html#support">24/7 Support &amp; LAN</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col--secondary">
+          <h3 class="site-footer__heading">Support Desk</h3>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="contact.html">24/7 Phone Support</a></li>
+            <li><a class="site-footer__link" href="contact.html">24/7 Live Chat</a></li>
+            <li><a class="site-footer__link" href="contact.html">Ticketing System</a></li>
           </ul>
         </div>
       </div>
@@ -201,7 +245,19 @@
     </div>
   </footer>
 
+  <button type="button" class="scroll-top" data-scroll-top aria-label="Back to top">
+    <svg class="scroll-top__ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="scroll-top__track" cx="24" cy="24" r="20"></circle>
+      <circle class="scroll-top__progress" cx="24" cy="24" r="20"></circle>
+    </svg>
+    <svg class="scroll-top__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"></path>
+      <path d="m5 12 7-7 7 7"></path>
+    </svg>
+  </button>
+
   <script type="module" src="scripts/nav.js"></script>
+  <script type="module" src="scripts/ui.js"></script>
   <script type="module" src="scripts/contact-form.js"></script>
 </body>
 </html>

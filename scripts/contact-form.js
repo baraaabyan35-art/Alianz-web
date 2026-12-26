@@ -78,6 +78,26 @@ if (form) {
     field.addEventListener('change', revalidateIfInvalid);
   }
 
+  /* Sync interactive service chips with select control */
+  const serviceSelect = form.elements.namedItem('service');
+  const serviceChips = Array.from(form.querySelectorAll('[data-service-chip]'));
+  const syncChips = (val) => {
+    for (const chip of serviceChips) {
+      chip.setAttribute('aria-pressed', String(chip.getAttribute('data-service-chip') === val));
+    }
+  };
+  if (serviceSelect instanceof HTMLSelectElement && serviceChips.length > 0) {
+    for (const chip of serviceChips) {
+      chip.addEventListener('click', () => {
+        const val = chip.getAttribute('data-service-chip') || '';
+        serviceSelect.value = val;
+        syncChips(val);
+        validateField(serviceSelect);
+      });
+    }
+    serviceSelect.addEventListener('change', () => syncChips(serviceSelect.value));
+  }
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -100,8 +120,9 @@ if (form) {
 
     setStatus(
       'success',
-      'Your inquiry details are complete and validated. Because this static website does not include a live backend mail server, no message was transmitted automatically—please connect a form endpoint or reach PT. Alianz Teknologi Mandiri through our listed Jakarta Selatan support channels.'
+      'Validation complete. Because this is a static frontend without a backend mail server, no message was transmitted. Connect a form endpoint or reach PT. Alianz Teknologi Mandiri through our Jakarta Selatan support channels.'
     );
     form.reset();
+    syncChips('');
   });
 }
