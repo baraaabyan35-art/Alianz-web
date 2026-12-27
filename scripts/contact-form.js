@@ -1,128 +1,286 @@
+/* Premium 3-Step Multi-Step Contact Inquiry Form (Static Frontend Preview) */
 const form = document.querySelector('form[data-contact-form]');
 
 if (form) {
   form.noValidate = true;
-  const statusEl = form.querySelector('[data-form-status]') || document.querySelector('[data-form-status]');
 
-  const validators = {
-    name: (value) =>
-      value.trim().length >= 2 ? '' : 'Enter your full name (at least 2 characters).',
-    email: (value) =>
-      /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/.test(value.trim())
-        ? ''
-        : 'Enter a valid email address (for example, name@company.com).',
-    service: (value) =>
-      value.trim() !== '' ? '' : 'Select a service or inquiry topic.',
-    message: (value) =>
-      value.trim().length >= 10
-        ? ''
-        : 'Enter a brief message describing your inquiry (at least 10 characters).',
+  const ALLOWED_SERVICES = new Set(['banking', 'cloud', 'solutions', 'consulting', 'support', 'unsure']);
+  const SERVICE_LABEL_KEYS = {
+    banking: 'svc_opt_banking_t',
+    cloud: 'svc_opt_cloud_t',
+    solutions: 'svc_opt_solutions_t',
+    consulting: 'svc_opt_consulting_t',
+    support: 'svc_opt_support_t',
+    unsure: 'svc_opt_unsure_t',
+  };
+  const SCOPE_LABEL_KEYS = {
+    new: 'scope_new',
+    upgrade: 'scope_upgrade',
+    support: 'scope_support',
   };
 
-  const getErrorElement = (field) => {
-    const describedBy = field.getAttribute('aria-describedby');
-    if (describedBy) {
-      for (const id of describedBy.split(/\s+/)) {
-        const candidate = document.getElementById(id);
-        if (candidate && candidate.classList.contains('field-error')) {
-          return candidate;
-        }
-      }
-    }
-    const fallbackId = field.id ? `${field.id}-error` : `${field.name}-error`;
-    return document.getElementById(fallbackId);
-  };
+  const tr = (key, vars) => (typeof window.__alianzT === 'function' ? window.__alianzT(key, vars) : key);
 
-  const validateField = (field) => {
-    const validate = validators[field.name];
-    if (!validate) return true;
-    const message = validate(field.value);
-    const errorEl = getErrorElement(field);
+  const cardRoot = form.closest('#inquiry') || document;
+  const steps = Array.from(form.querySelectorAll('[data-form-step]'));
+  const bars = Array.from(form.querySelectorAll('[data-step-bar]'));
+  const stepCounterEl = cardRoot.querySelector('[data-step-counter]');
+  const stepTitleEl = form.querySelector('[data-step-title]');
+  const preselectBadge = form.querySelector('[data-preselect-badge]');
+  const statusEl = form.querySelector('[data-form-status]');
 
-    if (message) {
-      field.setAttribute('aria-invalid', 'true');
-      if (errorEl) {
-        errorEl.textContent = message;
-        errorEl.hidden = false;
-      }
-      return false;
-    }
+  const serviceInput = form.querySelector('input[name="service"]');
+  const scopeInput = form.querySelector('input[name="scope"]');
+  const messageInput = form.querySelector('#contact-message');
+  const nameInput = form.querySelector('#contact-name');
+  const emailInput = form.querySelector('#contact-email');
+  const companyInput = form.querySelector('#contact-company');
 
-    field.removeAttribute('aria-invalid');
-    if (errorEl) {
-      errorEl.textContent = '';
-      errorEl.hidden = true;
-    }
-    return true;
-  };
+  const serviceCards = Array.from(form.querySelectorAll('[data-service-card]'));
+  const scopePills = Array.from(form.querySelectorAll('[data-scope-pill]'));
 
-  const trackedFields = Object.keys(validators)
-    .map((name) => form.elements.namedItem(name))
-    .filter((el) => el instanceof HTMLElement);
+  const sumServiceEl = form.querySelector('[data-summary-service]');
+  const sumScopeWrap = form.querySelector('[data-summary-scope-wrap]');
+  const sumScopeEl = form.querySelector('[data-summary-scope]');
+  const sumBriefEl = form.querySelector('[data-summary-brief]');
+
+  let currentStep = 1;
 
   const setStatus = (type, message) => {
     if (!statusEl) return;
     statusEl.classList.remove('form-status--error', 'form-status--success');
     if (type === 'error') statusEl.classList.add('form-status--error');
     if (type === 'success') statusEl.classList.add('form-status--success');
-    statusEl.textContent = message;
+    statusEl.textContent = message || '';
   };
 
-  for (const field of trackedFields) {
-    const revalidateIfInvalid = () => {
-      if (field.getAttribute('aria-invalid') === 'true') {
-        validateField(field);
-      }
-    };
-    field.addEventListener('input', revalidateIfInvalid);
-    field.addEventListener('change', revalidateIfInvalid);
-  }
-
-  /* Sync interactive service chips with select control */
-  const serviceSelect = form.elements.namedItem('service');
-  const serviceChips = Array.from(form.querySelectorAll('[data-service-chip]'));
-  const syncChips = (val) => {
-    for (const chip of serviceChips) {
-      chip.setAttribute('aria-pressed', String(chip.getAttribute('data-service-chip') === val));
+  const setFieldError = (id, msg) => {
+    const errEl = document.getElementById(id);
+    if (!errEl) return;
+    if (msg) {
+      errEl.textContent = msg;
+      errEl.hidden = false;
+    } else {
+      errEl.textContent = '';
+      errEl.hidden = true;
     }
   };
-  if (serviceSelect instanceof HTMLSelectElement && serviceChips.length > 0) {
-    for (const chip of serviceChips) {
-      chip.addEventListener('click', () => {
-        const val = chip.getAttribute('data-service-chip') || '';
-        serviceSelect.value = val;
-        syncChips(val);
-        validateField(serviceSelect);
-      });
+
+  const selectService = (slug, fromQuery = false) => {
+    if (!ALLOWED_SERVICES.has(slug)) return;
+    if (serviceInput) serviceInput.value = slug;
+    for (const card of serviceCards) {
+      const active = card.getAttribute('data-service-card') === slug;
+      card.setAttribute('aria-checked', String(active));
     }
-    serviceSelect.addEventListener('change', () => syncChips(serviceSelect.value));
-  }
+    setFieldError('contact-service-error', '');
+    if (preselectBadge) preselectBadge.hidden = !fromQuery;
+    updateSummary();
+  };
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
+  const selectScope = (slug) => {
+    const next = scopeInput && scopeInput.value === slug ? '' : slug;
+    if (scopeInput) scopeInput.value = next;
+    for (const pill of scopePills) {
+      pill.setAttribute('aria-pressed', String(pill.getAttribute('data-scope-pill') === next));
+    }
+    updateSummary();
+  };
 
-    const invalidFields = [];
-    for (const field of trackedFields) {
-      if (!validateField(field)) {
-        invalidFields.push(field);
+  const updateSummary = () => {
+    const svc = serviceInput?.value || '';
+    if (sumServiceEl) {
+      sumServiceEl.textContent = svc && SERVICE_LABEL_KEYS[svc] ? tr(SERVICE_LABEL_KEYS[svc]) : '-';
+    }
+    const scp = scopeInput?.value || '';
+    if (sumScopeWrap && sumScopeEl) {
+      if (scp && SCOPE_LABEL_KEYS[scp]) {
+        sumScopeWrap.hidden = false;
+        sumScopeEl.textContent = tr(SCOPE_LABEL_KEYS[scp]);
+      } else {
+        sumScopeWrap.hidden = true;
       }
     }
+    if (sumBriefEl && messageInput) {
+      const raw = messageInput.value.trim();
+      sumBriefEl.textContent = raw.length > 120 ? `${raw.slice(0, 117)}...` : (raw || '-');
+    }
+  };
 
-    if (invalidFields.length > 0) {
-      const count = invalidFields.length;
-      setStatus(
-        'error',
-        `Please fix ${count} highlighted ${count === 1 ? 'field' : 'fields'} before submitting.`
-      );
-      invalidFields[0].focus();
-      return;
+  const updateStepChrome = () => {
+    const titleKeys = { 1: 'step1_label', 2: 'step2_label', 3: 'step3_label' };
+    if (stepCounterEl) stepCounterEl.textContent = tr('step_of', { cur: currentStep });
+    if (stepTitleEl) stepTitleEl.textContent = tr(titleKeys[currentStep]);
+    bars.forEach((bar, i) => {
+      const stepNum = i + 1;
+      bar.classList.toggle('is-done', stepNum < currentStep);
+      bar.classList.toggle('is-current', stepNum === currentStep);
+    });
+    updateSummary();
+  };
+
+  const goToStep = (nextStep, { focusFirst = false } = {}) => {
+    const goingBack = nextStep < currentStep;
+    currentStep = Math.max(1, Math.min(3, nextStep));
+    steps.forEach((el) => {
+      const num = Number(el.getAttribute('data-form-step'));
+      const active = num === currentStep;
+      el.classList.toggle('is-active', active);
+      el.classList.toggle('is-back', active && goingBack);
+      el.hidden = !active;
+    });
+    setStatus('', '');
+    updateStepChrome();
+
+    if (focusFirst) {
+      const activePanel = steps.find((s) => Number(s.getAttribute('data-form-step')) === currentStep);
+      const target = activePanel?.querySelector('button[aria-checked="true"], input:not([type="hidden"]), textarea, button');
+      if (target instanceof HTMLElement) target.focus({ preventScroll: true });
+    }
+  };
+
+  const validateStep = (stepNum) => {
+    if (stepNum === 1) {
+      const val = (serviceInput?.value || '').trim();
+      if (!ALLOWED_SERVICES.has(val)) {
+        setFieldError('contact-service-error', tr('err_service'));
+        setStatus('error', tr('err_step'));
+        serviceCards[0]?.focus();
+        return false;
+      }
+      setFieldError('contact-service-error', '');
+      return true;
     }
 
-    setStatus(
-      'success',
-      'Validation complete. Because this is a static frontend without a backend mail server, no message was transmitted. Connect a form endpoint or reach PT. Alianz Teknologi Mandiri through our Jakarta Selatan support channels.'
-    );
-    form.reset();
-    syncChips('');
+    if (stepNum === 2) {
+      const val = (messageInput?.value || '').trim();
+      if (val.length < 10) {
+        messageInput?.setAttribute('aria-invalid', 'true');
+        setFieldError('contact-message-error', tr('err_message'));
+        setStatus('error', tr('err_step'));
+        messageInput?.focus();
+        return false;
+      }
+      messageInput?.removeAttribute('aria-invalid');
+      setFieldError('contact-message-error', '');
+      return true;
+    }
+
+    if (stepNum === 3) {
+      let firstBad = null;
+      const nameVal = (nameInput?.value || '').trim();
+      if (nameVal.length < 2) {
+        nameInput?.setAttribute('aria-invalid', 'true');
+        setFieldError('contact-name-error', tr('err_name'));
+        firstBad = firstBad || nameInput;
+      } else {
+        nameInput?.removeAttribute('aria-invalid');
+        setFieldError('contact-name-error', '');
+      }
+
+      const emailVal = (emailInput?.value || '').trim();
+      const emailOk = /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/.test(emailVal);
+      if (!emailOk) {
+        emailInput?.setAttribute('aria-invalid', 'true');
+        setFieldError('contact-email-error', tr('err_email'));
+        firstBad = firstBad || emailInput;
+      } else {
+        emailInput?.removeAttribute('aria-invalid');
+        setFieldError('contact-email-error', '');
+      }
+
+      if (firstBad) {
+        setStatus('error', tr('err_step'));
+        firstBad.focus();
+        return false;
+      }
+      return true;
+    }
+
+    return true;
+  };
+
+  // Service cards click & keyboard arrow support
+  serviceCards.forEach((card, idx) => {
+    card.addEventListener('click', () => {
+      const slug = card.getAttribute('data-service-card') || '';
+      selectService(slug, false);
+    });
+    card.addEventListener('keydown', (e) => {
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (idx + 1) % serviceCards.length;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (idx - 1 + serviceCards.length) % serviceCards.length;
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        const target = serviceCards[nextIdx];
+        selectService(target.getAttribute('data-service-card') || '', false);
+        target.focus();
+      }
+    });
   });
+
+  // Scope pills
+  for (const pill of scopePills) {
+    pill.addEventListener('click', () => {
+      selectScope(pill.getAttribute('data-scope-pill') || '');
+    });
+  }
+
+  // Live re-validation when invalid
+  messageInput?.addEventListener('input', () => {
+    if (messageInput.getAttribute('aria-invalid') === 'true' && messageInput.value.trim().length >= 10) {
+      messageInput.removeAttribute('aria-invalid');
+      setFieldError('contact-message-error', '');
+    }
+    updateSummary();
+  });
+  nameInput?.addEventListener('input', () => {
+    if (nameInput.getAttribute('aria-invalid') === 'true' && nameInput.value.trim().length >= 2) {
+      nameInput.removeAttribute('aria-invalid');
+      setFieldError('contact-name-error', '');
+    }
+  });
+  emailInput?.addEventListener('input', () => {
+    if (emailInput.getAttribute('aria-invalid') === 'true' && /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/.test(emailInput.value.trim())) {
+      emailInput.removeAttribute('aria-invalid');
+      setFieldError('contact-email-error', '');
+    }
+  });
+
+  // Step buttons
+  for (const btn of form.querySelectorAll('[data-step-next]')) {
+    btn.addEventListener('click', () => {
+      if (validateStep(currentStep)) {
+        goToStep(currentStep + 1, { focusFirst: true });
+      }
+    });
+  }
+  for (const btn of form.querySelectorAll('[data-step-prev]')) {
+    btn.addEventListener('click', () => {
+      goToStep(currentStep - 1, { focusFirst: true });
+    });
+  }
+
+  // Final submit (honest static validation)
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validateStep(1)) { goToStep(1); return; }
+    if (!validateStep(2)) { goToStep(2); return; }
+    if (!validateStep(3)) return;
+    setStatus('success', tr('status_valid_ok'));
+  });
+
+  // Pre-select service from validated URL query (?service=cloud)
+  const params = new URLSearchParams(window.location.search);
+  const querySvc = (params.get('service') || '').trim().toLowerCase();
+  if (ALLOWED_SERVICES.has(querySvc)) {
+    selectService(querySvc, true);
+  }
+
+  // Re-translate dynamic step labels & summary on language toggle
+  window.addEventListener('alianz:langchange', () => {
+    updateStepChrome();
+  });
+
+  goToStep(1);
 }

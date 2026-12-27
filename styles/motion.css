@@ -1,34 +1,100 @@
 :root {
-  --m-in: 200ms;
-  --m-out: 150ms;
-  --m-press: 90ms;
-  --m-card: 260ms;
-  --m-panel: 300ms;
-  --m-enter: 720ms;
+  --m-in: 180ms;
+  --m-out: 140ms;
+  --m-press: 100ms;
+  --m-card: 220ms;
+  --m-panel: 240ms;
+  --m-enter: 420ms;
   --m-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --m-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Native multi-page view transition crossfade */
+@media (max-width: 767px) {
+  :root {
+    --m-in: 150ms;
+    --m-out: 110ms;
+    --m-press: 95ms;
+    --m-card: 170ms;
+    --m-panel: 200ms;
+    --m-enter: 280ms;
+  }
+}
+
+/* Native multi-page view transition crossfade (snappy adaptive desktop vs mobile) */
 @view-transition {
   navigation: auto;
 }
 
 ::view-transition-old(root) {
-  animation: vtOut 200ms var(--m-ease) both;
+  animation: vtOut 180ms var(--m-ease) both;
 }
 
 ::view-transition-new(root) {
-  animation: vtIn 260ms var(--m-ease) both;
+  animation: vtIn 250ms var(--m-ease) both;
+}
+
+@media (max-width: 767px) {
+  ::view-transition-old(root) {
+    animation-duration: 130ms;
+  }
+
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
 }
 
 @keyframes vtOut {
   from { opacity: 1; }
-  to { opacity: 0.2; }
+  to { opacity: 0.3; }
 }
 
 @keyframes vtIn {
-  from { opacity: 0.2; transform: translate3d(0, 6px, 0); }
+  from { opacity: 0.3; transform: translate3d(0, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Home Hero 4-Phase Signature Logo Entrance Keyframes */
+@keyframes heroAuraForm {
+  0% { opacity: 0; transform: scale(0.52); }
+  55% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 0.85; transform: scale(1); }
+}
+
+@keyframes heroOrbitRingIn {
+  from { opacity: 0; transform: scale(0.84); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heroOrbitNodesIn {
+  from { opacity: 0; transform: scale(0.75); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heroLogoReveal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.86);
+    filter: drop-shadow(0 0 24px rgba(232, 176, 75, 0.55));
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.015);
+    filter: drop-shadow(0 8px 22px rgba(232, 176, 75, 0.28));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 6px 16px rgba(15, 8, 28, 0.45));
+  }
+}
+
+@keyframes stepSlideIn {
+  from { opacity: 0; transform: translate3d(10px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes stepSlideBack {
+  from { opacity: 0; transform: translate3d(-10px, 0, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
@@ -74,9 +140,59 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Phase 1: Energy Aura Formation */
+  html:not([data-motion="off"]) .hero-emblem__aura {
+    animation: heroAuraForm 520ms var(--m-ease) 0ms both;
+  }
+
+  /* Phase 2: Sequential Orbit Ring & Node Activation -> Phase 4: Ambient Slow Orbit */
   html:not([data-motion="off"]) .hero-emblem {
-    animation: slowOrbit 56s linear infinite;
+    animation: slowOrbit 56s linear 820ms infinite;
     transform-origin: center;
+  }
+
+  html:not([data-motion="off"]) .hero-emblem__ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: heroOrbitRingIn 520ms var(--m-ease) both;
+  }
+
+  html:not([data-motion="off"]) .hero-emblem__ring--core { animation-delay: 110ms; }
+  html:not([data-motion="off"]) .hero-emblem__ring--mid { animation-delay: 200ms; }
+  html:not([data-motion="off"]) .hero-emblem__ring--outer { animation-delay: 280ms; }
+
+  html:not([data-motion="off"]) .hero-emblem__nodes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: heroOrbitNodesIn 460ms var(--m-ease) 340ms both;
+  }
+
+  /* Phase 3: Official Monogram Logo Reveal (plays once, stays rock-stable) */
+  html:not([data-motion="off"]) .hero__emblem-wrap--sig .hero-emblem__logo {
+    animation: heroLogoReveal 620ms var(--m-ease) 320ms both;
+  }
+
+  @media (max-width: 767px) {
+    html:not([data-motion="off"]) .hero-emblem__aura {
+      animation-duration: 340ms;
+    }
+    html:not([data-motion="off"]) .hero-emblem__ring {
+      animation-duration: 340ms;
+    }
+    html:not([data-motion="off"]) .hero-emblem__ring--core { animation-delay: 60ms; }
+    html:not([data-motion="off"]) .hero-emblem__ring--mid { animation-delay: 110ms; }
+    html:not([data-motion="off"]) .hero-emblem__ring--outer { animation-delay: 160ms; }
+    html:not([data-motion="off"]) .hero-emblem__nodes {
+      animation-duration: 300ms;
+      animation-delay: 190ms;
+    }
+    html:not([data-motion="off"]) .hero__emblem-wrap--sig .hero-emblem__logo {
+      animation-duration: 420ms;
+      animation-delay: 180ms;
+    }
+    html:not([data-motion="off"]) .hero-emblem {
+      animation-delay: 520ms;
+    }
   }
 
   html:not([data-motion="off"]) .hero .line-reveal__inner {
@@ -85,29 +201,53 @@
   }
 
   html:not([data-motion="off"]) .hero .line-reveal:nth-child(2) .line-reveal__inner {
-    animation-delay: 110ms;
+    animation-delay: 55ms;
   }
 
   html:not([data-motion="off"]) .hero [data-enter] {
-    animation: heroEnter 640ms var(--m-ease-enter) both;
+    animation: heroEnter 380ms var(--m-ease-enter) both;
   }
 
   html:not([data-motion="off"]) .hero [data-enter="1"] { animation-delay: 0ms; }
-  html:not([data-motion="off"]) .hero [data-enter="2"] { animation-delay: 120ms; }
-  html:not([data-motion="off"]) .hero [data-enter="3"] { animation-delay: 200ms; }
-  html:not([data-motion="off"]) .hero [data-enter="4"] { animation-delay: 260ms; }
+  html:not([data-motion="off"]) .hero [data-enter="2"] { animation-delay: 70ms; }
+  html:not([data-motion="off"]) .hero [data-enter="3"] { animation-delay: 125ms; }
+  html:not([data-motion="off"]) .hero [data-enter="4"] { animation-delay: 175ms; }
 
   html.has-reveal:not([data-motion="off"]) [data-reveal] {
     opacity: 0;
-    transform: translate3d(0, 22px, 0);
+    transform: translate3d(0, 12px, 0);
     transition:
-      opacity 640ms var(--m-ease-enter),
-      transform 640ms var(--m-ease-enter);
+      opacity 360ms var(--m-ease-enter),
+      transform 360ms var(--m-ease-enter);
+  }
+
+  @media (max-width: 767px) {
+    html.has-reveal:not([data-motion="off"]) [data-reveal] {
+      transform: translate3d(0, 8px, 0);
+      transition-duration: 220ms;
+    }
   }
 
   html.has-reveal:not([data-motion="off"]) [data-reveal].is-revealed {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+
+  /* Tactile mobile app-like tap feedback */
+  @media (max-width: 767px) {
+    html:not([data-motion="off"]) :is(.btn, .sb-card, .bottom-nav__link, .svc-step-card, .tier-tab, .lang-btn):active {
+      transform: scale(0.975);
+      transition: transform 105ms var(--m-ease);
+    }
+  }
+
+  /* Smooth multi-step form transitions */
+  html:not([data-motion="off"]) .form-step.is-active {
+    animation: stepSlideIn 210ms var(--m-ease) both;
+  }
+
+  html:not([data-motion="off"]) .form-step.is-active.is-back {
+    animation-name: stepSlideBack;
   }
 
   html:not([data-motion="off"]) .hero-panel.is-active {
@@ -240,11 +380,24 @@
 
   .hero .line-reveal__inner,
   .hero [data-enter],
+  .hero-emblem__aura,
+  .hero-emblem__ring,
+  .hero-emblem__nodes,
   [data-reveal] {
     animation: none !important;
     opacity: 1 !important;
     clip-path: none !important;
     transform: none !important;
+  }
+
+  .hero__emblem-wrap--sig .hero-emblem__logo {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .found-pulse {
+    display: none;
   }
 
   .marquee__track {

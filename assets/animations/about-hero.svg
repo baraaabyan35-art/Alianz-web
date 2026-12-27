@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="720" height="480" role="img" aria-labelledby="title desc">
+<title id="title">Legacy Since 2015</title><desc id="desc">Gold 2015 lettering, with particles following precisely drawn elliptical orbital paths.</desc><style>
+  .reveal{animation:enter .65s cubic-bezier(.2,.75,.2,1) both;transform-box:fill-box;transform-origin:center}
+  .d1{animation-delay:.12s}.d2{animation-delay:.32s}.d3{animation-delay:.52s}.d4{animation-delay:.72s}
+  .route{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .7s ease-out .46s both}
+  .late{animation:appear .35s ease-out 1.25s both}
+  .ambient{animation:float 4.8s ease-in-out 1.4s infinite;transform-box:fill-box;transform-origin:center}
+  .ambient2{animation-duration:5.8s;animation-delay:1.65s}
+  .ambient3{animation-duration:6.2s;animation-delay:1.85s}
+  .pulse-dot{animation:blink 2.8s ease-in-out 1.4s infinite}
+  @keyframes enter{from{opacity:0;transform:translateY(9px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes draw{from{stroke-dashoffset:1;opacity:.2}to{stroke-dashoffset:0;opacity:1}}
+  @keyframes appear{from{opacity:0}to{opacity:1}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
+  @media(prefers-reduced-motion:reduce){.reveal,.route,.late,.ambient,.pulse-dot{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}.motion{display:none}.static{display:inline}}
+  .static{display:none}
+  @media(prefers-reduced-motion:reduce){.static{display:inline}}
+</style><defs>
+<linearGradient id="yeargold" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#FFE3A1"/><stop offset=".55" stop-color="#E7B65C"/><stop offset="1" stop-color="#A6752D"/></linearGradient>
+</defs>
+<g class="reveal">
+<rect x="60" y="65" width="240" height="112" rx="16" fill="#2B1943" fill-opacity=".8" stroke="#93724C"/>
+<text x="182" y="151" font-size="82" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" fill="#624125" opacity=".7">2015</text>
+<text x="180" y="147" font-size="82" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" fill="url(#yeargold)">2015</text>
+</g>
+<g transform="translate(180 120) rotate(-16)">
+<path class="route" pathLength="1" d="M155 0 A155 65 0 1 1 -155 0 A155 65 0 1 1 155 0" stroke="#C7A264" stroke-width="1" fill="none" opacity=".65"/>
+<circle class="motion" r="4.5" fill="#FFE1A1" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.3s" fill="freeze"/><animateMotion path="M155 0 A155 65 0 1 1 -155 0 A155 65 0 1 1 155 0" dur="9s" begin="1.3s" repeatCount="indefinite" calcMode="paced"/></circle>
+<circle class="motion" r="3" fill="#E3B75E" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.3s" fill="freeze"/><animateMotion path="M-155 0 A155 65 0 1 1 155 0 A155 65 0 1 1 -155 0" dur="9s" begin="1.3s" repeatCount="indefinite" calcMode="paced"/></circle>
+<circle class="static" cx="155" cy="0" r="4.5" fill="#FFE1A1"/><circle class="static" cx="-155" cy="0" r="3" fill="#E3B75E"/>
+</g>
+<g transform="translate(180 120) rotate(16)">
+<path class="route" pathLength="1" d="M142 0 A142 90 0 1 0 -142 0 A142 90 0 1 0 142 0" stroke="#A481D1" stroke-width=".8" fill="none" opacity=".55"/>
+<circle class="motion" r="3" fill="#C4A1EE" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.3s" fill="freeze"/><animateMotion path="M142 0 A142 90 0 1 0 -142 0 A142 90 0 1 0 142 0" dur="14s" begin="1.3s" repeatCount="indefinite" calcMode="paced"/></circle>
+<circle class="static" cx="142" cy="0" r="3" fill="#C4A1EE"/>
+</g></svg>

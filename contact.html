@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Contact: PT. Alianz Teknologi Mandiri</title>
-  <meta name="description" content="Contact PT. Alianz Teknologi Mandiri in Jakarta Selatan for banking solutions, cloud hosting, IT procurement, custom development, and 24/7 technical support.">
+  <title>Contact | PT. Alianz Teknologi Mandiri</title>
+  <meta name="description" content="Contact PT. Alianz Teknologi Mandiri at Griya Madani, Setiabudi, Jakarta Selatan for banking software, cloud hosting, IT solutions, and 24/7 technical support.">
   <meta name="theme-color" content="#0F081C">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="icon" href="assets/img/logoa.png" type="image/png">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,8 +16,8 @@
   <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/motion.css">
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+<body data-page="contact">
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap site-header__inner">
@@ -25,22 +27,22 @@
 
       <nav class="site-nav" aria-label="Primary">
         <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="index.html">Home</a></li>
-          <li><a class="site-nav__link" href="services.html">Services</a></li>
-          <li><a class="site-nav__link" href="about.html">About</a></li>
-          <li><a class="site-nav__link" href="contact.html" aria-current="page">Contact</a></li>
+          <li><a class="site-nav__link" href="index.html" data-i18n="nav_home">Home</a></li>
+          <li><a class="site-nav__link" href="services.html" data-i18n="nav_services">Services</a></li>
+          <li><a class="site-nav__link" href="about.html" data-i18n="nav_about">About</a></li>
+          <li><a class="site-nav__link" href="contact.html" aria-current="page" data-i18n="nav_contact">Contact</a></li>
         </ul>
       </nav>
 
-      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html" data-magnetic>Contact team</a>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="false">ID</button>
+        </div>
+        <a class="btn btn--primary btn--sm site-header__cta" href="contact.html#inquiry" data-magnetic data-i18n="nav_cta">Contact team</a>
+      </div>
 
-      <button
-        type="button"
-        data-nav-toggle
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-        aria-label="Open navigation menu"
-      >
+      <button type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
         <svg class="nav-toggle__open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -56,11 +58,11 @@
 
   <div id="mobile-nav" data-nav-drawer hidden>
     <nav class="nav-drawer__panel" aria-label="Mobile navigation">
-      <a class="nav-drawer__link" href="index.html">Home</a>
-      <a class="nav-drawer__link" href="services.html">Services</a>
-      <a class="nav-drawer__link" href="about.html">About</a>
-      <a class="nav-drawer__link" href="contact.html" aria-current="page">Contact</a>
-      <a class="btn btn--primary nav-drawer__cta" href="contact.html">Contact team</a>
+      <a class="nav-drawer__link" href="index.html" data-i18n="nav_home">Home</a>
+      <a class="nav-drawer__link" href="services.html" data-i18n="nav_services">Services</a>
+      <a class="nav-drawer__link" href="about.html" data-i18n="nav_about">About</a>
+      <a class="nav-drawer__link" href="contact.html" aria-current="page" data-i18n="nav_contact">Contact</a>
+      <a class="btn btn--primary nav-drawer__cta" href="contact.html#inquiry" data-i18n="nav_cta">Contact team</a>
     </nav>
   </div>
 
@@ -70,115 +72,263 @@
       <div class="wrap hero__inner-grid" style="position:relative;z-index:1">
         <div class="hero__content">
           <h1>
-            <span class="line-reveal"><span class="line-reveal__inner">Start a Conversation</span></span>
-            <span class="line-reveal"><span class="line-reveal__inner">With Our <span class="hero__accent">Team.</span></span></span>
+            <span class="line-reveal"><span class="line-reveal__inner" data-i18n="cnt_h1_l1">Start a Conversation</span></span>
+            <span class="line-reveal"><span class="line-reveal__inner"><span data-i18n="cnt_h1_l2">With Our </span><span class="hero__accent" data-i18n="cnt_h1_accent">Team.</span></span></span>
           </h1>
-          <p class="hero__lead" data-enter="2">Jakarta Selatan engineering and 24/7 technical support for banking software, cloud hosting, and office LAN infrastructure.</p>
+          <p class="hero__lead" data-enter="2" data-i18n="cnt_lead">Jakarta Selatan engineering and 24/7 technical support for banking software, cloud hosting, and office LAN infrastructure.</p>
         </div>
-        <div class="hero__inner-art" aria-hidden="true" data-enter="3">
-          <svg width="170" height="170" viewBox="0 0 170 170" fill="none">
-            <circle cx="85" cy="85" r="72" stroke="rgba(219,208,236,0.2)" stroke-width="1"></circle>
-            <circle cx="85" cy="85" r="46" stroke="rgba(232,176,75,0.45)" stroke-width="1.4" stroke-dasharray="4 6"></circle>
-            <circle cx="85" cy="85" r="14" fill="#E8B04B"></circle>
-          </svg>
-        </div>
+        <div class="hero__inner-art hero__inner-art--contact" data-hero-svg="assets/animations/contact-hero.svg" aria-hidden="true"></div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="contact-heading">
+    <section class="section section--contact-main" aria-labelledby="contact-heading">
       <div class="wrap">
         <h2 class="sr-only" id="contact-heading">Office Location, 24/7 Support Channels, and Inquiry Form</h2>
 
         <div class="contact-studio">
-          <aside class="stack" aria-labelledby="channels-heading">
-            <div class="channel-grid">
-              <div class="channel-tile channel-tile--dark" style="padding:1.5rem">
-                <h3 id="channels-heading" class="channel-tile__title" style="font-size:1.15rem">Jakarta Selatan Office</h3>
-                <p class="channel-tile__desc" style="font-size:0.9rem">PT. Alianz Teknologi Mandiri, Griya Madani, Jl. Karbela Selatan, Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta</p>
-                <div style="margin-top:0.65rem">
-                  <button type="button" class="copy-btn" style="color:#E8B04B;border-color:rgba(232,176,75,0.45)" data-copy-address="PT. Alianz Teknologi Mandiri, Griya Madani, Jl. Karbela Selatan, Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta">Copy office address</button>
+          <!-- Premium Compact Contact Information Bento -->
+          <aside class="contact-bento" aria-labelledby="channels-heading">
+            <article class="cb-card cb-card--office">
+              <div class="cb-card__top">
+                <span class="cb-icon cb-icon--gold" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </span>
+                <span class="cb-kicker" data-i18n="cnt_office_tag">Headquarters</span>
+              </div>
+              <h3 id="channels-heading" class="cb-office__title" data-i18n="cnt_office_h3">Jakarta Selatan Office</h3>
+              <p class="cb-office__addr">PT. Alianz Teknologi Mandiri, Griya Madani, Jl. Karbela Selatan, Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta</p>
+              <div class="cb-office__actions">
+                <button type="button" class="cb-copy-btn" data-copy-address="PT. Alianz Teknologi Mandiri, Griya Madani, Jl. Karbela Selatan, Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span data-copy-label data-i18n="cnt_copy_btn">Copy address</span>
+                </button>
+                <span class="cb-copy-status" data-copy-status role="status" aria-live="polite"></span>
+              </div>
+            </article>
+
+            <div class="cb-channels">
+              <article class="cb-card cb-card--chan">
+                <span class="cb-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </span>
+                <div class="cb-chan__body">
+                  <span class="cb-chan__title" data-i18n="cnt_phone_t">Phone Support</span>
+                  <span class="cb-chan__desc" data-i18n="cnt_phone_d">24/7 client desk</span>
                 </div>
-                <p class="copy-status" style="color:#86EFAC" data-copy-status role="status" aria-live="polite"></p>
-              </div>
+              </article>
 
-              <div class="channel-tile">
-                <span class="channel-tile__title">24/7 Phone Desk</span>
-                <p class="channel-tile__desc">Technical assistance line for active enterprise clients.</p>
-              </div>
+              <article class="cb-card cb-card--chan cb-card--tint">
+                <span class="cb-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </span>
+                <div class="cb-chan__body">
+                  <span class="cb-chan__title" data-i18n="cnt_chat_t">Live Chat</span>
+                  <span class="cb-chan__desc" data-i18n="cnt_chat_d">Real-time guidance</span>
+                </div>
+              </article>
 
-              <div class="channel-tile">
-                <span class="channel-tile__title">24/7 Live Chat</span>
-                <p class="channel-tile__desc">Real-time guidance for cloud, app, and workstation issues.</p>
-              </div>
-
-              <div class="channel-tile" style="grid-column:1 / -1">
-                <span class="channel-tile__title">Ticketing System</span>
-                <p class="channel-tile__desc">24/7 structured tracking for hardware, software, and office LAN requests.</p>
-              </div>
+              <article class="cb-card cb-card--chan cb-card--wide">
+                <span class="cb-icon cb-icon--plum" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                </span>
+                <div class="cb-chan__body">
+                  <span class="cb-chan__title" data-i18n="cnt_ticket_t">Ticketing</span>
+                  <span class="cb-chan__desc" data-i18n="cnt_ticket_d">Tracked IT &amp; LAN</span>
+                </div>
+              </article>
             </div>
-
-            <p class="t-small muted">Independent Indonesian IT firm established in 2015 (not affiliated with Allianz insurance).</p>
           </aside>
 
-          <div id="inquiry-form" class="contact-card" aria-labelledby="form-heading">
-            <div class="stack--sm">
-              <h3 id="form-heading">Scope Your Inquiry</h3>
-              <p class="contact-note">Frontend-only validation preview: this form validates fields locally without transmitting email. Connect a live form endpoint before production launch.</p>
+          <!-- Elevated 3-Step Multi-Step Inquiry Form (#inquiry) -->
+          <div id="inquiry" class="contact-card contact-card--elevated" aria-labelledby="form-heading">
+            <div class="contact-card__head">
+              <h3 id="form-heading" data-i18n="cnt_form_h3">Scope Your Inquiry</h3>
+              <span class="step-pill" data-step-counter>Step 1 of 3</span>
             </div>
 
             <form class="contact-form" data-contact-form>
-              <div class="form-field">
-                <span class="field__label">Quick select service <span class="field-badge">Required</span></span>
-                <div class="service-chips" role="group" aria-label="Quick service selector">
-                  <button type="button" class="service-chip" data-service-chip="banking" aria-pressed="false">Micro Banking</button>
-                  <button type="button" class="service-chip" data-service-chip="cloud" aria-pressed="false">Cloud &amp; SaaS</button>
-                  <button type="button" class="service-chip" data-service-chip="solutions" aria-pressed="false">IT Solutions</button>
-                  <button type="button" class="service-chip" data-service-chip="consulting" aria-pressed="false">Dev &amp; Consulting</button>
-                  <button type="button" class="service-chip" data-service-chip="support" aria-pressed="false">24/7 Support &amp; LAN</button>
-                </div>
+              <input type="hidden" name="service" value="">
+              <input type="hidden" name="scope" value="">
+
+              <!-- Numbered Stepper Indicator -->
+              <div class="stepper" aria-live="polite">
+                <ol class="stepper__list">
+                  <li class="stepper__item is-current" data-step-bar="1">
+                    <span class="stepper__num">1</span>
+                    <span class="stepper__lbl" data-i18n="step_short_1">Service</span>
+                  </li>
+                  <li class="stepper__item" data-step-bar="2">
+                    <span class="stepper__num">2</span>
+                    <span class="stepper__lbl" data-i18n="step_short_2">Project</span>
+                  </li>
+                  <li class="stepper__item" data-step-bar="3">
+                    <span class="stepper__num">3</span>
+                    <span class="stepper__lbl" data-i18n="step_short_3">Details</span>
+                  </li>
+                </ol>
+                <p class="stepper__heading" data-step-title data-i18n="step1_label">Choose Your Service</p>
               </div>
 
-              <div class="form-field">
-                <label for="contact-service">Selected service <span class="field-badge">Required</span></label>
-                <select id="contact-service" name="service" required aria-describedby="contact-service-error">
-                  <option value="">Choose a service</option>
-                  <option value="banking">Transaction &amp; Micro Banking Solutions</option>
-                  <option value="cloud">Cloud &amp; Internet Productive Services</option>
-                  <option value="solutions">IT Business Solutions</option>
-                  <option value="consulting">IT Development &amp; Consulting</option>
-                  <option value="support">24/7 Technical Support &amp; LAN Infrastructure</option>
-                </select>
+              <!-- Step 1: Choose Your Service -->
+              <div class="form-step is-active" data-form-step="1">
+                <span class="step-preselect-badge" data-preselect-badge hidden>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span data-i18n="step_preselect">Pre-selected from Services</span>
+                </span>
+
+                <div class="svc-step-grid" role="radiogroup" aria-label="Choose a service" aria-describedby="contact-service-error">
+                  <button type="button" role="radio" class="svc-step-card" data-service-card="banking" aria-checked="false">
+                    <span class="svc-step-card__head">
+                      <span class="svc-step-card__ico" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11"></path></svg>
+                      </span>
+                      <span class="svc-step-card__check" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                    </span>
+                    <span class="svc-step-card__title" data-i18n="svc_opt_banking_t">Transaction &amp; Micro Banking</span>
+                    <span class="svc-step-card__sub" data-i18n="svc_opt_banking_s">Conventional &amp; Syariah compliance</span>
+                  </button>
+
+                  <button type="button" role="radio" class="svc-step-card" data-service-card="cloud" aria-checked="false">
+                    <span class="svc-step-card__head">
+                      <span class="svc-step-card__ico" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+                      </span>
+                      <span class="svc-step-card__check" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                    </span>
+                    <span class="svc-step-card__title" data-i18n="svc_opt_cloud_t">Cloud &amp; Productive Services</span>
+                    <span class="svc-step-card__sub" data-i18n="svc_opt_cloud_s">Hosting, self-managed &amp; SaaS</span>
+                  </button>
+
+                  <button type="button" role="radio" class="svc-step-card" data-service-card="solutions" aria-checked="false">
+                    <span class="svc-step-card__head">
+                      <span class="svc-step-card__ico" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect></svg>
+                      </span>
+                      <span class="svc-step-card__check" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                    </span>
+                    <span class="svc-step-card__title" data-i18n="svc_opt_solutions_t">IT Business Solutions</span>
+                    <span class="svc-step-card__sub" data-i18n="svc_opt_solutions_s">Hardware, licensing &amp; rollout</span>
+                  </button>
+
+                  <button type="button" role="radio" class="svc-step-card" data-service-card="consulting" aria-checked="false">
+                    <span class="svc-step-card__head">
+                      <span class="svc-step-card__ico" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                      </span>
+                      <span class="svc-step-card__check" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                    </span>
+                    <span class="svc-step-card__title" data-i18n="svc_opt_consulting_t">Development &amp; Consulting</span>
+                    <span class="svc-step-card__sub" data-i18n="svc_opt_consulting_s">Custom web apps &amp; IT advisory</span>
+                  </button>
+
+                  <button type="button" role="radio" class="svc-step-card" data-service-card="support" aria-checked="false">
+                    <span class="svc-step-card__head">
+                      <span class="svc-step-card__ico" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+                      </span>
+                      <span class="svc-step-card__check" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                    </span>
+                    <span class="svc-step-card__title" data-i18n="svc_opt_support_t">24/7 Support &amp; LAN</span>
+                    <span class="svc-step-card__sub" data-i18n="svc_opt_support_s">Office LAN &amp; helpdesk coverage</span>
+                  </button>
+
+                  <button type="button" role="radio" class="svc-step-card" data-service-card="unsure" aria-checked="false">
+                    <span class="svc-step-card__head">
+                      <span class="svc-step-card__ico" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
+                      </span>
+                      <span class="svc-step-card__check" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                    </span>
+                    <span class="svc-step-card__title" data-i18n="svc_opt_unsure_t">Not Sure Yet</span>
+                    <span class="svc-step-card__sub" data-i18n="svc_opt_unsure_s">Help us scope the right fit</span>
+                  </button>
+                </div>
                 <div class="field-error" id="contact-service-error" hidden></div>
-              </div>
 
-              <div class="field-grid-2">
-                <div class="form-field">
-                  <label for="contact-name">Full name <span class="field-badge">Required</span></label>
-                  <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
-                  <div class="field-error" id="contact-name-error" hidden></div>
-                </div>
-
-                <div class="form-field">
-                  <label for="contact-email">Work email <span class="field-badge">Required</span></label>
-                  <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error">
-                  <div class="field-error" id="contact-email-error" hidden></div>
+                <div class="step-actions">
+                  <button type="button" class="btn btn--primary btn--next" data-step-next>
+                    <span data-i18n="btn_next">Continue</span>
+                    <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                  </button>
                 </div>
               </div>
 
-              <div class="form-field">
-                <label for="contact-company">Company or organization <span class="field-badge">Optional</span></label>
-                <input id="contact-company" name="company" type="text" autocomplete="organization">
+              <!-- Step 2: Project Requirements -->
+              <div class="form-step" data-form-step="2" hidden>
+                <div class="form-field">
+                  <span class="field__label"><span data-i18n="lbl_engagement">Engagement type</span> <span class="field-badge" data-i18n="lbl_optional">Optional</span></span>
+                  <div class="scope-pills" role="group" aria-label="Engagement type">
+                    <button type="button" class="scope-pill" data-scope-pill="new" aria-pressed="false" data-i18n="scope_new">New project</button>
+                    <button type="button" class="scope-pill" data-scope-pill="upgrade" aria-pressed="false" data-i18n="scope_upgrade">System upgrade</button>
+                    <button type="button" class="scope-pill" data-scope-pill="support" aria-pressed="false" data-i18n="scope_support">24/7 support</button>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-message"><span data-i18n="lbl_message">Project or support details</span> <span class="field-badge" data-i18n="lbl_required">Required</span></label>
+                  <textarea id="contact-message" name="message" rows="4" required aria-describedby="contact-message-error" data-i18n-placeholder="ph_message" placeholder="Briefly describe your operational goals, systems, or support needs..."></textarea>
+                  <div class="field-error" id="contact-message-error" hidden></div>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn btn--secondary" data-step-prev data-i18n="btn_prev">Previous</button>
+                  <button type="button" class="btn btn--primary btn--next" data-step-next>
+                    <span data-i18n="btn_next">Continue</span>
+                    <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                  </button>
+                </div>
               </div>
 
-              <div class="form-field">
-                <label for="contact-message">Project or support details <span class="field-badge">Required</span></label>
-                <textarea id="contact-message" name="message" rows="4" required aria-describedby="contact-message-error"></textarea>
-                <div class="field-error" id="contact-message-error" hidden></div>
+              <!-- Step 3: Contact Details & Summary -->
+              <div class="form-step" data-form-step="3" hidden>
+                <div class="field-grid-2">
+                  <div class="form-field">
+                    <label for="contact-name"><span data-i18n="lbl_name">Full name</span> <span class="field-badge" data-i18n="lbl_required">Required</span></label>
+                    <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error" data-i18n-placeholder="ph_name" placeholder="Your full name">
+                    <div class="field-error" id="contact-name-error" hidden></div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="contact-email"><span data-i18n="lbl_email">Work email</span> <span class="field-badge" data-i18n="lbl_required">Required</span></label>
+                    <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error" data-i18n-placeholder="ph_email" placeholder="name@company.com">
+                    <div class="field-error" id="contact-email-error" hidden></div>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-company"><span data-i18n="lbl_company">Company or organization</span> <span class="field-badge" data-i18n="lbl_optional">Optional</span></label>
+                  <input id="contact-company" name="company" type="text" autocomplete="organization" data-i18n-placeholder="ph_company" placeholder="Company or institution name">
+                </div>
+
+                <div class="inquiry-summary" aria-label="Inquiry summary">
+                  <span class="inquiry-summary__title" data-i18n="sum_title">Inquiry Summary</span>
+                  <div class="inquiry-summary__row"><strong data-i18n="sum_service">Service:</strong> <span data-summary-service>-</span></div>
+                  <div class="inquiry-summary__row" data-summary-scope-wrap hidden><strong data-i18n="sum_type">Type:</strong> <span data-summary-scope>-</span></div>
+                  <div class="inquiry-summary__row"><strong data-i18n="sum_brief">Brief:</strong> <span data-summary-brief>-</span></div>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn btn--secondary" data-step-prev data-i18n="btn_prev">Previous</button>
+                  <button type="submit" class="btn btn--primary btn--next" data-magnetic data-i18n="btn_validate">Validate inquiry</button>
+                </div>
               </div>
 
-              <div class="form-actions">
-                <button type="submit" class="btn btn--primary" data-magnetic>Validate inquiry</button>
-              </div>
+              <p class="form-preview-helper">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                <span data-i18n="cnt_form_note">Preview only. Your inquiry is not sent.</span>
+              </p>
 
               <div class="form-status" data-form-status role="status" aria-live="polite"></div>
             </form>
@@ -192,10 +342,10 @@
     <div class="wrap">
       <div class="site-footer__cta">
         <div class="stack--sm">
-          <h2>Review our full service capabilities</h2>
-          <p class="muted measure">Explore our five core IT services and engagement structures built for Indonesian SMEs and corporate enterprises.</p>
+          <h2 data-i18n="cnt_fcta_h2">Review our full service capabilities</h2>
+          <p class="muted measure" data-i18n="cnt_fcta_p">Explore our five core IT services and engagement structures built for Indonesian SMEs and corporate enterprises.</p>
         </div>
-        <a class="btn btn--primary" href="services.html">Explore services</a>
+        <a class="btn btn--primary" href="services.html" data-i18n="home_cta">Explore services</a>
       </div>
 
       <div class="site-footer__grid">
@@ -203,49 +353,86 @@
           <a class="brand-link" href="index.html">
             <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="365" height="70">
           </a>
-          <p class="t-small muted site-footer__desc">Indonesian information technology partner established in 2015, backed by 10+ years of combined IT experience for SMEs and corporate enterprises.</p>
+          <p class="t-small muted site-footer__desc" data-i18n="footer_desc">Indonesian information technology partner established in 2015, backed by 10+ years of combined IT experience for SMEs and corporate enterprises.</p>
           <p class="t-small muted">Griya Madani, Jl. Karbela Selatan, Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta</p>
         </div>
 
         <div class="site-footer__nav-mobile">
-          <h3 class="site-footer__heading">Navigation</h3>
+          <h3 class="site-footer__heading" data-i18n="footer_nav">Navigation</h3>
           <ul class="site-footer__list">
-            <li><a class="site-footer__link" href="index.html">Home</a></li>
-            <li><a class="site-footer__link" href="services.html">Services</a></li>
-            <li><a class="site-footer__link" href="about.html">About</a></li>
-            <li><a class="site-footer__link" href="contact.html">Contact</a></li>
+            <li><a class="site-footer__link" href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a class="site-footer__link" href="services.html" data-i18n="nav_services">Services</a></li>
+            <li><a class="site-footer__link" href="about.html" data-i18n="nav_about">About</a></li>
+            <li><a class="site-footer__link" href="contact.html" data-i18n="nav_contact">Contact</a></li>
           </ul>
         </div>
 
         <div class="site-footer__col--secondary">
-          <h3 class="site-footer__heading">Core Services</h3>
+          <h3 class="site-footer__heading" data-i18n="footer_services">Core Services</h3>
           <ul class="site-footer__list">
-            <li><a class="site-footer__link" href="services.html#banking">Transaction &amp; Micro Banking</a></li>
-            <li><a class="site-footer__link" href="services.html#cloud">Cloud &amp; Productive Services</a></li>
-            <li><a class="site-footer__link" href="services.html#solutions">IT Business Solutions</a></li>
-            <li><a class="site-footer__link" href="services.html#consulting">Development &amp; Consulting</a></li>
-            <li><a class="site-footer__link" href="services.html#support">24/7 Support &amp; LAN</a></li>
+            <li><a class="site-footer__link" href="services.html#banking" data-i18n="footer_svc_banking">Transaction &amp; Micro Banking</a></li>
+            <li><a class="site-footer__link" href="services.html#cloud" data-i18n="footer_svc_cloud">Cloud &amp; Productive Services</a></li>
+            <li><a class="site-footer__link" href="services.html#solutions" data-i18n="footer_svc_solutions">IT Business Solutions</a></li>
+            <li><a class="site-footer__link" href="services.html#consulting" data-i18n="footer_svc_consulting">Development &amp; Consulting</a></li>
+            <li><a class="site-footer__link" href="services.html#support" data-i18n="footer_svc_support">24/7 Support &amp; LAN</a></li>
           </ul>
         </div>
 
         <div class="site-footer__col--secondary">
-          <h3 class="site-footer__heading">Support Desk</h3>
+          <h3 class="site-footer__heading" data-i18n="footer_support">Support Desk</h3>
           <ul class="site-footer__list">
-            <li><a class="site-footer__link" href="contact.html">24/7 Phone Support</a></li>
-            <li><a class="site-footer__link" href="contact.html">24/7 Live Chat</a></li>
-            <li><a class="site-footer__link" href="contact.html">Ticketing System</a></li>
+            <li><a class="site-footer__link" href="contact.html?service=support#inquiry" data-i18n="footer_sup_phone">24/7 Phone Support</a></li>
+            <li><a class="site-footer__link" href="contact.html?service=support#inquiry" data-i18n="footer_sup_chat">24/7 Live Chat</a></li>
+            <li><a class="site-footer__link" href="contact.html?service=support#inquiry" data-i18n="footer_sup_ticket">Ticketing System</a></li>
           </ul>
         </div>
       </div>
 
       <div class="site-footer__legal">
-        <span>&copy; PT. Alianz Teknologi Mandiri. Established 2015.</span>
-        <span>Independent Indonesian IT firm (not affiliated with Allianz insurance).</span>
+        <span data-i18n="footer_copy">&copy; PT. Alianz Teknologi Mandiri. Established 2015.</span>
+        <span data-i18n="footer_indep">Independent Indonesian IT firm (not affiliated with Allianz insurance).</span>
       </div>
     </div>
   </footer>
 
-  <button type="button" class="scroll-top" data-scroll-top aria-label="Back to top">
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <ul class="bottom-nav__list">
+      <li>
+        <a class="bottom-nav__link" href="index.html">
+          <span class="bottom-nav__icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          </span>
+          <span data-i18n="nav_home">Home</span>
+        </a>
+      </li>
+      <li>
+        <a class="bottom-nav__link" href="services.html">
+          <span class="bottom-nav__icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+          </span>
+          <span data-i18n="nav_services">Services</span>
+        </a>
+      </li>
+      <li>
+        <a class="bottom-nav__link" href="about.html">
+          <span class="bottom-nav__icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+          </span>
+          <span data-i18n="nav_about">About</span>
+        </a>
+      </li>
+      <li>
+        <a class="bottom-nav__link" href="contact.html" aria-current="page">
+          <span class="bottom-nav__icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </span>
+          <span data-i18n="nav_contact">Contact</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <button type="button" class="scroll-top" data-scroll-top data-i18n-aria="back_to_top" aria-label="Back to top">
     <svg class="scroll-top__ring" viewBox="0 0 48 48" aria-hidden="true">
       <circle class="scroll-top__track" cx="24" cy="24" r="20"></circle>
       <circle class="scroll-top__progress" cx="24" cy="24" r="20"></circle>
@@ -256,6 +443,7 @@
     </svg>
   </button>
 
+  <script type="module" src="scripts/i18n.js"></script>
   <script type="module" src="scripts/nav.js"></script>
   <script type="module" src="scripts/ui.js"></script>
   <script type="module" src="scripts/contact-form.js"></script>

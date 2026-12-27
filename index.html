@@ -6,6 +6,8 @@
   <title>PT. Alianz Teknologi Mandiri: Enterprise IT &amp; Banking Systems</title>
   <meta name="description" content="PT. Alianz Teknologi Mandiri delivers central-bank-compliant micro banking software, commercial cloud hosting, tailored IT solutions, custom development, and 24/7 LAN support from Jakarta Selatan.">
   <meta name="theme-color" content="#0F081C">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="icon" href="assets/img/logoa.png" type="image/png">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,8 +16,8 @@
   <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/motion.css">
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+<body data-page="home">
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap site-header__inner">
@@ -25,14 +27,20 @@
 
       <nav class="site-nav" aria-label="Primary">
         <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="index.html" aria-current="page">Home</a></li>
-          <li><a class="site-nav__link" href="services.html">Services</a></li>
-          <li><a class="site-nav__link" href="about.html">About</a></li>
-          <li><a class="site-nav__link" href="contact.html">Contact</a></li>
+          <li><a class="site-nav__link" href="index.html" aria-current="page" data-i18n="nav_home">Home</a></li>
+          <li><a class="site-nav__link" href="services.html" data-i18n="nav_services">Services</a></li>
+          <li><a class="site-nav__link" href="about.html" data-i18n="nav_about">About</a></li>
+          <li><a class="site-nav__link" href="contact.html" data-i18n="nav_contact">Contact</a></li>
         </ul>
       </nav>
 
-      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html" data-magnetic>Contact team</a>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="false">ID</button>
+        </div>
+        <a class="btn btn--primary btn--sm site-header__cta" href="contact.html#inquiry" data-magnetic data-i18n="nav_cta">Contact team</a>
+      </div>
 
       <button
         type="button"
@@ -56,11 +64,11 @@
 
   <div id="mobile-nav" data-nav-drawer hidden>
     <nav class="nav-drawer__panel" aria-label="Mobile navigation">
-      <a class="nav-drawer__link" href="index.html" aria-current="page">Home</a>
-      <a class="nav-drawer__link" href="services.html">Services</a>
-      <a class="nav-drawer__link" href="about.html">About</a>
-      <a class="nav-drawer__link" href="contact.html">Contact</a>
-      <a class="btn btn--primary nav-drawer__cta" href="contact.html">Contact team</a>
+      <a class="nav-drawer__link" href="index.html" aria-current="page" data-i18n="nav_home">Home</a>
+      <a class="nav-drawer__link" href="services.html" data-i18n="nav_services">Services</a>
+      <a class="nav-drawer__link" href="about.html" data-i18n="nav_about">About</a>
+      <a class="nav-drawer__link" href="contact.html" data-i18n="nav_contact">Contact</a>
+      <a class="btn btn--primary nav-drawer__cta" href="contact.html#inquiry" data-i18n="nav_cta">Contact team</a>
     </nav>
   </div>
 
@@ -72,27 +80,30 @@
       <div class="wrap hero__grid--focused">
         <div class="hero__content">
           <h1 class="hero__title">
-            <span class="line-reveal"><span class="line-reveal__inner">Banking &amp; IT</span></span>
-            <span class="line-reveal"><span class="line-reveal__inner">Built to <span class="hero__accent">Endure.</span></span></span>
+            <span class="line-reveal"><span class="line-reveal__inner" data-i18n="home_h1_l1">Banking &amp; IT</span></span>
+            <span class="line-reveal"><span class="line-reveal__inner"><span data-i18n="home_h1_l2">Built to </span><span class="hero__accent" data-i18n="home_h1_accent">Endure.</span></span></span>
           </h1>
-          <p class="hero__lead" data-enter="2">Compliant micro banking software, commercial cloud hosting, and 24/7 LAN support engineered from Jakarta Selatan since 2015.</p>
+          <p class="hero__lead" data-enter="2" data-i18n="home_lead">Compliant micro banking software, commercial cloud hosting, and 24/7 LAN support engineered from Jakarta Selatan since 2015.</p>
           <div class="hero__actions" data-enter="3">
             <a class="btn btn--primary" href="services.html" data-magnetic>
-              Explore services
+              <span data-i18n="home_cta">Explore services</span>
               <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </a>
           </div>
         </div>
 
-        <div class="hero__emblem-wrap" data-enter="4">
+        <div class="hero__emblem-wrap hero__emblem-wrap--sig">
+          <span class="hero-emblem__aura" aria-hidden="true"></span>
           <svg class="hero-emblem" viewBox="0 0 420 420" fill="none" aria-hidden="true">
-            <circle cx="210" cy="210" r="186" stroke="rgba(219,208,236,0.14)" stroke-width="1"></circle>
-            <circle cx="210" cy="210" r="140" stroke="rgba(232,176,75,0.28)" stroke-width="1.2" stroke-dasharray="4 8"></circle>
-            <circle cx="210" cy="210" r="96" fill="#1E1038" stroke="rgba(219,208,236,0.26)" stroke-width="1.2"></circle>
-            <circle cx="210" cy="24" r="6" fill="#E8B04B"></circle>
-            <circle cx="350" cy="210" r="5" fill="#DBD0EC"></circle>
-            <circle cx="70" cy="210" r="4" fill="#8F80AD"></circle>
-            <circle cx="210" cy="396" r="5" fill="#E8B04B" fill-opacity="0.7"></circle>
+            <circle class="hero-emblem__ring hero-emblem__ring--outer" cx="210" cy="210" r="186" stroke="rgba(219,208,236,0.16)" stroke-width="1"></circle>
+            <circle class="hero-emblem__ring hero-emblem__ring--mid" cx="210" cy="210" r="140" stroke="rgba(232,176,75,0.3)" stroke-width="1.2" stroke-dasharray="4 8"></circle>
+            <circle class="hero-emblem__ring hero-emblem__ring--core" cx="210" cy="210" r="96" fill="#1E1038" stroke="rgba(219,208,236,0.28)" stroke-width="1.2"></circle>
+            <g class="hero-emblem__nodes">
+              <circle cx="210" cy="24" r="6" fill="#E8B04B"></circle>
+              <circle cx="350" cy="210" r="5" fill="#DBD0EC"></circle>
+              <circle cx="70" cy="210" r="4" fill="#8F80AD"></circle>
+              <circle cx="210" cy="396" r="5" fill="#E8B04B" fill-opacity="0.7"></circle>
+            </g>
           </svg>
           <img
             class="hero-emblem__logo"
@@ -110,335 +121,232 @@
     <div class="cap-marquee" role="region" aria-label="Core capability areas">
       <div class="cap-marquee__track">
         <div class="cap-marquee__group">
-          <span class="cap-marquee__item">Conventional Banking <span class="cap-marquee__dot" aria-hidden="true"></span></span>
-          <span class="cap-marquee__item">Syariah Banking <span class="cap-marquee__dot" aria-hidden="true"></span></span>
-          <span class="cap-marquee__item">Central-Bank Compliance <span class="cap-marquee__dot" aria-hidden="true"></span></span>
-          <span class="cap-marquee__item">Commercial Cloud <span class="cap-marquee__dot" aria-hidden="true"></span></span>
-          <span class="cap-marquee__item">Custom Development <span class="cap-marquee__dot" aria-hidden="true"></span></span>
-          <span class="cap-marquee__item">LAN Infrastructure <span class="cap-marquee__dot" aria-hidden="true"></span></span>
-          <span class="cap-marquee__item">24/7 Support Desk <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_conv">Conventional Banking</span> <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_syariah">Syariah Banking</span> <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_compliance">Central-Bank Compliance</span> <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_cloud">Commercial Cloud</span> <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_dev">Custom Development</span> <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_lan">LAN Infrastructure</span> <span class="cap-marquee__dot" aria-hidden="true"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_support">24/7 Support Desk</span> <span class="cap-marquee__dot" aria-hidden="true"></span></span>
         </div>
         <div class="cap-marquee__group" aria-hidden="true">
-          <span class="cap-marquee__item">Conventional Banking <span class="cap-marquee__dot"></span></span>
-          <span class="cap-marquee__item">Syariah Banking <span class="cap-marquee__dot"></span></span>
-          <span class="cap-marquee__item">Central-Bank Compliance <span class="cap-marquee__dot"></span></span>
-          <span class="cap-marquee__item">Commercial Cloud <span class="cap-marquee__dot"></span></span>
-          <span class="cap-marquee__item">Custom Development <span class="cap-marquee__dot"></span></span>
-          <span class="cap-marquee__item">LAN Infrastructure <span class="cap-marquee__dot"></span></span>
-          <span class="cap-marquee__item">24/7 Support Desk <span class="cap-marquee__dot"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_conv">Conventional Banking</span> <span class="cap-marquee__dot"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_syariah">Syariah Banking</span> <span class="cap-marquee__dot"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_compliance">Central-Bank Compliance</span> <span class="cap-marquee__dot"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_cloud">Commercial Cloud</span> <span class="cap-marquee__dot"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_dev">Custom Development</span> <span class="cap-marquee__dot"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_lan">LAN Infrastructure</span> <span class="cap-marquee__dot"></span></span>
+          <span class="cap-marquee__item"><span data-i18n="cap_support">24/7 Support Desk</span> <span class="cap-marquee__dot"></span></span>
         </div>
       </div>
     </div>
 
-    <!-- 3. Asymmetric Company Overview Bento -->
-    <section class="section" aria-labelledby="overview-heading">
+    <!-- 3. Compact Company Snapshot -->
+    <section class="section section--snapshot" aria-labelledby="overview-heading">
       <div class="wrap">
-        <div class="section-head section-head--split" data-reveal>
-          <h2 id="overview-heading">Precision IT Built for Daily Operations</h2>
-          <p class="t-lead muted">An independent Indonesian technology firm uniting banking compliance, cloud infrastructure, and round-the-clock support.</p>
-        </div>
+        <div class="snapshot-panel" data-reveal>
+          <div class="snapshot-panel__intro">
+            <span class="snapshot-kicker"><span class="ob-status-dot" aria-hidden="true"></span><span data-i18n="ov_kicker">Jakarta Selatan &middot; Independent IT Firm</span></span>
+            <h2 id="overview-heading" class="snapshot-title" data-i18n="home_ov_h2">Precision IT Built for Daily Operations</h2>
+            <p class="snapshot-desc" data-i18n="home_ov_lead">Independent Indonesian IT partner in Jakarta Selatan delivering banking systems, commercial cloud, custom software, and 24/7 LAN care for SMEs and enterprises.</p>
+            <a class="snapshot-link" href="about.html">
+              <span data-i18n="home_ov_about_cta">About our company</span>
+              <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </div>
 
-        <div class="overview-bento" data-reveal>
-          <article class="ob-card ob-card--lead">
-            <div class="stack">
-              <h3>Independent Engineering Partner</h3>
-              <p>Based at Griya Madani, Setiabudi, Jakarta Selatan, PT. Alianz Teknologi Mandiri delivers practical software, hosting, hardware, and LAN systems tailored for SMEs and corporate enterprises.</p>
+          <dl class="snapshot-stats">
+            <div class="snapshot-stat">
+              <dt class="snapshot-stat__val">2015</dt>
+              <dd class="snapshot-stat__lbl" data-i18n="snap_est_lbl">Established in Indonesia</dd>
             </div>
-            <div class="ob-pills">
-              <span class="ob-pill"><span class="ob-status-dot" aria-hidden="true"></span>Jakarta Selatan</span>
-              <span class="ob-pill">SMEs &amp; Enterprises</span>
-              <span class="ob-pill">Independent IT Firm</span>
+            <div class="snapshot-stat snapshot-stat--accent">
+              <dt class="snapshot-stat__val">10+<span class="snapshot-stat__unit" data-i18n="ov_exp_unit">yrs</span></dt>
+              <dd class="snapshot-stat__lbl" data-i18n="snap_exp_lbl">Combined IT experience</dd>
             </div>
-          </article>
-
-          <article class="ob-card ob-card--plum">
-            <div class="stack--sm">
-              <span class="ob-stat">2015</span>
-              <span class="ob-label">Established in Indonesia with continuous focus on dependable delivery.</span>
+            <div class="snapshot-stat">
+              <dt class="snapshot-stat__val">5</dt>
+              <dd class="snapshot-stat__lbl" data-i18n="snap_svc_lbl">Core IT services</dd>
             </div>
-            <svg class="ob-mini-art" viewBox="0 0 180 28" fill="none" aria-hidden="true">
-              <line x1="8" y1="14" x2="172" y2="14" stroke="rgba(219,208,236,0.35)" stroke-width="1.5" stroke-dasharray="3 4"></line>
-              <circle cx="16" cy="14" r="5" fill="#E8B04B"></circle>
-              <circle cx="90" cy="14" r="3.5" fill="#DBD0EC"></circle>
-              <circle cx="164" cy="14" r="5" fill="#F7F4EE" stroke="#E8B04B" stroke-width="2"></circle>
-            </svg>
-          </article>
-
-          <article class="ob-card ob-card--gold">
-            <div class="stack--sm">
-              <span class="ob-stat">10+ yrs</span>
-              <span class="ob-label">Combined IT experience across banking, cloud, and networks.</span>
+            <div class="snapshot-stat snapshot-stat--plum">
+              <dt class="snapshot-stat__val">24<span class="ob-stat__slash">/</span>7</dt>
+              <dd class="snapshot-stat__lbl" data-i18n="snap_sup_lbl">Technical support desk</dd>
             </div>
-            <svg class="ob-mini-art" viewBox="0 0 180 28" fill="none" aria-hidden="true">
-              <rect x="4" y="16" width="32" height="8" rx="4" fill="#4B1C8A" fill-opacity="0.35"></rect>
-              <rect x="44" y="10" width="44" height="14" rx="4" fill="#4B1C8A" fill-opacity="0.6"></rect>
-              <rect x="96" y="4" width="80" height="20" rx="4" fill="#4B1C8A"></rect>
-            </svg>
-          </article>
-
-          <article class="ob-card">
-            <div class="stack--sm">
-              <span class="ob-stat">5</span>
-              <span class="ob-label">Core IT practices under one accountable team.</span>
-            </div>
-            <div class="ob-bars" aria-hidden="true">
-              <div class="ob-bar"><span>Banking &amp; Cloud</span><span class="ob-bar__track"><span class="ob-bar__fill" style="width:100%"></span></span></div>
-              <div class="ob-bar"><span>Solutions, Dev &amp; LAN</span><span class="ob-bar__track"><span class="ob-bar__fill" style="width:86%"></span></span></div>
-            </div>
-          </article>
-
-          <article class="ob-card ob-card--plum">
-            <div class="stack--sm">
-              <span class="ob-stat">24/7</span>
-              <span class="ob-label">Technical support desk coverage.</span>
-            </div>
-            <div class="ob-pills">
-              <span class="ob-pill">Phone</span>
-              <span class="ob-pill">Chat</span>
-              <span class="ob-pill">Ticket</span>
-            </div>
-          </article>
+          </dl>
         </div>
       </div>
     </section>
 
     <!-- 4. Creative Service Bento Showcase (Distinct Illustrated Visuals) -->
-    <section class="section section--surface" aria-labelledby="services-heading">
+    <section class="section section--surface section--services-home" aria-labelledby="services-heading">
       <div class="wrap">
         <div class="section-head section-head--split" data-reveal>
-          <h2 id="services-heading">Five Core Disciplines Under One Roof</h2>
-          <p class="t-lead muted">Each practice combines clear architecture with ongoing operational care. Tap any card for full specifications.</p>
+          <h2 id="services-heading" data-i18n="home_svc_h2">Five Core Disciplines Under One Roof</h2>
+          <p class="t-lead muted" data-i18n="home_svc_lead">Each practice combines clear architecture with ongoing operational care. Tap any card for full specifications.</p>
         </div>
 
         <div class="svc-bento" data-reveal>
-          <!-- 01 Flagship Banking (wide dark) -->
           <a class="sb-card sb-card--dark sb-card--wide" href="services.html#banking">
+            <div class="sb-card__content">
+              <div class="sb-card__body">
+                <h3 class="sb-card__title" data-i18n="svc_banking_t">Transaction &amp; Micro Banking</h3>
+                <p class="sb-card__desc" data-i18n="svc_banking_d">Conventional and Syariah financial platforms engineered for Indonesian central-bank compliance.</p>
+              </div>
+              <span class="sb-card__foot"><span class="sb-card__foot-label" data-i18n="svc_banking_cta">Explore banking specs</span> <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+            </div>
             <div class="sb-card__art">
-              <svg viewBox="0 0 460 190" fill="none" role="img" aria-label="Illustrative dual-rail Conventional and Syariah banking ledger schematic">
-                <rect width="460" height="190" fill="#170C2A"></rect>
-                <path d="M126 60H178C190 60 190 95 202 95" stroke="#DBD0EC" stroke-width="1.8" stroke-dasharray="4 4"></path>
-                <path d="M126 130H178C190 130 190 95 202 95" stroke="#DBD0EC" stroke-width="1.8" stroke-dasharray="4 4"></path>
-                <path d="M276 95H328" stroke="#E8B04B" stroke-width="2.2"></path>
-                <rect x="28" y="38" width="98" height="44" rx="8" fill="#21123B" stroke="#8F80AD" stroke-width="1.4"></rect>
-                <rect x="42" y="56" width="54" height="7" rx="3.5" fill="#F7F4EE"></rect>
-                <rect x="28" y="108" width="98" height="44" rx="8" fill="#21123B" stroke="#8F80AD" stroke-width="1.4"></rect>
-                <rect x="42" y="126" width="46" height="7" rx="3.5" fill="#F7F4EE"></rect>
-                <rect x="202" y="56" width="74" height="78" rx="12" fill="#3F1678" stroke="#E8B04B" stroke-width="2"></rect>
-                <circle cx="239" cy="88" r="14" fill="#E8B04B"></circle>
-                <path d="M233 88l4 4 9-9" stroke="#0F081C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-                <rect x="218" y="114" width="42" height="6" rx="3" fill="#F7F4EE"></rect>
-                <rect x="328" y="38" width="104" height="114" rx="10" fill="#21123B" stroke="#DBD0EC" stroke-width="1.4"></rect>
-                <rect x="344" y="58" width="72" height="8" rx="4" fill="#E8B04B"></rect>
-                <rect x="344" y="78" width="72" height="6" rx="3" fill="#DBD0EC"></rect>
-                <rect x="344" y="96" width="54" height="6" rx="3" fill="#8F80AD"></rect>
-                <rect x="344" y="114" width="62" height="6" rx="3" fill="#8F80AD"></rect>
-                <rect x="344" y="132" width="40" height="6" rx="3" fill="#8F80AD"></rect>
-              </svg>
+              <img src="assets/icon/Secure Bank Transactions with Shield-7.png" alt="Transaction and micro banking security illustration" width="1536" height="1024" loading="lazy" decoding="async">
             </div>
-            <div class="sb-card__body">
-              <h3 class="sb-card__title">Transaction &amp; Micro Banking</h3>
-              <p class="sb-card__desc">Conventional and Syariah financial platforms engineered for Indonesian central-bank compliance.</p>
-            </div>
-            <span class="sb-card__foot">Explore banking specs <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
           </a>
 
-          <!-- 05 24/7 Support & LAN (wide plum-dark) -->
-          <a class="sb-card sb-card--dark sb-card--wide" href="services.html#support">
+          <a class="sb-card sb-card--dark sb-card--plum sb-card--wide" href="services.html#support">
+            <div class="sb-card__content">
+              <div class="sb-card__body">
+                <h3 class="sb-card__title" data-i18n="svc_support_t">24/7 Technical Support &amp; LAN</h3>
+                <p class="sb-card__desc" data-i18n="svc_support_d">Structured office LAN installation backed by round-the-clock phone, live chat, and ticketing support.</p>
+              </div>
+              <span class="sb-card__foot"><span class="sb-card__foot-label" data-i18n="svc_support_cta">Explore support desk</span> <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+            </div>
             <div class="sb-card__art">
-              <svg viewBox="0 0 460 190" fill="none" role="img" aria-label="Illustrative star LAN topology and support hub diagram">
-                <rect width="460" height="190" fill="#170C2A"></rect>
-                <circle cx="230" cy="95" r="32" fill="#3F1678" stroke="#E8B04B" stroke-width="2.2"></circle>
-                <circle cx="230" cy="95" r="9" fill="#E8B04B"></circle>
-                <path d="M202 76L112 46M202 114L112 144M258 76L348 46M258 114L348 144" stroke="#DBD0EC" stroke-width="1.8"></path>
-                <rect x="44" y="28" width="68" height="36" rx="8" fill="#21123B" stroke="#8F80AD" stroke-width="1.4"></rect>
-                <rect x="44" y="126" width="68" height="36" rx="8" fill="#21123B" stroke="#8F80AD" stroke-width="1.4"></rect>
-                <rect x="348" y="28" width="68" height="36" rx="8" fill="#21123B" stroke="#E8B04B" stroke-width="1.4"></rect>
-                <rect x="348" y="126" width="68" height="36" rx="8" fill="#21123B" stroke="#E8B04B" stroke-width="1.4"></rect>
-              </svg>
+              <img src="assets/icon/Helpdesk network with connected devices-4.png" alt="Helpdesk network and connected LAN devices illustration" width="1536" height="1024" loading="lazy" decoding="async">
             </div>
-            <div class="sb-card__body">
-              <h3 class="sb-card__title">24/7 Technical Support &amp; LAN</h3>
-              <p class="sb-card__desc">Structured office LAN installation backed by round-the-clock phone, live chat, and ticketing support.</p>
-            </div>
-            <span class="sb-card__foot">Explore support desk <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
           </a>
 
-          <!-- 02 Cloud -->
           <a class="sb-card" href="services.html#cloud">
             <div class="sb-card__art">
-              <svg viewBox="0 0 320 150" fill="none" role="img" aria-label="Illustrative three-tier commercial cloud deployment widget">
-                <rect width="320" height="150" fill="#F7F5FA"></rect>
-                <rect x="104" y="18" width="112" height="36" rx="8" fill="#4B1C8A"></rect>
-                <rect x="124" y="33" width="72" height="6" rx="3" fill="#F7F4EE"></rect>
-                <path d="M160 54V76M160 76H60V92M160 76V92M160 76H260V92" stroke="#4B1C8A" stroke-width="1.8"></path>
-                <rect x="24" y="92" width="72" height="40" rx="8" fill="#FFFFFF" stroke="#DCD5E4" stroke-width="1.5"></rect>
-                <rect x="124" y="92" width="72" height="40" rx="8" fill="#FFFFFF" stroke="#E8B04B" stroke-width="1.8"></rect>
-                <rect x="224" y="92" width="72" height="40" rx="8" fill="#FFFFFF" stroke="#DCD5E4" stroke-width="1.5"></rect>
-                <rect x="38" y="109" width="44" height="6" rx="3" fill="#4B1C8A" fill-opacity="0.4"></rect>
-                <rect x="138" y="109" width="44" height="6" rx="3" fill="#E8B04B"></rect>
-                <rect x="238" y="109" width="44" height="6" rx="3" fill="#4B1C8A" fill-opacity="0.4"></rect>
-              </svg>
+              <img src="assets/icon/Cloud productivity server platform-2.png" alt="Cloud productivity server platform illustration" width="1536" height="1024" loading="lazy" decoding="async">
             </div>
             <div class="sb-card__body">
-              <h3 class="sb-card__title">Cloud &amp; Productive Services</h3>
-              <p class="sb-card__desc">On-demand hosting, self-managed setup, and commercial SaaS models.</p>
+              <h3 class="sb-card__title" data-i18n="svc_cloud_t">Cloud &amp; Productive Services</h3>
+              <p class="sb-card__desc" data-i18n="svc_cloud_d">On-demand hosting, self-managed setup, and commercial SaaS models.</p>
             </div>
-            <span class="sb-card__foot">View cloud models <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+            <span class="sb-card__foot"><span class="sb-card__foot-label" data-i18n="svc_cloud_cta">View cloud models</span> <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
           </a>
 
-          <!-- 03 IT Business Solutions -->
           <a class="sb-card sb-card--tint" href="services.html#solutions">
             <div class="sb-card__art">
-              <svg viewBox="0 0 320 150" fill="none" role="img" aria-label="Illustrative hardware and software procurement stack diagram">
-                <rect width="320" height="150" fill="#ECE7F3"></rect>
-                <rect x="34" y="28" width="110" height="40" rx="8" fill="#FFFFFF" stroke="#DCD5E4" stroke-width="1.5"></rect>
-                <rect x="34" y="82" width="110" height="40" rx="8" fill="#FFFFFF" stroke="#DCD5E4" stroke-width="1.5"></rect>
-                <path d="M144 48H184M144 102H184" stroke="#4B1C8A" stroke-width="2"></path>
-                <rect x="184" y="28" width="102" height="94" rx="10" fill="#3F1678"></rect>
-                <rect x="200" y="48" width="70" height="8" rx="4" fill="#E8B04B"></rect>
-                <rect x="200" y="68" width="70" height="6" rx="3" fill="#DBD0EC"></rect>
-                <rect x="200" y="86" width="52" height="6" rx="3" fill="#8F80AD"></rect>
-              </svg>
+              <img src="assets/icon/Premium Isometric Enterprise Workstation-1.png" alt="Enterprise IT workstation and business solutions illustration" width="1536" height="1024" loading="lazy" decoding="async">
             </div>
             <div class="sb-card__body">
-              <h3 class="sb-card__title">IT Business Solutions</h3>
-              <p class="sb-card__desc">Tailored hardware procurement, licensed software, and rollout.</p>
+              <h3 class="sb-card__title" data-i18n="svc_solutions_t">IT Business Solutions</h3>
+              <p class="sb-card__desc" data-i18n="svc_solutions_d">Tailored hardware procurement, licensed software, and rollout.</p>
             </div>
-            <span class="sb-card__foot">View IT solutions <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+            <span class="sb-card__foot"><span class="sb-card__foot-label" data-i18n="svc_solutions_cta">View IT solutions</span> <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
           </a>
 
-          <!-- 04 Development & Consulting -->
           <a class="sb-card" href="services.html#consulting">
             <div class="sb-card__art">
-              <svg viewBox="0 0 320 150" fill="none" role="img" aria-label="Illustrative custom web development interface preview">
-                <rect width="320" height="150" fill="#F7F5FA"></rect>
-                <rect x="28" y="18" width="264" height="114" rx="10" fill="#170C2A"></rect>
-                <circle cx="48" cy="34" r="3.5" fill="#E8B04B"></circle>
-                <circle cx="60" cy="34" r="3.5" fill="#DBD0EC"></circle>
-                <circle cx="72" cy="34" r="3.5" fill="#8F80AD"></circle>
-                <rect x="46" y="54" width="104" height="58" rx="6" fill="#21123B" stroke="#332056" stroke-width="1.2"></rect>
-                <rect x="58" y="68" width="58" height="6" rx="3" fill="#E8B04B"></rect>
-                <rect x="58" y="82" width="76" height="5" rx="2.5" fill="#DBD0EC"></rect>
-                <rect x="58" y="95" width="48" height="5" rx="2.5" fill="#8F80AD"></rect>
-                <rect x="164" y="54" width="110" height="25" rx="6" fill="#3F1678"></rect>
-                <rect x="164" y="87" width="110" height="25" rx="6" fill="#21123B" stroke="#332056" stroke-width="1.2"></rect>
-              </svg>
+              <img src="assets/icon/Purple laptop and connected strategy tiles-6.png" alt="Custom software development and IT consulting illustration" width="1536" height="1024" loading="lazy" decoding="async">
             </div>
             <div class="sb-card__body">
-              <h3 class="sb-card__title">Development &amp; Consulting</h3>
-              <p class="sb-card__desc">Custom web apps and advisory aligned with business goals.</p>
+              <h3 class="sb-card__title" data-i18n="svc_consulting_t">Development &amp; Consulting</h3>
+              <p class="sb-card__desc" data-i18n="svc_consulting_d">Custom web apps and advisory aligned with business goals.</p>
             </div>
-            <span class="sb-card__foot">View consulting <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+            <span class="sb-card__foot"><span class="sb-card__foot-label" data-i18n="svc_consulting_cta">View consulting</span> <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 5. Visual Process & Workflow Widgets -->
+    <!-- 5. Connected Visual Workflow Progression (Preserved) -->
     <section class="section" aria-labelledby="workflow-heading">
       <div class="wrap">
         <div class="section-head section-head--split" data-reveal>
-          <h2 id="workflow-heading">From Assessment to 24/7 Continuity</h2>
-          <p class="t-lead muted">Four structured stages linking initial evaluation to continuous operational care.</p>
+          <h2 id="workflow-heading" data-i18n="wf_h2">From Assessment to 24/7 Continuity</h2>
+          <p class="t-lead muted" data-i18n="wf_lead">Four structured stages linking initial evaluation to continuous operational care.</p>
         </div>
 
-        <ol class="process-bento" data-reveal>
-          <li class="pb-card" tabindex="0">
-            <div class="pb-card__head">
-              <span class="pb-num">01</span>
+        <ol class="wf-flow" data-reveal>
+          <li class="wf-stage" tabindex="0">
+            <div class="wf-stage__visual">
+              <img src="assets/icon/Clipboard audit and network magnifier-5.png" alt="Clipboard audit and network assessment illustration" width="1536" height="1024" loading="lazy" decoding="async">
             </div>
-            <div class="pb-widget" aria-hidden="true">
-              <svg class="pb-widget__svg" viewBox="0 0 180 54" fill="none">
-                <rect x="4" y="8" width="172" height="12" rx="4" fill="#FFFFFF"></rect>
-                <circle cx="14" cy="14" r="3.5" fill="#4B1C8A"></circle>
-                <rect x="26" y="12" width="90" height="4" rx="2" fill="#4B1C8A" fill-opacity="0.35"></rect>
-                <rect x="4" y="28" width="172" height="12" rx="4" fill="#FFFFFF"></rect>
-                <circle cx="14" cy="34" r="3.5" fill="#E8B04B"></circle>
-                <rect x="26" y="32" width="114" height="4" rx="2" fill="#4B1C8A" fill-opacity="0.2"></rect>
-              </svg>
+            <div class="wf-stage__rail" aria-hidden="true">
+              <span class="wf-stage__node">01</span>
+              <span class="wf-stage__arrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+              </span>
             </div>
-            <h3 class="pb-title">Assess</h3>
-            <p class="pb-desc">Evaluate workflows, compliance needs, and network limits.</p>
+            <div class="wf-stage__body">
+              <h3 class="wf-stage__title" data-i18n="wf_1_t">Assess</h3>
+              <p class="wf-stage__desc" data-i18n="wf_1_d">Evaluate workflows, compliance needs, and network limits.</p>
+            </div>
           </li>
 
-          <li class="pb-card" tabindex="0">
-            <div class="pb-card__head">
-              <span class="pb-num">02</span>
+          <li class="wf-stage" tabindex="0">
+            <div class="wf-stage__visual">
+              <img src="assets/icon/Blueprint plan with connected servers-8.png" alt="Blueprint plan with connected servers illustration" width="1672" height="941" loading="lazy" decoding="async">
             </div>
-            <div class="pb-widget" aria-hidden="true">
-              <svg class="pb-widget__svg" viewBox="0 0 180 54" fill="none">
-                <rect x="12" y="8" width="66" height="38" rx="6" fill="#4B1C8A"></rect>
-                <path d="M78 27H102" stroke="#E8B04B" stroke-width="2"></path>
-                <rect x="102" y="8" width="66" height="16" rx="4" fill="#FFFFFF" stroke="#DCD5E4"></rect>
-                <rect x="102" y="30" width="66" height="16" rx="4" fill="#FFFFFF" stroke="#DCD5E4"></rect>
-              </svg>
+            <div class="wf-stage__rail" aria-hidden="true">
+              <span class="wf-stage__node">02</span>
+              <span class="wf-stage__arrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+              </span>
             </div>
-            <h3 class="pb-title">Architect</h3>
-            <p class="pb-desc">Plan software structure, hosting tiers, and hardware specs.</p>
+            <div class="wf-stage__body">
+              <h3 class="wf-stage__title" data-i18n="wf_2_t">Architect</h3>
+              <p class="wf-stage__desc" data-i18n="wf_2_d">Plan software structure, hosting tiers, and hardware specs.</p>
+            </div>
           </li>
 
-          <li class="pb-card" tabindex="0">
-            <div class="pb-card__head">
-              <span class="pb-num">03</span>
+          <li class="wf-stage" tabindex="0">
+            <div class="wf-stage__visual">
+              <img src="assets/icon/Code editor to successful deployment-9.png" alt="Code editor to successful deployment illustration" width="1774" height="887" loading="lazy" decoding="async">
             </div>
-            <div class="pb-widget" aria-hidden="true">
-              <svg class="pb-widget__svg" viewBox="0 0 180 54" fill="none">
-                <rect x="8" y="6" width="164" height="42" rx="6" fill="#170C2A"></rect>
-                <rect x="20" y="16" width="54" height="5" rx="2.5" fill="#E8B04B"></rect>
-                <rect x="20" y="27" width="96" height="5" rx="2.5" fill="#DBD0EC"></rect>
-                <rect x="20" y="38" width="70" height="5" rx="2.5" fill="#8F80AD"></rect>
-              </svg>
+            <div class="wf-stage__rail" aria-hidden="true">
+              <span class="wf-stage__node">03</span>
+              <span class="wf-stage__arrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+              </span>
             </div>
-            <h3 class="pb-title">Build &amp; Deploy</h3>
-            <p class="pb-desc">Ship applications and configure servers and office LANs.</p>
+            <div class="wf-stage__body">
+              <h3 class="wf-stage__title" data-i18n="wf_3_t">Build &amp; Deploy</h3>
+              <p class="wf-stage__desc" data-i18n="wf_3_d">Ship applications and configure servers and office LANs.</p>
+            </div>
           </li>
 
-          <li class="pb-card" tabindex="0">
-            <div class="pb-card__head">
-              <span class="pb-num">04</span>
+          <li class="wf-stage wf-stage--final" tabindex="0">
+            <div class="wf-stage__visual">
+              <img src="assets/icon/Connected call center monitoring-3.png" alt="Connected 24/7 call center monitoring illustration" width="1752" height="897" loading="lazy" decoding="async">
             </div>
-            <div class="pb-widget" aria-hidden="true">
-              <svg class="pb-widget__svg" viewBox="0 0 180 54" fill="none">
-                <circle cx="90" cy="27" r="14" fill="#E8B04B"></circle>
-                <path d="M84 27l4 4 8-8" stroke="#0F081C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-                <path d="M26 27H76M104 27H154" stroke="#4B1C8A" stroke-width="1.8" stroke-dasharray="3 3"></path>
-                <circle cx="26" cy="27" r="5" fill="#4B1C8A"></circle>
-                <circle cx="154" cy="27" r="5" fill="#4B1C8A"></circle>
-              </svg>
+            <div class="wf-stage__rail" aria-hidden="true">
+              <span class="wf-stage__node">04</span>
             </div>
-            <h3 class="pb-title">Support 24/7</h3>
-            <p class="pb-desc">Maintain uptime via phone, live chat, and ticketing desk.</p>
+            <div class="wf-stage__body">
+              <h3 class="wf-stage__title" data-i18n="wf_4_t">Support 24/7</h3>
+              <p class="wf-stage__desc" data-i18n="wf_4_d">Maintain uptime via phone, live chat, and ticketing desk.</p>
+            </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 6. 8-Entry Seamless Continuous Testimonial Carousel (#client-say) -->
+    <!-- 6. 8-Entry Adaptive Testimonial Carousel (#client-say) -->
     <section id="client-say" class="section section--surface" aria-labelledby="client-say-heading">
       <div class="wrap">
         <div class="section-head section-head--split" data-reveal>
-          <h2 id="client-say-heading">Our Client Say</h2>
-          <p class="t-small muted">8 demonstration quotes shown below for layout preview. Replace with verified client testimonials before launch.</p>
+          <h2 id="client-say-heading" data-i18n="cs_h2">Our Client Say</h2>
+          <p class="t-small muted" data-i18n="cs_note">8 demonstration quotes shown below for layout preview. Replace with verified client testimonials before launch.</p>
         </div>
 
-        <!-- 8 demo testimonials explicitly labeled as demo content -->
-        <div class="t-carousel" data-carousel data-reveal role="region" aria-roledescription="carousel" aria-label="Client testimonials">
+        <div class="t-carousel" data-carousel data-reveal tabindex="0" role="region" aria-roledescription="carousel" aria-label="Client testimonials. Drag, swipe, or use arrow keys to browse; press Space to pause or resume motion.">
+          <span class="sr-only" data-carousel-live aria-live="polite"></span>
           <div class="t-carousel__viewport">
             <div class="t-carousel__track" data-carousel-track>
               <div class="t-slide">
                 <article class="t-card t-card--accent">
                   <div class="t-card__top">
                     <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
-                    <span class="t-card__tag">Micro Banking · Demo</span>
+                    <span class="t-card__tag" data-i18n="cs_q1_tag">Micro Banking · Demo</span>
                   </div>
-                  <blockquote class="t-card__quote">
+                  <blockquote class="t-card__quote" data-i18n="cs_q1">
                     The micro banking rollout kept our daily branch reconciliation orderly and matched our regulatory reporting format from the first month.
                   </blockquote>
                   <footer class="voice-author">
                     <span class="voice-author__mono" aria-hidden="true">BS</span>
                     <span>
                       <span class="voice-author__name">Budi Santoso</span>
-                      <span class="voice-author__role">Operations Head, BPR Nusantara Mandiri (Demo)</span>
+                      <span class="voice-author__role" data-i18n="cs_q1_role">Operations Head, BPR Nusantara Mandiri (Demo)</span>
                     </span>
                   </footer>
                 </article>
@@ -448,16 +356,16 @@
                 <article class="t-card">
                   <div class="t-card__top">
                     <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
-                    <span class="t-card__tag">Cloud Hosting · Demo</span>
+                    <span class="t-card__tag" data-i18n="cs_q2_tag">Cloud Hosting · Demo</span>
                   </div>
-                  <blockquote class="t-card__quote">
+                  <blockquote class="t-card__quote" data-i18n="cs_q2">
                     Moving our internal web applications to their managed hosting cut down maintenance work for our lean IT staff, and ticket responses stay prompt.
                   </blockquote>
                   <footer class="voice-author">
                     <span class="voice-author__mono" aria-hidden="true">RW</span>
                     <span>
                       <span class="voice-author__name">Rina Wijaya</span>
-                      <span class="voice-author__role">IT Coordinator, PT Sinar Logistik Pratama (Demo)</span>
+                      <span class="voice-author__role" data-i18n="cs_q2_role">IT Coordinator, PT Sinar Logistik Pratama (Demo)</span>
                     </span>
                   </footer>
                 </article>
@@ -467,16 +375,16 @@
                 <article class="t-card">
                   <div class="t-card__top">
                     <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
-                    <span class="t-card__tag">LAN Setup · Demo</span>
+                    <span class="t-card__tag" data-i18n="cs_q3_tag">LAN Setup · Demo</span>
                   </div>
-                  <blockquote class="t-card__quote">
+                  <blockquote class="t-card__quote" data-i18n="cs_q3">
                     Their team mapped our office LAN properly before configuring new workstations. Everything runs quietly and support picks up whenever we call.
                   </blockquote>
                   <footer class="voice-author">
                     <span class="voice-author__mono" aria-hidden="true">HG</span>
                     <span>
                       <span class="voice-author__name">Hendra Gunawan</span>
-                      <span class="voice-author__role">General Manager, CV Karya Mandiri Bersama (Demo)</span>
+                      <span class="voice-author__role" data-i18n="cs_q3_role">General Manager, CV Karya Mandiri Bersama (Demo)</span>
                     </span>
                   </footer>
                 </article>
@@ -486,16 +394,16 @@
                 <article class="t-card t-card--accent">
                   <div class="t-card__top">
                     <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
-                    <span class="t-card__tag">Syariah Banking · Demo</span>
+                    <span class="t-card__tag" data-i18n="cs_q4_tag">Syariah Banking · Demo</span>
                   </div>
-                  <blockquote class="t-card__quote">
+                  <blockquote class="t-card__quote" data-i18n="cs_q4">
                     Having both Conventional and Syariah transaction structures documented cleanly made internal audits far simpler for our compliance desk.
                   </blockquote>
                   <footer class="voice-author">
                     <span class="voice-author__mono" aria-hidden="true">AF</span>
                     <span>
                       <span class="voice-author__name">Ahmad Fauzi</span>
-                      <span class="voice-author__role">Compliance Lead, BPRS Amanah Sejahtera (Demo)</span>
+                      <span class="voice-author__role" data-i18n="cs_q4_role">Compliance Lead, BPRS Amanah Sejahtera (Demo)</span>
                     </span>
                   </footer>
                 </article>
@@ -505,16 +413,16 @@
                 <article class="t-card">
                   <div class="t-card__top">
                     <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
-                    <span class="t-card__tag">Custom Web · Demo</span>
+                    <span class="t-card__tag" data-i18n="cs_q5_tag">Custom Web · Demo</span>
                   </div>
-                  <blockquote class="t-card__quote">
+                  <blockquote class="t-card__quote" data-i18n="cs_q5">
                     They listened to how our purchasing team actually works before writing code, so staff adopted the custom web portal with minimal training.
                   </blockquote>
                   <footer class="voice-author">
                     <span class="voice-author__mono" aria-hidden="true">DL</span>
                     <span>
                       <span class="voice-author__name">Dewi Lestari</span>
-                      <span class="voice-author__role">Finance Manager, PT Mitra Distribusi Utama (Demo)</span>
+                      <span class="voice-author__role" data-i18n="cs_q5_role">Finance Manager, PT Mitra Distribusi Utama (Demo)</span>
                     </span>
                   </footer>
                 </article>
@@ -524,16 +432,16 @@
                 <article class="t-card">
                   <div class="t-card__top">
                     <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
-                    <span class="t-card__tag">IT Procurement · Demo</span>
+                    <span class="t-card__tag" data-i18n="cs_q6_tag">IT Procurement · Demo</span>
                   </div>
-                  <blockquote class="t-card__quote">
+                  <blockquote class="t-card__quote" data-i18n="cs_q6">
                     Hardware sourcing, software licensing, and workstation configuration arrived coordinated in one schedule instead of scattered across vendors.
                   </blockquote>
                   <footer class="voice-author">
                     <span class="voice-author__mono" aria-hidden="true">RP</span>
                     <span>
                       <span class="voice-author__name">Reza Pratama</span>
-                      <span class="voice-author__role">Operations Director, PT Cakra Sentosa (Demo)</span>
+                      <span class="voice-author__role" data-i18n="cs_q6_role">Operations Director, PT Cakra Sentosa (Demo)</span>
                     </span>
                   </footer>
                 </article>
@@ -543,16 +451,16 @@
                 <article class="t-card t-card--accent">
                   <div class="t-card__top">
                     <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
-                    <span class="t-card__tag">24/7 Support · Demo</span>
+                    <span class="t-card__tag" data-i18n="cs_q7_tag">24/7 Support · Demo</span>
                   </div>
-                  <blockquote class="t-card__quote">
+                  <blockquote class="t-card__quote" data-i18n="cs_q7">
                     When an overnight branch sync stalled before opening hours, live chat and phone escalation resolved the network issue before customers arrived.
                   </blockquote>
                   <footer class="voice-author">
                     <span class="voice-author__mono" aria-hidden="true">NS</span>
                     <span>
                       <span class="voice-author__name">Nadia Kusuma</span>
-                      <span class="voice-author__role">Branch Systems Supervisor, Koperasi Dana Mulia (Demo)</span>
+                      <span class="voice-author__role" data-i18n="cs_q7_role">Branch Systems Supervisor, Koperasi Dana Mulia (Demo)</span>
                     </span>
                   </footer>
                 </article>
@@ -562,16 +470,16 @@
                 <article class="t-card">
                   <div class="t-card__top">
                     <span class="t-card__mark" aria-hidden="true">&ldquo;</span>
-                    <span class="t-card__tag">IT Consulting · Demo</span>
+                    <span class="t-card__tag" data-i18n="cs_q8_tag">IT Consulting · Demo</span>
                   </div>
-                  <blockquote class="t-card__quote">
+                  <blockquote class="t-card__quote" data-i18n="cs_q8">
                     Clear technical recommendations without unnecessary buzzwords. We modernized our hosting and office network within budget and schedule.
                   </blockquote>
                   <footer class="voice-author">
                     <span class="voice-author__mono" aria-hidden="true">YW</span>
                     <span>
                       <span class="voice-author__name">Yusuf Wibowo</span>
-                      <span class="voice-author__role">Managing Partner, Firma Akuntansi Pratama (Demo)</span>
+                      <span class="voice-author__role" data-i18n="cs_q8_role">Managing Partner, Firma Akuntansi Pratama (Demo)</span>
                     </span>
                   </footer>
                 </article>
@@ -579,34 +487,34 @@
             </div>
           </div>
 
-          <div class="t-carousel__controls">
-            <div class="t-carousel__status">
-              <button type="button" class="t-pause-btn" data-carousel-toggle aria-pressed="false">Pause motion</button>
-              <span data-carousel-status>Auto-scrolling · hover to pause</span>
+          <div class="t-carousel__pager" aria-hidden="true">
+            <span data-i18n="cs_swipe_hint">Swipe to browse</span>
+            <div class="t-carousel__dots">
+              <span class="t-carousel__dot is-active" data-carousel-dot></span>
+              <span class="t-carousel__dot" data-carousel-dot></span>
+              <span class="t-carousel__dot" data-carousel-dot></span>
+              <span class="t-carousel__dot" data-carousel-dot></span>
+              <span class="t-carousel__dot" data-carousel-dot></span>
+              <span class="t-carousel__dot" data-carousel-dot></span>
+              <span class="t-carousel__dot" data-carousel-dot></span>
+              <span class="t-carousel__dot" data-carousel-dot></span>
             </div>
-            <div class="t-carousel__btns">
-              <button type="button" class="t-nav-btn" data-carousel-prev aria-label="Previous testimonial">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
-              </button>
-              <button type="button" class="t-nav-btn" data-carousel-next aria-label="Next testimonial">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-              </button>
-            </div>
+            <span data-carousel-count>1 / 8</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 7. Closing CTA Band -->
-    <section class="section" aria-labelledby="cta-heading">
+    <section class="section section--cta-home" aria-labelledby="cta-heading">
       <div class="wrap">
         <div class="cta-band" data-reveal>
           <div class="stack--sm">
-            <h2 id="cta-heading">Let&rsquo;s build your next system.</h2>
-            <p class="t-lead">Connect with our Jakarta Selatan engineering and support team to scope banking software, cloud hosting, or custom IT infrastructure.</p>
+            <h2 id="cta-heading" data-i18n="cta_h2">Let&rsquo;s build your next system.</h2>
+            <p class="t-lead" data-i18n="cta_lead">Connect with our Jakarta Selatan engineering and support team to scope banking software, cloud hosting, or custom IT infrastructure.</p>
           </div>
-          <a class="btn btn--primary" href="contact.html" data-magnetic>
-            Discuss requirements
+          <a class="btn btn--primary" href="contact.html#inquiry" data-magnetic>
+            <span data-i18n="cta_btn">Discuss requirements</span>
             <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
           </a>
         </div>
@@ -621,49 +529,86 @@
           <a class="brand-link" href="index.html">
             <img src="assets/img/alianz-logo.png" alt="PT. Alianz Teknologi Mandiri" width="365" height="70">
           </a>
-          <p class="t-small muted site-footer__desc">Indonesian information technology partner established in 2015, backed by 10+ years of combined IT experience for SMEs and corporate enterprises.</p>
+          <p class="t-small muted site-footer__desc" data-i18n="footer_desc">Indonesian information technology partner established in 2015, backed by 10+ years of combined IT experience for SMEs and corporate enterprises.</p>
           <p class="t-small muted">Griya Madani, Jl. Karbela Selatan, Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta</p>
         </div>
 
         <div class="site-footer__nav-mobile">
-          <h3 class="site-footer__heading">Navigation</h3>
+          <h3 class="site-footer__heading" data-i18n="footer_nav">Navigation</h3>
           <ul class="site-footer__list">
-            <li><a class="site-footer__link" href="index.html">Home</a></li>
-            <li><a class="site-footer__link" href="services.html">Services</a></li>
-            <li><a class="site-footer__link" href="about.html">About</a></li>
-            <li><a class="site-footer__link" href="contact.html">Contact</a></li>
+            <li><a class="site-footer__link" href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a class="site-footer__link" href="services.html" data-i18n="nav_services">Services</a></li>
+            <li><a class="site-footer__link" href="about.html" data-i18n="nav_about">About</a></li>
+            <li><a class="site-footer__link" href="contact.html" data-i18n="nav_contact">Contact</a></li>
           </ul>
         </div>
 
         <div class="site-footer__col--secondary">
-          <h3 class="site-footer__heading">Core Services</h3>
+          <h3 class="site-footer__heading" data-i18n="footer_services">Core Services</h3>
           <ul class="site-footer__list">
-            <li><a class="site-footer__link" href="services.html#banking">Transaction &amp; Micro Banking</a></li>
-            <li><a class="site-footer__link" href="services.html#cloud">Cloud &amp; Productive Services</a></li>
-            <li><a class="site-footer__link" href="services.html#solutions">IT Business Solutions</a></li>
-            <li><a class="site-footer__link" href="services.html#consulting">Development &amp; Consulting</a></li>
-            <li><a class="site-footer__link" href="services.html#support">24/7 Support &amp; LAN</a></li>
+            <li><a class="site-footer__link" href="services.html#banking" data-i18n="footer_svc_banking">Transaction &amp; Micro Banking</a></li>
+            <li><a class="site-footer__link" href="services.html#cloud" data-i18n="footer_svc_cloud">Cloud &amp; Productive Services</a></li>
+            <li><a class="site-footer__link" href="services.html#solutions" data-i18n="footer_svc_solutions">IT Business Solutions</a></li>
+            <li><a class="site-footer__link" href="services.html#consulting" data-i18n="footer_svc_consulting">Development &amp; Consulting</a></li>
+            <li><a class="site-footer__link" href="services.html#support" data-i18n="footer_svc_support">24/7 Support &amp; LAN</a></li>
           </ul>
         </div>
 
         <div class="site-footer__col--secondary">
-          <h3 class="site-footer__heading">Support Desk</h3>
+          <h3 class="site-footer__heading" data-i18n="footer_support">Support Desk</h3>
           <ul class="site-footer__list">
-            <li><a class="site-footer__link" href="contact.html">24/7 Phone Support</a></li>
-            <li><a class="site-footer__link" href="contact.html">24/7 Live Chat</a></li>
-            <li><a class="site-footer__link" href="contact.html">Ticketing System</a></li>
+            <li><a class="site-footer__link" href="contact.html?service=support#inquiry" data-i18n="footer_sup_phone">24/7 Phone Support</a></li>
+            <li><a class="site-footer__link" href="contact.html?service=support#inquiry" data-i18n="footer_sup_chat">24/7 Live Chat</a></li>
+            <li><a class="site-footer__link" href="contact.html?service=support#inquiry" data-i18n="footer_sup_ticket">Ticketing System</a></li>
           </ul>
         </div>
       </div>
 
       <div class="site-footer__legal">
-        <span>&copy; PT. Alianz Teknologi Mandiri. Established 2015.</span>
-        <span>Independent Indonesian IT firm (not affiliated with Allianz insurance).</span>
+        <span data-i18n="footer_copy">&copy; PT. Alianz Teknologi Mandiri. Established 2015.</span>
+        <span data-i18n="footer_indep">Independent Indonesian IT firm (not affiliated with Allianz insurance).</span>
       </div>
     </div>
   </footer>
 
-  <button type="button" class="scroll-top" data-scroll-top aria-label="Back to top">
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <ul class="bottom-nav__list">
+      <li>
+        <a class="bottom-nav__link" href="index.html" aria-current="page">
+          <span class="bottom-nav__icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          </span>
+          <span data-i18n="nav_home">Home</span>
+        </a>
+      </li>
+      <li>
+        <a class="bottom-nav__link" href="services.html">
+          <span class="bottom-nav__icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+          </span>
+          <span data-i18n="nav_services">Services</span>
+        </a>
+      </li>
+      <li>
+        <a class="bottom-nav__link" href="about.html">
+          <span class="bottom-nav__icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+          </span>
+          <span data-i18n="nav_about">About</span>
+        </a>
+      </li>
+      <li>
+        <a class="bottom-nav__link" href="contact.html">
+          <span class="bottom-nav__icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </span>
+          <span data-i18n="nav_contact">Contact</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <button type="button" class="scroll-top" data-scroll-top data-i18n-aria="back_to_top" aria-label="Back to top">
     <svg class="scroll-top__ring" viewBox="0 0 48 48" aria-hidden="true">
       <circle class="scroll-top__track" cx="24" cy="24" r="20"></circle>
       <circle class="scroll-top__progress" cx="24" cy="24" r="20"></circle>
@@ -674,6 +619,7 @@
     </svg>
   </button>
 
+  <script type="module" src="scripts/i18n.js"></script>
   <script type="module" src="scripts/nav.js"></script>
   <script type="module" src="scripts/ui.js"></script>
 </body>

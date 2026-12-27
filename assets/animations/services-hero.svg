@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="720" height="480" role="img" aria-labelledby="title desc">
+<title id="title">Connected Technology Ecosystem</title><desc id="desc">Connected system modules with flowing data and a central technology processor.</desc><style>
+  .reveal{animation:enter .65s cubic-bezier(.2,.75,.2,1) both;transform-box:fill-box;transform-origin:center}
+  .d1{animation-delay:.12s}.d2{animation-delay:.32s}.d3{animation-delay:.52s}.d4{animation-delay:.72s}
+  .route{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .7s ease-out .46s both}
+  .late{animation:appear .35s ease-out 1.25s both}
+  .ambient{animation:float 4.8s ease-in-out 1.4s infinite;transform-box:fill-box;transform-origin:center}
+  .ambient2{animation-duration:5.8s;animation-delay:1.65s}
+  .ambient3{animation-duration:6.2s;animation-delay:1.85s}
+  .pulse-dot{animation:blink 2.8s ease-in-out 1.4s infinite}
+  @keyframes enter{from{opacity:0;transform:translateY(9px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes draw{from{stroke-dashoffset:1;opacity:.2}to{stroke-dashoffset:0;opacity:1}}
+  @keyframes appear{from{opacity:0}to{opacity:1}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
+  @media(prefers-reduced-motion:reduce){.reveal,.route,.late,.ambient,.pulse-dot{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}.motion{display:none}.static{display:inline}}
+  .static{display:none}
+  @media(prefers-reduced-motion:reduce){.static{display:inline}}
+</style><defs>
+<linearGradient id="module" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#503076"/><stop offset="1" stop-color="#231433"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE3A4"/><stop offset="1" stop-color="#D39A35"/></linearGradient>
+</defs>
+<g fill="none" stroke="#745494" stroke-width=".65" opacity=".18"><path d="M30 20V220 M20 20H340"/><path d="M80 20V220 M20 60H340"/><path d="M130 20V220 M20 100H340"/><path d="M180 20V220 M20 140H340"/><path d="M230 20V220 M20 180H340"/><path d="M280 20V220 M20 220H340"/></g>
+<g fill="none" stroke="#9975BA" stroke-width="1.5" stroke-linecap="round" opacity=".9">
+<path class="route" pathLength="1" d="M180 50V82"/>
+<path class="route" pathLength="1" d="M180 151V173H80V195"/>
+<path class="route" pathLength="1" d="M180 151V173H280V195"/>
+</g>
+<g class="reveal d1"><g class="ambient">
+<rect x="118" y="15" width="124" height="38" rx="9" fill="url(#module)" stroke="#BA9454"/>
+<rect x="128" y="24" width="20" height="20" rx="5" fill="#D3A74F"/>
+<path d="M133 34L138 29L143 34L138 39Z" stroke="#442D18" fill="none"/>
+<rect x="158" y="27" width="65" height="4" rx="2" fill="#E4BC70"/>
+<rect x="158" y="36" width="44" height="3" rx="1.5" fill="#B4A1D2"/>
+</g></g>
+<g class="reveal d2">
+<rect x="77" y="87" width="206" height="67" rx="12" fill="#0E091B" stroke="#66418D"/>
+<rect x="77" y="82" width="206" height="67" rx="12" fill="url(#module)" stroke="#B59054"/>
+<rect x="89" y="94" width="43" height="43" rx="8" fill="#211334" stroke="#9772BA"/>
+<path d="M100 105H121V126H100Z M105 100V105 M115 100V105 M105 126V131 M115 126V131 M95 110H100 M95 120H100 M121 110H126 M121 120H126" stroke="#E5B75B" stroke-width="1.5" fill="none"/>
+<rect x="144" y="97" width="90" height="6" rx="3" fill="#DCC7F4"/>
+<rect x="144" y="111" width="63" height="4" rx="2" fill="#9075B0"/>
+<rect x="144" y="124" width="111" height="6" rx="3" fill="#241737"/>
+<rect class="motion" x="144" y="124" width="75" height="6" rx="3" fill="url(#gold)"><animate attributeName="width" values="75;101;46;75" keyTimes="0;.3;.65;1" dur="6s" begin="1.35s" repeatCount="indefinite"/></rect>
+<rect class="static" x="144" y="124" width="75" height="6" rx="3" fill="url(#gold)"/>
+<circle class="pulse-dot" cx="265" cy="98" r="3" fill="#F3C66A"/>
+</g>
+<g class="reveal d3"><g class="ambient ambient2">
+<rect x="24" y="190" width="112" height="36" rx="8" fill="url(#module)" stroke="#9875BC"/>
+<circle cx="41" cy="208" r="7" fill="#8B62BD"/>
+<path d="M37 208l3 3 5 -6" stroke="#FFF2CB" stroke-width="1.2" fill="none"/>
+<rect x="56" y="201" width="63" height="4" rx="2" fill="#C8B1E4"/>
+<rect x="56" y="211" width="43" height="3" rx="1.5" fill="#9377B4"/>
+</g></g><g class="reveal d4"><g class="ambient ambient3">
+<rect x="224" y="190" width="112" height="36" rx="8" fill="url(#module)" stroke="#9875BC"/>
+<circle cx="241" cy="208" r="7" fill="#8B62BD"/>
+<path d="M237 211v-6h8v6z" stroke="#FFF2CB" stroke-width="1.2" fill="none"/>
+<rect x="256" y="201" width="63" height="4" rx="2" fill="#C8B1E4"/>
+<rect x="256" y="211" width="43" height="3" rx="1.5" fill="#9377B4"/>
+</g></g>
+<circle class="motion" r="3.5" fill="#F4C569" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.3s" fill="freeze"/><animateMotion path="M180 50V82" dur="1.8s" begin="1.3s" repeatCount="indefinite" calcMode="paced"/></circle>
+<circle class="motion" r="3.5" fill="#F4C569" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.3s" fill="freeze"/><animateMotion path="M180 151V173H80V190" dur="2.8s" begin="1.3s" repeatCount="indefinite" calcMode="paced"/></circle>
+<circle class="motion" r="3.5" fill="#CEB5FF" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.6s" fill="freeze"/><animateMotion path="M180 151V173H280V190" dur="3s" begin="1.6s" repeatCount="indefinite" calcMode="paced"/></circle>
+<g class="static" fill="#F4C569"><circle cx="180" cy="65" r="3"/><circle cx="113" cy="173" r="3"/><circle cx="247" cy="173" r="3"/></g></svg>
