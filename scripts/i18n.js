@@ -5,41 +5,41 @@ const SUPPORTED = ['en', 'id'];
 const PAGE_META = {
   home: {
     en: {
-      title: 'PT. Alianz Teknologi Mandiri: Enterprise IT & Banking Systems',
+      title: 'Alianz Teknologi',
       desc: 'PT. Alianz Teknologi Mandiri delivers central-bank-compliant micro banking software, commercial cloud hosting, tailored IT solutions, custom development, and 24/7 LAN support from Jakarta Selatan.',
     },
     id: {
-      title: 'PT. Alianz Teknologi Mandiri: Sistem IT Enterprise & Perbankan',
+      title: 'Alianz Teknologi',
       desc: 'PT. Alianz Teknologi Mandiri menghadirkan sistem micro banking sesuai regulasi bank sentral, cloud hosting komersial, solusi IT bisnis, pengembangan kustom, dan dukungan LAN 24/7 dari Jakarta Selatan.',
     },
   },
   services: {
     en: {
-      title: 'Services | PT. Alianz Teknologi Mandiri',
+      title: 'Services – Alianz Teknologi',
       desc: 'Five core IT services from PT. Alianz Teknologi Mandiri: Transaction & Micro Banking, Cloud & Internet Productive Services, IT Business Solutions, Development & Consulting, and 24/7 LAN Support.',
     },
     id: {
-      title: 'Layanan | PT. Alianz Teknologi Mandiri',
+      title: 'Layanan – Alianz Teknologi',
       desc: 'Lima layanan utama IT dari PT. Alianz Teknologi Mandiri: Transaction & Micro Banking, Layanan Cloud & Produktivitas Internet, Solusi Bisnis IT, Pengembangan & Konsultasi, serta Dukungan LAN 24/7.',
     },
   },
   about: {
     en: {
-      title: 'About | PT. Alianz Teknologi Mandiri',
+      title: 'About – Alianz Teknologi',
       desc: 'Established in 2015 in Jakarta Selatan, PT. Alianz Teknologi Mandiri brings 10+ years of combined IT experience for Indonesian SMEs and corporate enterprises.',
     },
     id: {
-      title: 'Tentang Kami | PT. Alianz Teknologi Mandiri',
+      title: 'Tentang – Alianz Teknologi',
       desc: 'Berdiri sejak 2015 di Jakarta Selatan, PT. Alianz Teknologi Mandiri membawa lebih dari 10 tahun pengalaman IT gabungan bagi UKM dan perusahaan korporasi Indonesia.',
     },
   },
   contact: {
     en: {
-      title: 'Contact | PT. Alianz Teknologi Mandiri',
+      title: 'Contact – Alianz Teknologi',
       desc: 'Contact PT. Alianz Teknologi Mandiri at Griya Madani, Setiabudi, Jakarta Selatan for banking software, cloud hosting, IT solutions, and 24/7 technical support.',
     },
     id: {
-      title: 'Kontak | PT. Alianz Teknologi Mandiri',
+      title: 'Kontak – Alianz Teknologi',
       desc: 'Hubungi PT. Alianz Teknologi Mandiri di Griya Madani, Setiabudi, Jakarta Selatan untuk sistem perbankan, cloud hosting, solusi IT, dan dukungan teknis 24/7.',
     },
   },
