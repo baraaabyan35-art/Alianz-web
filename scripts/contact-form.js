@@ -1,4 +1,4 @@
-/* Premium 3-Step Multi-Step Contact Inquiry Form (Static Frontend Preview) */
+/* Functional 3-Step Multi-Step Contact Form — WhatsApp Click to Chat */
 const form = document.querySelector('form[data-contact-form]');
 
 if (form) {
@@ -20,6 +20,7 @@ if (form) {
   };
 
   const tr = (key, vars) => (typeof window.__alianzT === 'function' ? window.__alianzT(key, vars) : key);
+  const getLang = () => (document.documentElement.lang === 'id' ? 'id' : 'en');
 
   const cardRoot = form.closest('#inquiry') || document;
   const steps = Array.from(form.querySelectorAll('[data-form-step]'));
@@ -33,8 +34,9 @@ if (form) {
   const scopeInput = form.querySelector('input[name="scope"]');
   const messageInput = form.querySelector('#contact-message');
   const nameInput = form.querySelector('#contact-name');
-  const emailInput = form.querySelector('#contact-email');
   const companyInput = form.querySelector('#contact-company');
+  const emailInput = form.querySelector('#contact-email');
+  const phoneInput = form.querySelector('#contact-phone');
 
   const serviceCards = Array.from(form.querySelectorAll('[data-service-card]'));
   const scopePills = Array.from(form.querySelectorAll('[data-scope-pill]'));
@@ -45,6 +47,7 @@ if (form) {
   const sumBriefEl = form.querySelector('[data-summary-brief]');
 
   let currentStep = 1;
+  let lastSubmitAt = 0;
 
   const setStatus = (type, message) => {
     if (!statusEl) return;
@@ -139,6 +142,9 @@ if (form) {
     }
   };
 
+  const isEmailValid = (val) => /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/.test(val);
+  const isPhoneValid = (val) => /^[+\d\s().-]{7,25}$/.test(val);
+
   const validateStep = (stepNum) => {
     if (stepNum === 1) {
       const val = (serviceInput?.value || '').trim();
@@ -179,14 +185,23 @@ if (form) {
       }
 
       const emailVal = (emailInput?.value || '').trim();
-      const emailOk = /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/.test(emailVal);
-      if (!emailOk) {
+      if (emailVal && !isEmailValid(emailVal)) {
         emailInput?.setAttribute('aria-invalid', 'true');
         setFieldError('contact-email-error', tr('err_email'));
         firstBad = firstBad || emailInput;
       } else {
         emailInput?.removeAttribute('aria-invalid');
         setFieldError('contact-email-error', '');
+      }
+
+      const phoneVal = (phoneInput?.value || '').trim();
+      if (phoneVal && !isPhoneValid(phoneVal)) {
+        phoneInput?.setAttribute('aria-invalid', 'true');
+        setFieldError('contact-phone-error', tr('err_phone'));
+        firstBad = firstBad || phoneInput;
+      } else {
+        phoneInput?.removeAttribute('aria-invalid');
+        setFieldError('contact-phone-error', '');
       }
 
       if (firstBad) {
@@ -200,11 +215,9 @@ if (form) {
     return true;
   };
 
-  // Service cards click & keyboard arrow support
   serviceCards.forEach((card, idx) => {
     card.addEventListener('click', () => {
-      const slug = card.getAttribute('data-service-card') || '';
-      selectService(slug, false);
+      selectService(card.getAttribute('data-service-card') || '', false);
     });
     card.addEventListener('keydown', (e) => {
       let nextIdx = -1;
@@ -219,14 +232,12 @@ if (form) {
     });
   });
 
-  // Scope pills
   for (const pill of scopePills) {
     pill.addEventListener('click', () => {
       selectScope(pill.getAttribute('data-scope-pill') || '');
     });
   }
 
-  // Live re-validation when invalid
   messageInput?.addEventListener('input', () => {
     if (messageInput.getAttribute('aria-invalid') === 'true' && messageInput.value.trim().length >= 10) {
       messageInput.removeAttribute('aria-invalid');
@@ -241,13 +252,20 @@ if (form) {
     }
   });
   emailInput?.addEventListener('input', () => {
-    if (emailInput.getAttribute('aria-invalid') === 'true' && /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/.test(emailInput.value.trim())) {
+    const v = emailInput.value.trim();
+    if (emailInput.getAttribute('aria-invalid') === 'true' && (!v || isEmailValid(v))) {
       emailInput.removeAttribute('aria-invalid');
       setFieldError('contact-email-error', '');
     }
   });
+  phoneInput?.addEventListener('input', () => {
+    const v = phoneInput.value.trim();
+    if (phoneInput.getAttribute('aria-invalid') === 'true' && (!v || isPhoneValid(v))) {
+      phoneInput.removeAttribute('aria-invalid');
+      setFieldError('contact-phone-error', '');
+    }
+  });
 
-  // Step buttons
   for (const btn of form.querySelectorAll('[data-step-next]')) {
     btn.addEventListener('click', () => {
       if (validateStep(currentStep)) {
@@ -263,48 +281,95 @@ if (form) {
 
   const WA_BASE_URL = 'https://wa.me/6281295836906';
 
-  const buildWhatsAppUrl = () => {
+  const buildWhatsAppMessage = () => {
+    const lang = getLang();
     const svc = serviceInput?.value || '';
     const svcLabel = svc && SERVICE_LABEL_KEYS[svc] ? tr(SERVICE_LABEL_KEYS[svc]) : '-';
     const scp = scopeInput?.value || '';
     const scpLabel = scp && SCOPE_LABEL_KEYS[scp] ? tr(SCOPE_LABEL_KEYS[scp]) : '';
-    const nameVal = (nameInput?.value || '').trim();
-    const emailVal = (emailInput?.value || '').trim();
-    const companyVal = (companyInput?.value || '').trim();
-    const briefVal = (messageInput?.value || '').trim();
+    const nameVal = (nameInput?.value || '').trim().slice(0, 100);
+    const companyVal = (companyInput?.value || '').trim().slice(0, 120);
+    const emailVal = (emailInput?.value || '').trim().slice(0, 120);
+    const phoneVal = (phoneInput?.value || '').trim().slice(0, 30);
+    const briefVal = (messageInput?.value || '').trim().slice(0, 1000);
+
+    if (lang === 'id') {
+      const lines = [
+        'Halo Tim Alianz Teknologi,',
+        '',
+        'Saya ingin berkonsultasi mengenai layanan Anda.',
+        '',
+        `Nama: ${nameVal}`,
+      ];
+      if (companyVal) lines.push(`Perusahaan: ${companyVal}`);
+      if (emailVal) lines.push(`Email: ${emailVal}`);
+      if (phoneVal) lines.push(`Nomor telepon: ${phoneVal}`);
+      lines.push(`Layanan: ${svcLabel}${scpLabel ? ` (${scpLabel})` : ''}`);
+      lines.push('', 'Kebutuhan:', briefVal, '', 'Terima kasih.');
+      return lines.join('\n');
+    }
 
     const lines = [
-      'Halo PT. Alianz Teknologi Mandiri,',
-      `Service: ${svcLabel}`,
+      'Hello Alianz Teknologi Team,',
+      '',
+      'I would like to consult regarding your IT services.',
+      '',
+      `Name: ${nameVal}`,
     ];
-    if (scpLabel) lines.push(`Type: ${scpLabel}`);
-    lines.push(`Name: ${nameVal}`);
-    lines.push(`Email: ${emailVal}`);
     if (companyVal) lines.push(`Company: ${companyVal}`);
-    lines.push(`Brief: ${briefVal}`);
-
-    return `${WA_BASE_URL}?text=${encodeURIComponent(lines.join('\n'))}`;
+    if (emailVal) lines.push(`Email: ${emailVal}`);
+    if (phoneVal) lines.push(`Phone: ${phoneVal}`);
+    lines.push(`Service: ${svcLabel}${scpLabel ? ` (${scpLabel})` : ''}`);
+    lines.push('', 'Requirements:', briefVal, '', 'Thank you.');
+    return lines.join('\n');
   };
 
-  // Final submit (honest WhatsApp handoff — never claims message was already sent)
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    const now = Date.now();
+    if (now - lastSubmitAt < 1200) return;
+
     if (!validateStep(1)) { goToStep(1); return; }
     if (!validateStep(2)) { goToStep(2); return; }
     if (!validateStep(3)) return;
 
-    const waUrl = buildWhatsAppUrl();
+    lastSubmitAt = now;
+    const message = buildWhatsAppMessage();
+    const waUrl = `${WA_BASE_URL}?text=${encodeURIComponent(message)}`;
+
     if (statusEl) {
       statusEl.classList.remove('form-status--error');
       statusEl.classList.add('form-status--success');
-      const textNode = document.createTextNode(`${tr('status_valid_ok')} `);
+
+      const msgEl = document.createElement('div');
+      msgEl.textContent = tr('status_valid_ok');
+
+      const actions = document.createElement('div');
+      actions.className = 'form-status__actions';
+
       const link = document.createElement('a');
       link.href = waUrl;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.className = 'form-status__link';
       link.textContent = tr('status_wa_open');
-      statusEl.replaceChildren(textNode, link);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'form-status__copy';
+      copyBtn.textContent = tr('btn_copy_msg');
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(message);
+          copyBtn.textContent = tr('btn_copied_msg');
+          window.setTimeout(() => { copyBtn.textContent = tr('btn_copy_msg'); }, 2200);
+        } catch {
+          copyBtn.textContent = tr('cnt_copy_unavail');
+        }
+      });
+
+      actions.append(link, copyBtn);
+      statusEl.replaceChildren(msgEl, actions);
     }
 
     try {
@@ -312,14 +377,12 @@ if (form) {
     } catch {}
   });
 
-  // Pre-select service from validated URL query (?service=cloud)
   const params = new URLSearchParams(window.location.search);
   const querySvc = (params.get('service') || '').trim().toLowerCase();
   if (ALLOWED_SERVICES.has(querySvc)) {
     selectService(querySvc, true);
   }
 
-  // Re-translate dynamic step labels & summary on language toggle
   window.addEventListener('alianz:langchange', () => {
     updateStepChrome();
   });

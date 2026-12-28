@@ -24,7 +24,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Build static dist output
+      - name: Build static dist output (GitHub Pages preview)
+        env:
+          BASE_PATH: "/Alianz-web"
+          PREVIEW_NOINDEX: "1"
         run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v5

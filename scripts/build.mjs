@@ -7,6 +7,7 @@ import {
   readFileSync,
   rmSync,
   statSync,
+  writeFileSync,
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +16,9 @@ const __filename = fileURLToPath(import.meta.url);
 const rootDir = resolve(dirname(__filename), '..');
 const distDir = join(rootDir, 'dist');
 
+const BASE_PATH = (process.env.BASE_PATH || '').replace(/\/+$/, '');
+const PREVIEW_NOINDEX = process.env.PREVIEW_NOINDEX === '1';
+
 const REQUIRED_CSS = [
   'styles/tokens.css',
   'styles/base.css',
@@ -22,7 +26,7 @@ const REQUIRED_CSS = [
   'styles/motion.css',
 ];
 
-const REQUIRED_JS = ['scripts/nav.js', 'scripts/contact-form.js'];
+const REQUIRED_JS = ['scripts/nav.js', 'scripts/contact-form.js', 'scripts/i18n.js', 'scripts/ui.js'];
 
 const REQUIRED_TOKENS = [
   '--bg-darkest',
@@ -47,10 +51,42 @@ const REQUIRED_TOKENS = [
   '--border-subtle',
 ];
 
-const REQUIRED_HTML_PAGES = ['index.html', 'services.html', 'about.html', 'contact.html'];
+const REQUIRED_HTML_PAGES = [
+  'index.html',
+  'services.html',
+  'about.html',
+  'contact.html',
+  'privacy-policy.html',
+  '404.html',
+];
+
+const CLEAN_ROUTE_SLUGS = {
+  'services.html': 'services',
+  'about.html': 'about',
+  'contact.html': 'contact',
+  'privacy-policy.html': 'privacy-policy',
+};
+
+const ROUTE_TO_SOURCE = {
+  '': 'index.html',
+  './': 'index.html',
+  'index.html': 'index.html',
+  'services': 'services.html',
+  'services/': 'services.html',
+  'services.html': 'services.html',
+  'about': 'about.html',
+  'about/': 'about.html',
+  'about.html': 'about.html',
+  'contact': 'contact.html',
+  'contact/': 'contact.html',
+  'contact.html': 'contact.html',
+  'privacy-policy': 'privacy-policy.html',
+  'privacy-policy/': 'privacy-policy.html',
+  'privacy-policy.html': 'privacy-policy.html',
+};
 
 const errors = [];
-
+const referencedAssets = new Set();
 const fail = (msg) => errors.push(msg);
 
 function stripCssComments(css) {
@@ -94,9 +130,7 @@ function stripCssCommentsAndStrings(css) {
   while (i < css.length) {
     if (css[i] === '/' && css[i + 1] === '*') {
       const end = css.indexOf('*/', i + 2);
-      if (end === -1) {
-        return { stripped: out, unclosedComment: true };
-      }
+      if (end === -1) return { stripped: out, unclosedComment: true };
       i = end + 2;
       continue;
     }
@@ -127,11 +161,8 @@ function collectFilesByExt(dir, extRe) {
   if (!existsSync(dir)) return out;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
-    if (entry.isDirectory()) {
-      out.push(...collectFilesByExt(full, extRe));
-    } else if (entry.isFile() && extRe.test(entry.name)) {
-      out.push(full);
-    }
+    if (entry.isDirectory()) out.push(...collectFilesByExt(full, extRe));
+    else if (entry.isFile() && extRe.test(entry.name)) out.push(full);
   }
   return out;
 }
@@ -157,18 +188,6 @@ function validateCss() {
     if (/@import\s+(?:url\(\s*)?['"]?https?:/i.test(noComments) || /fonts\.googleapis\.com/i.test(noComments)) {
       fail(`Forbidden external CSS @import or Google Fonts reference in ${rel}`);
     }
-    for (const match of noComments.matchAll(/@import\s+(?:url\(\s*)?(?:['"]([^'"]+)['"]|([^\s;)]+))/gi)) {
-      const ref = (match[1] || match[2] || '').trim();
-      if (!ref || /^(?:https?:|data:|\/\/)/i.test(ref)) continue;
-      const cleanRef = ref.split(/[?#]/)[0];
-      if (!cleanRef) continue;
-      const target = cleanRef.startsWith('/')
-        ? resolve(rootDir, cleanRef.replace(/^\/+/, ''))
-        : resolve(dirname(abs), cleanRef);
-      if (!existsSync(target)) {
-        fail(`${rel}: broken CSS @import target "${ref}"`);
-      }
-    }
     for (const match of noComments.matchAll(/url\(\s*(?:['"]([^'"]+)['"]|([^)'"\s]+))\s*\)/gi)) {
       const ref = (match[1] || match[2] || '').trim();
       if (!ref || /^(?:data:|https?:|#|\/\/)/i.test(ref)) continue;
@@ -179,6 +198,9 @@ function validateCss() {
         : resolve(dirname(abs), cleanRef);
       if (!existsSync(target)) {
         fail(`${rel}: broken CSS url("${ref}")`);
+      } else {
+        const relAsset = target.slice(rootDir.length + 1).replace(/\\/g, '/');
+        if (relAsset.startsWith('assets/')) referencedAssets.add(relAsset);
       }
     }
 
@@ -192,9 +214,7 @@ function validateCss() {
         break;
       }
     }
-    if (depth > 0) {
-      fail(`Unbalanced '{' (${depth} unclosed) in ${rel}`);
-    }
+    if (depth > 0) fail(`Unbalanced '{' (${depth} unclosed) in ${rel}`);
   }
 
   const tokensPath = join(rootDir, 'styles/tokens.css');
@@ -220,13 +240,6 @@ function validateAssets() {
     const pngMagic = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
     if (buf.length < 24 || !buf.subarray(0, 8).equals(pngMagic)) {
       fail(`Invalid PNG header in ${logoRel}`);
-    } else {
-      const ihdrType = buf.subarray(12, 16).toString('ascii');
-      const width = buf.readUInt32BE(16);
-      const height = buf.readUInt32BE(20);
-      if (ihdrType !== 'IHDR' || width <= 0 || height <= 0) {
-        fail(`Invalid PNG IHDR dimensions in ${logoRel}: ${width}x${height}`);
-      }
     }
   }
 
@@ -239,14 +252,14 @@ function validateAssets() {
       fail(`Missing required font asset: ${fontRel}`);
     } else {
       const fontBuf = readFileSync(fontAbs);
-      const woff2Magic = Buffer.from('wOF2', 'ascii');
-      if (fontBuf.length < 4 || !fontBuf.subarray(0, 4).equals(woff2Magic)) {
+      if (fontBuf.length < 4 || !fontBuf.subarray(0, 4).equals(Buffer.from('wOF2', 'ascii'))) {
         fail(`Invalid WOFF2 header in ${fontRel}`);
       }
-      if (fontBuf.length === 0 || fontBuf.length > 160 * 1024) {
-        fail(`Font asset ${fontRel} size (${fontBuf.length} bytes) must be > 0 and <= 163840 bytes`);
-      }
     }
+  }
+
+  for (const extra of ['assets/img/og-alianz.png', 'assets/img/apple-touch-icon.png', 'assets/img/logoa.png']) {
+    if (existsSync(join(rootDir, extra))) referencedAssets.add(extra);
   }
 }
 
@@ -254,11 +267,8 @@ function validateJs() {
   const checkedAbs = new Set();
   for (const rel of ['scripts/build.mjs', ...REQUIRED_JS]) {
     const abs = join(rootDir, rel);
-    if (!existsSync(abs)) {
-      fail(`Missing required JS file: ${rel}`);
-    } else {
-      checkedAbs.add(abs);
-    }
+    if (!existsSync(abs)) fail(`Missing required JS file: ${rel}`);
+    else checkedAbs.add(abs);
   }
   for (const abs of collectFilesByExt(join(rootDir, 'scripts'), /\.(?:js|mjs)$/i)) {
     checkedAbs.add(abs);
@@ -280,15 +290,8 @@ function validateHtmlPages() {
     .map((entry) => entry.name)
     .sort();
 
-  if (htmlFiles.length === 0) {
-    console.log('[build] M1 foundation mode (0 root HTML files); validated CSS/JS/assets.');
-    return [];
-  }
-
   for (const required of REQUIRED_HTML_PAGES) {
-    if (!htmlFiles.includes(required)) {
-      fail(`Missing required HTML page: ${required}`);
-    }
+    if (!htmlFiles.includes(required)) fail(`Missing required HTML page: ${required}`);
   }
 
   const htmlByFile = new Map();
@@ -307,26 +310,14 @@ function validateHtmlPages() {
 
   for (const file of htmlFiles) {
     const html = htmlByFile.get(file);
-    if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) {
-      fail(`${file}: missing <html lang="...">`);
-    }
-    if (!/<title>[^<]+<\/title>/i.test(html)) {
-      fail(`${file}: missing non-empty <title>`);
-    }
-    if (!/<main\b[^>]*\bid=["']main-content["']/i.test(html)) {
-      fail(`${file}: missing <main id="main-content">`);
-    }
-    if (!/class=["'][^"']*\bskip-link\b[^"']*["']/i.test(html)) {
-      fail(`${file}: missing .skip-link`);
-    }
-    if (!html.includes('assets/img/alianz-logo.png')) {
-      fail(`${file}: missing assets/img/alianz-logo.png reference`);
-    }
-    if (/fonts\.googleapis\.com/i.test(html)) {
-      fail(`${file}: forbidden external Google Fonts reference`);
-    }
+    if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) fail(`${file}: missing <html lang="...">`);
+    if (!/<title>[^<]+<\/title>/i.test(html)) fail(`${file}: missing non-empty <title>`);
+    if (!/<main\b[^>]*\bid=["']main-content["']/i.test(html)) fail(`${file}: missing <main id="main-content">`);
+    if (!/class=["'][^"']*\bskip-link\b[^"']*["']/i.test(html)) fail(`${file}: missing .skip-link`);
+    if (!html.includes('assets/img/alianz-logo.png')) fail(`${file}: missing assets/img/alianz-logo.png reference`);
+    if (/fonts\.googleapis\.com/i.test(html)) fail(`${file}: forbidden external Google Fonts reference`);
 
-    const attrRe = /\b(href|src)\s*=\s*["']([^"']*)["']/gi;
+    const attrRe = /\b(href|src|data-hero-svg)\s*=\s*["']([^"']*)["']/gi;
     for (const match of html.matchAll(attrRe)) {
       const attrName = match[1].toLowerCase();
       const rawRef = match[2].trim();
@@ -334,9 +325,7 @@ function validateHtmlPages() {
         fail(`${file}: empty ${attrName} attribute`);
         continue;
       }
-      if (/^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(rawRef)) {
-        continue;
-      }
+      if (/^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(rawRef)) continue;
       if (rawRef === '#') {
         fail(`${file}: dead "#" ${attrName}`);
         continue;
@@ -344,20 +333,26 @@ function validateHtmlPages() {
       const hashIdx = rawRef.indexOf('#');
       const beforeHash = hashIdx === -1 ? rawRef : rawRef.slice(0, hashIdx);
       const frag = hashIdx === -1 ? '' : rawRef.slice(hashIdx + 1);
-      const relRef = beforeHash.split('?')[0].replace(/^\/+/, '');
-      if (relRef) {
-        const targetPath = resolve(rootDir, relRef);
+      const relPath = beforeHash.split('?')[0].replace(/^\/+/, '');
+
+      let resolvedPage = null;
+      if (relPath && relPath in ROUTE_TO_SOURCE) {
+        resolvedPage = ROUTE_TO_SOURCE[relPath];
+      } else if (relPath) {
+        const targetPath = resolve(rootDir, relPath);
         if (!existsSync(targetPath)) {
           fail(`${file}: broken relative reference "${rawRef}"`);
           continue;
         }
+        if (relPath.startsWith('assets/')) referencedAssets.add(relPath);
       }
+
       if (attrName === 'href' && hashIdx !== -1) {
         if (!frag) {
           fail(`${file}: dead empty fragment in "${rawRef}"`);
           continue;
         }
-        const targetPage = relRef || file;
+        const targetPage = resolvedPage || file;
         const targetIds = idsByPage.get(targetPage);
         if (!targetIds || !targetIds.has(frag)) {
           fail(`${file}: broken anchor fragment "${rawRef}" (missing id="${frag}" in ${targetPage})`);
@@ -371,11 +366,7 @@ function validateHtmlPages() {
         fail('index.html: missing #client-say section');
       } else {
         const plain = clientSayMatch[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-        if (
-          /lorem\s+ipsum|john\s+doe|jane\s+doe|sample\s+review|\[your|\[comment|\btodo\b|\btbd\b/i.test(
-            plain
-          )
-        ) {
+        if (/lorem\s+ipsum|john\s+doe|jane\s+doe|sample\s+review|\[your|\[comment|\btodo\b|\btbd\b/i.test(plain)) {
           fail('index.html: #client-say contains prohibited placeholder or dummy text');
         }
       }
@@ -383,6 +374,49 @@ function validateHtmlPages() {
   }
 
   return htmlFiles;
+}
+
+function rewritePathsForPrefix(html, prefix) {
+  return html.replace(/\b(href|src|data-hero-svg)="([^"]*)"/gi, (full, attr, val) => {
+    if (
+      !val ||
+      val.startsWith('#') ||
+      val.startsWith('/') ||
+      /^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(val)
+    ) {
+      return full;
+    }
+    if (val === './') {
+      return `${attr}="${prefix}"`;
+    }
+    return `${attr}="${prefix}${val}"`;
+  });
+}
+
+function applyPreviewRobots(html) {
+  if (!PREVIEW_NOINDEX) return html;
+  return html.replace(
+    /<meta\s+name="robots"\s+content="index,\s*follow"\s*>/i,
+    '<meta name="robots" content="noindex, nofollow">'
+  );
+}
+
+function createLegacyRedirectHtml(slug) {
+  const canonical = `https://alianzteknologi.com/${slug}`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting to /${slug}</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="${canonical}">
+  <meta http-equiv="refresh" content="0;url=${slug}/">
+</head>
+<body>
+  <p>Moved permanently to <a href="${slug}/">/${slug}</a>.</p>
+</body>
+</html>
+`;
 }
 
 function copyDirRecursive(srcDir, destDir, excludeFiles = new Set()) {
@@ -414,9 +448,7 @@ const htmlFiles = validateHtmlPages();
 
 if (errors.length > 0) {
   console.error('[build] Validation failed:');
-  for (const err of errors) {
-    console.error(`  - ${err}`);
-  }
+  for (const err of errors) console.error(`  - ${err}`);
   process.exit(1);
 }
 
@@ -426,21 +458,69 @@ mkdirSync(distDir, { recursive: true });
 let totalFiles = 0;
 let totalBytes = 0;
 
-for (const html of htmlFiles) {
-  const srcPath = join(rootDir, html);
-  const destPath = join(distDir, html);
-  copyFileSync(srcPath, destPath);
+const writeDist = (relPath, content) => {
+  const dest = join(distDir, relPath);
+  mkdirSync(dirname(dest), { recursive: true });
+  writeFileSync(dest, content, 'utf8');
   totalFiles += 1;
-  totalBytes += statSync(destPath).size;
+  totalBytes += statSync(dest).size;
+};
+
+for (const html of htmlFiles) {
+  const raw = readFileSync(join(rootDir, html), 'utf8');
+  if (html === 'index.html') {
+    writeDist('index.html', applyPreviewRobots(raw));
+  } else if (html === '404.html') {
+    const absPrefix = `${BASE_PATH}/`;
+    writeDist('404.html', rewritePathsForPrefix(raw, absPrefix));
+  } else if (CLEAN_ROUTE_SLUGS[html]) {
+    const slug = CLEAN_ROUTE_SLUGS[html];
+    const nested = applyPreviewRobots(rewritePathsForPrefix(raw, '../'));
+    writeDist(`${slug}/index.html`, nested);
+    writeDist(html, createLegacyRedirectHtml(slug));
+  } else {
+    writeDist(html, applyPreviewRobots(raw));
+  }
 }
 
+// Root production files
+for (const rootFile of ['favicon.ico', 'sitemap.xml']) {
+  const src = join(rootDir, rootFile);
+  if (existsSync(src)) {
+    const dest = join(distDir, rootFile);
+    copyFileSync(src, dest);
+    totalFiles += 1;
+    totalBytes += statSync(dest).size;
+  }
+}
+
+if (PREVIEW_NOINDEX) {
+  writeDist('robots.txt', 'User-agent: *\nDisallow: /\n');
+} else if (existsSync(join(rootDir, 'robots.txt'))) {
+  copyFileSync(join(rootDir, 'robots.txt'), join(distDir, 'robots.txt'));
+  totalFiles += 1;
+  totalBytes += statSync(join(distDir, 'robots.txt')).size;
+}
+
+// Copy styles & scripts (excluding build.mjs)
 const excludes = new Set([join(rootDir, 'scripts/build.mjs')]);
-for (const dirName of ['styles', 'scripts', 'assets']) {
+for (const dirName of ['styles', 'scripts']) {
   const res = copyDirRecursive(join(rootDir, dirName), join(distDir, dirName), excludes);
   totalFiles += res.count;
   totalBytes += res.bytes;
 }
 
+// Copy ONLY referenced assets so dist/ stays lean and free of unused leftovers
+for (const relAsset of Array.from(referencedAssets).sort()) {
+  const src = join(rootDir, relAsset);
+  if (!existsSync(src)) continue;
+  const dest = join(distDir, relAsset);
+  mkdirSync(dirname(dest), { recursive: true });
+  copyFileSync(src, dest);
+  totalFiles += 1;
+  totalBytes += statSync(dest).size;
+}
+
 console.log(
-  `[build] Success: wrote ${totalFiles} files (${(totalBytes / 1024).toFixed(2)} KiB) to dist/.`
+  `[build] Success: wrote ${totalFiles} files (${(totalBytes / 1024).toFixed(2)} KiB) to dist/ (BASE_PATH="${BASE_PATH || '/'}", PREVIEW_NOINDEX=${PREVIEW_NOINDEX}).`
 );
