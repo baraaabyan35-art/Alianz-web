@@ -477,7 +477,6 @@ for (const html of htmlFiles) {
     const slug = CLEAN_ROUTE_SLUGS[html];
     const nested = applyPreviewRobots(rewritePathsForPrefix(raw, '../'));
     writeDist(`${slug}/index.html`, nested);
-    writeDist(html, createLegacyRedirectHtml(slug));
   } else {
     writeDist(html, applyPreviewRobots(raw));
   }
