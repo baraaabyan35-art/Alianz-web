@@ -261,13 +261,55 @@ if (form) {
     });
   }
 
-  // Final submit (honest static validation)
+  const WA_BASE_URL = 'https://wa.me/6281295836906';
+
+  const buildWhatsAppUrl = () => {
+    const svc = serviceInput?.value || '';
+    const svcLabel = svc && SERVICE_LABEL_KEYS[svc] ? tr(SERVICE_LABEL_KEYS[svc]) : '-';
+    const scp = scopeInput?.value || '';
+    const scpLabel = scp && SCOPE_LABEL_KEYS[scp] ? tr(SCOPE_LABEL_KEYS[scp]) : '';
+    const nameVal = (nameInput?.value || '').trim();
+    const emailVal = (emailInput?.value || '').trim();
+    const companyVal = (companyInput?.value || '').trim();
+    const briefVal = (messageInput?.value || '').trim();
+
+    const lines = [
+      'Halo PT. Alianz Teknologi Mandiri,',
+      `Service: ${svcLabel}`,
+    ];
+    if (scpLabel) lines.push(`Type: ${scpLabel}`);
+    lines.push(`Name: ${nameVal}`);
+    lines.push(`Email: ${emailVal}`);
+    if (companyVal) lines.push(`Company: ${companyVal}`);
+    lines.push(`Brief: ${briefVal}`);
+
+    return `${WA_BASE_URL}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
+  // Final submit (honest WhatsApp handoff — never claims message was already sent)
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!validateStep(1)) { goToStep(1); return; }
     if (!validateStep(2)) { goToStep(2); return; }
     if (!validateStep(3)) return;
-    setStatus('success', tr('status_valid_ok'));
+
+    const waUrl = buildWhatsAppUrl();
+    if (statusEl) {
+      statusEl.classList.remove('form-status--error');
+      statusEl.classList.add('form-status--success');
+      const textNode = document.createTextNode(`${tr('status_valid_ok')} `);
+      const link = document.createElement('a');
+      link.href = waUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'form-status__link';
+      link.textContent = tr('status_wa_open');
+      statusEl.replaceChildren(textNode, link);
+    }
+
+    try {
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    } catch {}
   });
 
   // Pre-select service from validated URL query (?service=cloud)

@@ -2645,7 +2645,7 @@ body.nav-locked {
 }
 
 /* =========================================================
-   Creative Service Bento Showcase (Home — Unboxed 3D Art)
+   Creative Service Bento Showcase (Home — Editorial Flat Vector Art)
    ========================================================= */
 .svc-bento {
   display: grid;
@@ -2665,8 +2665,8 @@ body.nav-locked {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.15rem;
-  padding: 1.45rem;
+  gap: 1.05rem;
+  padding: 1.4rem;
   border-radius: var(--r-lg);
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -2674,20 +2674,20 @@ body.nav-locked {
   text-decoration: none;
   overflow: hidden;
   transition:
-    transform 260ms var(--m-ease, cubic-bezier(0.16, 1, 0.3, 1)),
-    border-color 260ms var(--m-ease, cubic-bezier(0.16, 1, 0.3, 1)),
-    box-shadow 260ms var(--m-ease, cubic-bezier(0.16, 1, 0.3, 1));
+    transform 220ms var(--m-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    border-color 220ms var(--m-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    box-shadow 220ms var(--m-ease, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 @media (hover: hover) and (pointer: fine) {
   .sb-card:hover {
-    transform: translate3d(0, -4px, 0);
+    transform: translate3d(0, -3px, 0);
     border-color: var(--purple-primary);
-    box-shadow: 0 18px 36px -18px rgba(22, 13, 38, 0.2);
+    box-shadow: 0 14px 28px -18px rgba(22, 13, 38, 0.18);
   }
 
   .sb-card:hover .sb-card__art img {
-    transform: translate3d(0, -5px, 0) scale(1.035);
+    transform: translate3d(0, -3px, 0) scale(1.025);
   }
 
   .sb-card:hover .icon-arrow {
@@ -2702,7 +2702,7 @@ body.nav-locked {
 
 @media (min-width: 768px) {
   .sb-card {
-    padding: 1.65rem;
+    padding: 1.6rem;
     grid-column: span 2;
   }
 
@@ -2712,25 +2712,41 @@ body.nav-locked {
 }
 
 .sb-card--dark {
-  background: linear-gradient(145deg, #160C28 0%, #231140 100%);
-  border-color: var(--border-dark-subtle);
+  background: #160C28;
+  border-color: rgba(247, 244, 238, 0.13);
   color: var(--ink-dark);
 }
 
 .sb-card--plum {
-  background: linear-gradient(145deg, #21103C 0%, #341763 100%);
+  background: #21103C;
+  border-color: rgba(219, 208, 236, 0.16);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .sb-card--dark:hover {
-    border-color: rgba(232, 176, 75, 0.6);
-    box-shadow: 0 22px 42px -18px rgba(10, 4, 22, 0.55);
+    border-color: rgba(232, 176, 75, 0.65);
+    box-shadow: 0 18px 34px -18px rgba(10, 4, 22, 0.45);
   }
 }
 
 .sb-card--tint {
-  background: linear-gradient(160deg, #F6F1FC 0%, #EDE4FA 100%);
+  background: #F6F2FC;
   border-color: var(--purple-200);
+}
+
+.sb-card__num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--purple-primary);
+  opacity: 0.78;
+}
+
+.sb-card--dark .sb-card__num {
+  color: var(--gold-cta);
+  opacity: 0.92;
 }
 
 .sb-card__content {
@@ -2739,10 +2755,11 @@ body.nav-locked {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.15rem;
   min-width: 0;
 }
 
+/* Borderless organic flat editorial stage — lets 3:2 flat cloud art breathe naturally */
 .sb-card__art {
   position: relative;
   z-index: 1;
@@ -2750,31 +2767,12 @@ body.nav-locked {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 176px;
-  padding: 0.25rem;
+  height: 174px;
+  padding: 0;
+  border-radius: 0;
   background: transparent;
   border: 0;
-  border-radius: 0;
   overflow: visible;
-}
-
-/* Soft integrated ambient spotlight behind each transparent 3D sculpture */
-.sb-card__art::before {
-  content: "";
-  position: absolute;
-  inset: 10% 8% 4%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 55%, rgba(107, 46, 184, 0.14) 0%, rgba(107, 46, 184, 0) 72%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.sb-card--dark .sb-card__art::before {
-  background: radial-gradient(circle at 50% 55%, rgba(232, 176, 75, 0.2) 0%, rgba(124, 58, 210, 0.14) 45%, rgba(15, 8, 28, 0) 74%);
-}
-
-.sb-card--tint .sb-card__art::before {
-  background: radial-gradient(circle at 50% 55%, rgba(75, 28, 138, 0.15) 0%, rgba(75, 28, 138, 0) 72%);
 }
 
 .sb-card__art img {
@@ -2785,15 +2783,10 @@ body.nav-locked {
   object-fit: contain;
   object-position: center;
   display: block;
-  filter: drop-shadow(0 14px 20px rgba(22, 13, 38, 0.16));
-  transition: transform 320ms var(--m-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  transition: transform 240ms var(--m-ease, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
-.sb-card--dark .sb-card__art img {
-  filter: drop-shadow(0 18px 28px rgba(7, 2, 16, 0.55));
-}
-
-/* Flagship wide cards: stack art on top for mobile/tablet, asymmetric split on desktop */
+/* Flagship wide cards: stack art on top for mobile/tablet, asymmetric editorial split on desktop */
 .sb-card--wide {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2803,35 +2796,35 @@ body.nav-locked {
 
 .sb-card--wide .sb-card__art {
   order: -1;
-  height: 192px;
+  height: 184px;
 }
 
 @media (min-width: 1024px) {
   .sb-card {
-    padding: 1.75rem;
+    padding: 1.65rem;
   }
 
   .sb-card:not(.sb-card--wide) .sb-card__art {
-    height: 198px;
-    margin-bottom: 0.25rem;
+    height: 184px;
+    padding: 0.15rem 0.25rem;
   }
 
   .sb-card--wide {
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
     gap: 1.25rem;
-    padding: 1.85rem 1.75rem 1.85rem 2rem;
-    min-height: 268px;
+    padding: 1.75rem 1.55rem 1.75rem 1.9rem;
+    min-height: 256px;
   }
 
   .sb-card--wide .sb-card__art {
     order: 0;
-    height: 224px;
+    height: 214px;
     padding: 0;
   }
 
   .sb-card--wide .sb-card__content {
     height: 100%;
-    padding-block: 0.2rem;
+    padding-block: 0.15rem;
   }
 }
 
@@ -3818,11 +3811,11 @@ body.nav-locked {
   .svc-bento .sb-card,
   .svc-bento .sb-card--wide {
     display: grid;
-    grid-template-columns: 88px minmax(0, 1fr) 20px;
+    grid-template-columns: 94px minmax(0, 1fr) 20px;
     align-items: center;
-    gap: 0.875rem;
-    padding: 0.95rem 0.95rem;
-    min-height: 104px;
+    gap: 0.85rem;
+    padding: 0.9rem 0.95rem;
+    min-height: 102px;
   }
 
   .svc-bento .sb-card__content {
@@ -3834,9 +3827,16 @@ body.nav-locked {
     grid-column: 1;
     grid-row: 1;
     order: 0;
-    width: 88px;
-    height: 76px;
+    width: 94px;
+    height: 68px;
     padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: 0;
+  }
+
+  .svc-bento .sb-card__num {
+    display: none;
   }
 
   .svc-bento .sb-card__body {
@@ -5373,6 +5373,95 @@ body.nav-locked {
 .cb-copy-btn:hover {
   background: rgba(232, 176, 75, 0.2);
   border-color: var(--gold-cta);
+}
+
+.cb-maps-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 40px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(247, 244, 238, 0.24);
+  background: rgba(247, 244, 238, 0.06);
+  color: var(--ink-dark);
+  font: 600 0.82rem/1 var(--font-body);
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.cb-maps-btn:hover {
+  background: rgba(247, 244, 238, 0.14);
+  border-color: rgba(247, 244, 238, 0.45);
+}
+
+.cb-card--wa {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.95rem 1.05rem;
+  background: linear-gradient(150deg, #FBF6E9 0%, #F5E6C2 100%);
+  border-color: rgba(180, 128, 30, 0.38);
+  text-decoration: none;
+  color: #1E1308;
+}
+
+.cb-card--wa:hover {
+  border-color: #B4801E;
+}
+
+.cb-wa__left {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.cb-wa__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-grid;
+  place-items: center;
+  background: #4B1C8A;
+  color: #F7D58A;
+  flex: none;
+}
+
+.cb-wa__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(0.86rem, 0.4vw + 0.78rem, 0.96rem);
+  font-weight: 700;
+  color: #1E1308;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cb-wa__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #4B1C8A;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 359px) {
+  .cb-card--wa {
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+}
+
+.form-status__link {
+  color: var(--purple-primary);
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 .cb-copy-status {
