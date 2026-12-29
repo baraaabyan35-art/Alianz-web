@@ -26,7 +26,7 @@ const REQUIRED_CSS = [
   'styles/motion.css',
 ];
 
-const REQUIRED_JS = ['scripts/nav.js', 'scripts/contact-form.js', 'scripts/i18n.js', 'scripts/ui.js'];
+const REQUIRED_JS = ['scripts/nav.js', 'scripts/contact-form.js', 'scripts/i18n.js', 'scripts/ui.js', 'scripts/experience.js'];
 
 const REQUIRED_TOKENS = [
   '--bg-darkest',
@@ -54,6 +54,7 @@ const REQUIRED_TOKENS = [
 const REQUIRED_HTML_PAGES = [
   'index.html',
   'services.html',
+  'experience.html',
   'about.html',
   'contact.html',
   'privacy-policy.html',
@@ -62,6 +63,7 @@ const REQUIRED_HTML_PAGES = [
 
 const CLEAN_ROUTE_SLUGS = {
   'services.html': 'services',
+  'experience.html': 'experience',
   'about.html': 'about',
   'contact.html': 'contact',
   'privacy-policy.html': 'privacy-policy',
@@ -74,6 +76,9 @@ const ROUTE_TO_SOURCE = {
   'services': 'services.html',
   'services/': 'services.html',
   'services.html': 'services.html',
+  'experience': 'experience.html',
+  'experience/': 'experience.html',
+  'experience.html': 'experience.html',
   'about': 'about.html',
   'about/': 'about.html',
   'about.html': 'about.html',
@@ -317,7 +322,7 @@ function validateHtmlPages() {
     if (!html.includes('assets/img/alianz-logo.png')) fail(`${file}: missing assets/img/alianz-logo.png reference`);
     if (/fonts\.googleapis\.com/i.test(html)) fail(`${file}: forbidden external Google Fonts reference`);
 
-    const attrRe = /\b(href|src|data-hero-svg)\s*=\s*["']([^"']*)["']/gi;
+    const attrRe = /\b(href|src|data-hero-svg|data-experience-src)\s*=\s*["']([^"']*)["']/gi;
     for (const match of html.matchAll(attrRe)) {
       const attrName = match[1].toLowerCase();
       const rawRef = match[2].trim();
@@ -377,7 +382,7 @@ function validateHtmlPages() {
 }
 
 function rewritePathsForPrefix(html, prefix) {
-  return html.replace(/\b(href|src|data-hero-svg)="([^"]*)"/gi, (full, attr, val) => {
+  return html.replace(/\b(href|src|data-hero-svg|data-experience-src)="([^"]*)"/gi, (full, attr, val) => {
     if (
       !val ||
       val.startsWith('#') ||
@@ -501,9 +506,9 @@ if (PREVIEW_NOINDEX) {
   totalBytes += statSync(join(distDir, 'robots.txt')).size;
 }
 
-// Copy styles & scripts (excluding build.mjs)
+// Copy styles, scripts (excluding build.mjs), and public data JSON
 const excludes = new Set([join(rootDir, 'scripts/build.mjs')]);
-for (const dirName of ['styles', 'scripts']) {
+for (const dirName of ['styles', 'scripts', 'data']) {
   const res = copyDirRecursive(join(rootDir, dirName), join(distDir, dirName), excludes);
   totalFiles += res.count;
   totalBytes += res.bytes;

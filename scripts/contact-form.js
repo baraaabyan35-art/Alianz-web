@@ -4,13 +4,14 @@ const form = document.querySelector('form[data-contact-form]');
 if (form) {
   form.noValidate = true;
 
-  const ALLOWED_SERVICES = new Set(['banking', 'cloud', 'solutions', 'consulting', 'support', 'unsure']);
+  const ALLOWED_SERVICES = new Set(['banking', 'cloud', 'solutions', 'consulting', 'support', 'privacy', 'unsure']);
   const SERVICE_LABEL_KEYS = {
     banking: 'svc_opt_banking_t',
     cloud: 'svc_opt_cloud_t',
     solutions: 'svc_opt_solutions_t',
     consulting: 'svc_opt_consulting_t',
     support: 'svc_opt_support_t',
+    privacy: 'svc_opt_privacy_t',
     unsure: 'svc_opt_unsure_t',
   };
   const SCOPE_LABEL_KEYS = {

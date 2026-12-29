@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="720" height="480" role="img" aria-labelledby="title desc">
+<title id="title">Project Portfolio Network</title>
+<desc id="desc">Central project portfolio folder connected to four surrounding project modules with progressive lines, flowing gold and lavender particles, and smooth orbital motion.</desc>
+<style>
+  .reveal{animation:enter .65s cubic-bezier(.2,.75,.2,1) both;transform-box:fill-box;transform-origin:center}
+  .d1{animation-delay:.12s}.d2{animation-delay:.28s}.d3{animation-delay:.44s}.d4{animation-delay:.6s}.d5{animation-delay:.76s}
+  .route{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .7s ease-out .46s both}
+  .orbit-path{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .85s ease-out .52s both}
+  .ambient{animation:float 4.8s ease-in-out 1.4s infinite;transform-box:fill-box;transform-origin:center}
+  .ambient2{animation-duration:5.6s;animation-delay:1.65s}
+  .ambient3{animation-duration:6.1s;animation-delay:1.85s}
+  .pulse-dot{animation:blink 2.8s ease-in-out 1.4s infinite}
+  @keyframes enter{from{opacity:0;transform:translateY(9px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes draw{from{stroke-dashoffset:1;opacity:.18}to{stroke-dashoffset:0;opacity:1}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.42}}
+  @media(prefers-reduced-motion:reduce){.reveal,.route,.orbit-path,.ambient,.pulse-dot{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}.motion{display:none}.static{display:inline}}
+  .static{display:none}
+  @media(prefers-reduced-motion:reduce){.static{display:inline}}
+</style>
+<defs>
+  <linearGradient id="xpMod" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#503076"/><stop offset="1" stop-color="#231433"/></linearGradient>
+  <linearGradient id="xpGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE3A4"/><stop offset="1" stop-color="#D39A35"/></linearGradient>
+  <linearGradient id="xpFolder" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#61389B"/><stop offset="1" stop-color="#2B154A"/></linearGradient>
+</defs>
+
+<!-- Subtle architectural coordinate grid (matches services-hero.svg) -->
+<g fill="none" stroke="#745494" stroke-width=".6" opacity=".16">
+  <path d="M40 20V220 M20 40H340"/><path d="M110 20V220 M20 120H340"/>
+  <path d="M180 20V220 M20 200H340"/><path d="M250 20V220"/><path d="M320 20V220"/>
+</g>
+
+<!-- Smooth elliptical orbital track around portfolio hub -->
+<g transform="translate(180 120) rotate(-12)">
+  <path class="orbit-path" pathLength="1" d="M138 0 A138 74 0 1 1 -138 0 A138 74 0 1 1 138 0" stroke="#C7A264" stroke-width=".9" fill="none" opacity=".42"/>
+  <circle class="motion" r="3.5" fill="#FFE1A1" visibility="hidden">
+    <set attributeName="visibility" to="visible" begin="1.3s" fill="freeze"/>
+    <animateMotion path="M138 0 A138 74 0 1 1 -138 0 A138 74 0 1 1 138 0" dur="11s" begin="1.3s" repeatCount="indefinite" calcMode="paced"/>
+  </circle>
+  <circle class="motion" r="2.8" fill="#CEB5FF" visibility="hidden">
+    <set attributeName="visibility" to="visible" begin="1.3s" fill="freeze"/>
+    <animateMotion path="M-138 0 A138 74 0 1 1 138 0 A138 74 0 1 1 -138 0" dur="11s" begin="1.3s" repeatCount="indefinite" calcMode="paced"/>
+  </circle>
+  <circle class="static" cx="138" cy="0" r="3.5" fill="#FFE1A1"/>
+  <circle class="static" cx="-138" cy="0" r="2.8" fill="#CEB5FF"/>
+</g>
+
+<!-- Progressive orthogonal-elbow connection routes -->
+<g fill="none" stroke="#9975BA" stroke-width="1.45" stroke-linecap="round" opacity=".88">
+  <path class="route" pathLength="1" d="M138 104 H104 V66"/>
+  <path class="route" pathLength="1" d="M222 104 H256 V66"/>
+  <path class="route" pathLength="1" d="M138 136 H104 V174"/>
+  <path class="route" pathLength="1" d="M222 136 H256 V174"/>
+</g>
+
+<!-- Central Project Portfolio Folder -->
+<g class="reveal d1">
+  <rect x="134" y="88" width="92" height="68" rx="13" fill="#0E091B" stroke="#66418D"/>
+  <path d="M136 93c0-5 4-9 9-9h21l7 7h36c5 0 9 4 9 9v43c0 5-4 9-9 9h-64c-5 0-9-4-9-9V93z" fill="url(#xpFolder)" stroke="#C89E4F" stroke-width="1.25"/>
+  <rect x="149" y="105" width="52" height="5" rx="2.5" fill="#EFE3FF"/>
+  <rect x="149" y="116" width="38" height="3.5" rx="1.75" fill="#B39AD6"/>
+  <rect x="149" y="128" width="60" height="6" rx="3" fill="#211234"/>
+  <rect class="motion" x="149" y="128" width="42" height="6" rx="3" fill="url(#xpGold)">
+    <animate attributeName="width" values="42;56;30;42" keyTimes="0;.35;.7;1" dur="6.5s" begin="1.35s" repeatCount="indefinite"/>
+  </rect>
+  <rect class="static" x="149" y="128" width="42" height="6" rx="3" fill="url(#xpGold)"/>
+  <circle class="pulse-dot" cx="209" cy="107" r="3" fill="#F3C66A"/>
+</g>
+
+<!-- Module 1: Banking & Compliance (Top Left) -->
+<g class="reveal d2"><g class="ambient">
+  <rect x="20" y="28" width="110" height="38" rx="9" fill="url(#xpMod)" stroke="#BA9454"/>
+  <rect x="30" y="37" width="20" height="20" rx="5" fill="#D3A74F"/>
+  <path d="M35 50h10M37 47v-4M40 47v-4M43 47v-4M35 43l5-3 5 3" stroke="#231433" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <rect x="57" y="40" width="58" height="4" rx="2" fill="#E4BC70"/>
+  <rect x="57" y="49" width="38" height="3" rx="1.5" fill="#B4A1D2"/>
+</g></g>
+
+<!-- Module 2: Privacy Governance (Top Right) -->
+<g class="reveal d3"><g class="ambient ambient2">
+  <rect x="230" y="28" width="110" height="38" rx="9" fill="url(#xpMod)" stroke="#9875BC"/>
+  <circle cx="249" cy="47" r="9" fill="#7D52B5"/>
+  <path d="M245 47l2.5 2.5 5-5" stroke="#FFE3A4" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+  <rect x="266" y="40" width="58" height="4" rx="2" fill="#DCC7F4"/>
+  <rect x="266" y="49" width="40" height="3" rx="1.5" fill="#9A81BD"/>
+</g></g>
+
+<!-- Module 3: Enterprise Infrastructure (Bottom Left) -->
+<g class="reveal d4"><g class="ambient ambient3">
+  <rect x="20" y="174" width="110" height="38" rx="9" fill="url(#xpMod)" stroke="#9875BC"/>
+  <rect x="30" y="183" width="20" height="20" rx="5" fill="#211334" stroke="#A682CF" stroke-width="1.1"/>
+  <rect x="35" y="188" width="10" height="3.5" rx="1.5" fill="#E5B75B"/>
+  <rect x="35" y="194" width="10" height="3.5" rx="1.5" fill="#C8B1E4"/>
+  <rect x="57" y="186" width="58" height="4" rx="2" fill="#DCC7F4"/>
+  <rect x="57" y="195" width="42" height="3" rx="1.5" fill="#9A81BD"/>
+</g></g>
+
+<!-- Module 4: Custom Software & Managed Services (Bottom Right) -->
+<g class="reveal d5"><g class="ambient">
+  <rect x="230" y="174" width="110" height="38" rx="9" fill="url(#xpMod)" stroke="#BA9454"/>
+  <rect x="240" y="183" width="20" height="20" rx="5" fill="#D3A74F"/>
+  <path d="M245 193l3-3M245 193l3 3M255 193l-3-3M255 193l-3 3" stroke="#231433" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+  <rect x="267" y="186" width="58" height="4" rx="2" fill="#E4BC70"/>
+  <rect x="267" y="195" width="36" height="3" rx="1.5" fill="#B4A1D2"/>
+</g></g>
+
+<!-- Gold & lavender data particles flowing along actual connection paths -->
+<circle class="motion" r="3.2" fill="#F4C569" visibility="hidden">
+  <set attributeName="visibility" to="visible" begin="1.3s" fill="freeze"/>
+  <animateMotion path="M138 104 H104 V66" dur="2.2s" begin="1.3s" repeatCount="indefinite" calcMode="paced"/>
+</circle>
+<circle class="motion" r="3.2" fill="#CEB5FF" visibility="hidden">
+  <set attributeName="visibility" to="visible" begin="1.55s" fill="freeze"/>
+  <animateMotion path="M222 104 H256 V66" dur="2.4s" begin="1.55s" repeatCount="indefinite" calcMode="paced"/>
+</circle>
+<circle class="motion" r="3.2" fill="#CEB5FF" visibility="hidden">
+  <set attributeName="visibility" to="visible" begin="1.8s" fill="freeze"/>
+  <animateMotion path="M138 136 H104 V174" dur="2.5s" begin="1.8s" repeatCount="indefinite" calcMode="paced"/>
+</circle>
+<circle class="motion" r="3.2" fill="#F4C569" visibility="hidden">
+  <set attributeName="visibility" to="visible" begin="2.05s" fill="freeze"/>
+  <animateMotion path="M222 136 H256 V174" dur="2.3s" begin="2.05s" repeatCount="indefinite" calcMode="paced"/>
+</circle>
+
+<g class="static" fill="#F4C569">
+  <circle cx="104" cy="104" r="3"/><circle cx="256" cy="136" r="3"/>
+</g>
+<g class="static" fill="#CEB5FF">
+  <circle cx="256" cy="104" r="3"/><circle cx="104" cy="136" r="3"/>
+</g>
+</svg>
